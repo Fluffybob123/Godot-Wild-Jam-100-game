@@ -11,12 +11,12 @@ config_version=5
 [application]
 
 config/name="Game Jam Project"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
-SaveSystem="*uid://ci7cqmh1elcn6"
+SaveSystem="*res://addons/save_system/save_system.gd"
 
 [display]
 
