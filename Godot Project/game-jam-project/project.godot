@@ -30,6 +30,14 @@ window/stretch/mode="canvas_items"
 
 enabled=PackedStringArray("res://addons/godot_git/plugin.cfg", "res://addons/save_system/plugin.cfg")
 
+[file_customization]
+
+folder_colors={
+"res://Extras/": "gray",
+"res://Menus/": "teal",
+"res://addons/": "gray"
+}
+
 [input]
 
 Left={
@@ -305,6 +313,10 @@ Interact={
 "script": null
 )]
 }
+
+[layer_names]
+
+2d_physics/layer_4="Ice"
 
 [physics]
 

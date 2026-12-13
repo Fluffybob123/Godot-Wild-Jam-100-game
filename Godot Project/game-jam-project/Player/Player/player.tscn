@@ -14,9 +14,20 @@ fill_to = Vector2(0.4957265, 1)
 radius = 16.0
 height = 63.0303
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6jj1j"]
+radius = 11.818184
+height = 46.0
+
 [node name="Player" type="CharacterBody2D" unique_id=978872369]
 scale = Vector2(1, 1.0153847)
 script = ExtResource("1_hoxq6")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=652066740]
+position = Vector2(0, -31)
+scale = Vector2(1, 0.98484844)
+zoom = Vector2(1.2, 1.2)
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=281152143]
 position = Vector2(-3.3881318e-21, -1.1368684e-13)
@@ -30,4 +41,15 @@ shape = SubResource("CapsuleShape2D_0t3q5")
 wait_time = 0.2
 one_shot = true
 
+[node name="Area2D" type="Area2D" parent="." unique_id=296274908]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=827852919]
+position = Vector2(0, 31.515148)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_6jj1j")
+
 [connection signal="timeout" from="Coyote Timer" to="." method="_on_coyote_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

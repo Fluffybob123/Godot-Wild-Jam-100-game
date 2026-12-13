@@ -3,20 +3,38 @@
 [ext_resource type="PackedScene" uid="uid://dfn54eg2nofxh" path="res://Player/Player/player.tscn" id="1_2nybf"]
 [ext_resource type="Script" uid="uid://ds4rxmg05wkrd" path="res://Player/Test stage/area_2d.gd" id="2_0t3q5"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sx1mt"]
-
 [sub_resource type="Gradient" id="Gradient_34mt8"]
 offsets = PackedFloat32Array(0)
 colors = PackedColorArray(0, 0, 0, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2t1d7"]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g6pn6"]
 gradient = SubResource("Gradient_34mt8")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kt04r"]
+size = Vector2(55.71675, 132.17986)
+
+[sub_resource type="Gradient" id="Gradient_6jj1j"]
+offsets = PackedFloat32Array(0.0040650405)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0t3q5"]
+gradient = SubResource("Gradient_6jj1j")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g6pn6"]
+size = Vector2(55.71675, 132.17981)
+
+[sub_resource type="Gradient" id="Gradient_kt04r"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.2933334, 0.50632656, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2t1d7"]
+gradient = SubResource("Gradient_kt04r")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0t3q5"]
-size = Vector2(55.71675, 128.0492)
+size = Vector2(55.71675, 46.46947)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6jj1j"]
-size = Vector2(2368, 162)
+size = Vector2(3152, 162)
 
 [node name="Test stage" type="Node2D" unique_id=23534772]
 
@@ -27,27 +45,37 @@ position = Vector2(296, 424)
 position = Vector2(296, 600)
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=2127570947]
-modulate = Color(0, 0, 0, 1)
-material = SubResource("CanvasItemMaterial_sx1mt")
-position = Vector2(4.2915344e-06, -2.8371811e-05)
-scale = Vector2(9.25, 3.8750005)
-texture = SubResource("GradientTexture2D_2t1d7")
+position = Vector2(4.2915344e-06, -2.000012)
+scale = Vector2(9.25, 3.9375)
+texture = SubResource("GradientTexture2D_g6pn6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1868834298]
 scale = Vector2(10.625172, 1.9367553)
-shape = SubResource("RectangleShape2D_0t3q5")
+shape = SubResource("RectangleShape2D_kt04r")
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1230689579]
 position = Vector2(1024, 608)
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=1259879445]
-modulate = Color(0, 0, 0, 1)
-material = SubResource("CanvasItemMaterial_sx1mt")
-position = Vector2(4.2915344e-06, -2.8371811e-05)
-scale = Vector2(9.25, 3.8750005)
-texture = SubResource("GradientTexture2D_2t1d7")
+position = Vector2(4.2915344e-06, -2.000012)
+scale = Vector2(9.25, 3.9375)
+texture = SubResource("GradientTexture2D_0t3q5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1859575263]
+scale = Vector2(10.625172, 1.9367553)
+shape = SubResource("RectangleShape2D_g6pn6")
+
+[node name="Ice" type="StaticBody2D" parent="." unique_id=1131932632]
+position = Vector2(1680, 528)
+collision_layer = 9
+collision_mask = 9
+
+[node name="Sprite2D" type="Sprite2D" parent="Ice" unique_id=1989230275]
+position = Vector2(4.2915344e-06, -1.5258789e-05)
+scale = Vector2(9.25, 1.4375)
+texture = SubResource("GradientTexture2D_2t1d7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ice" unique_id=1895317092]
 scale = Vector2(10.625172, 1.9367553)
 shape = SubResource("RectangleShape2D_0t3q5")
 
@@ -59,7 +87,7 @@ position = Vector2(656, 648)
 script = ExtResource("2_0t3q5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1212046577]
-position = Vector2(0, 71)
+position = Vector2(392, 71)
 shape = SubResource("RectangleShape2D_6jj1j")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
