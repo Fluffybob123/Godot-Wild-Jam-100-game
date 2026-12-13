@@ -16,7 +16,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-SaveSystem="*res://addons/save_system/save_system.gd"
+SaveSystem="res://addons/save_system/save_system.gd"
 Settings="*uid://b3w10ub5o3qbq"
 
 [display]
