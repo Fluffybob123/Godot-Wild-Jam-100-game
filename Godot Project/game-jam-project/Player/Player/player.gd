@@ -1,38 +1,84 @@
 extends CharacterBody2D
 
 
-var max_speed = 350.0
-var JUMP_VELOCITY = -490.0
-
-@export var debug_move: Vector2
-
+@export var max_speed = 350.0
+@export var jump_velocity = -490.0
 @export var can_jump: bool
 @export var acceleration: float = 75
+@export var friction: float = 150
+@export var gravity: float = 980
 @export var air_drag: float = 30.0
 @export_category("Ice")
 @export var is_on_ice: bool
 @export var ice_friction = 6
 @export var ice_acceleration: float = 15.5
+@export_category("Day")
+@export var day_jump_velocity = -490.0
+@export var day_acceleration: float = 75
+@export var day_friction: float = 150
+@export var day_gravity: float = 980
+@export var day_air_drag: float = 30.0
+@export_category("Night")
+@export var night_jump_velocity = -420.0
+@export var night_acceleration: float = 30.0
+@export var night_friction: float = 25
+@export var night_gravity: float = 400.0
+@export var night_air_drag: float = 10
+
+func _ready() -> void:
+	DayNight.timeChange.connect(time_change.bind())
+	
+	#Changes for night
+	if DayNight.isDay == false:
+		jump_velocity = night_jump_velocity
+		acceleration = night_acceleration
+		friction = night_friction
+		air_drag = night_air_drag
+		gravity = night_gravity
+	else:
+		jump_velocity = day_jump_velocity
+		acceleration = day_acceleration
+		friction = day_friction
+		gravity = day_gravity
+		air_drag = day_air_drag
+
+func time_change():
+	#Changes for night
+	if DayNight.isDay == false:
+		acceleration = night_acceleration
+		friction = night_friction
+		air_drag = night_air_drag
+		gravity = night_gravity
+	else:
+		acceleration = day_acceleration
+		friction = day_friction
+		gravity = day_gravity
+		air_drag = day_air_drag
 
 func _physics_process(delta: float) -> void:
-	debug_move = velocity
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-	
-	# Handle jump.
-	if Input.is_action_just_pressed("Jump") and can_jump:
-		can_jump = false
-		velocity.y = JUMP_VELOCITY
+	#debug \/
+	#if Input.is_action_just_pressed("Interact") and not DayNight.isDay:
+	#	DayNight.set_day()
+	#elif Input.is_action_just_pressed("Interact") and DayNight.isDay:
+	#	DayNight.set_night()
+	#debug /\
 	
 	if is_on_floor():
 		can_jump = true
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += Vector2(0, gravity) * delta
 	
-	if not is_on_floor() and can_jump and $"Coyote Timer".is_stopped():
+	# Handle jump.
+	if Input.is_action_just_pressed("Jump") and can_jump == true:
+		velocity.y = jump_velocity
+		can_jump = false
+	
+	if not is_on_floor() and can_jump == true and $"Coyote Timer".is_stopped():
 		$"Coyote Timer".start()
 	
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
+	
+	# Get the input direction and handle the acceleration/deceleration.
 	var direction := Input.get_axis("Left", "Right")
 	if is_on_ice and is_on_floor():
 		if direction > 0:
@@ -41,14 +87,13 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, -max_speed, ice_acceleration)
 		else:
 			velocity.x = move_toward(velocity.x, 0, ice_friction)
-	
 	elif is_on_floor():
 		if direction > 0:
 			velocity.x = move_toward(velocity.x, max_speed, acceleration)
 		elif direction < 0:
 			velocity.x = move_toward(velocity.x, -max_speed, acceleration)
 		else:
-			velocity.x = move_toward(velocity.x, 0, max_speed)
+			velocity.x = move_toward(velocity.x, 0, friction)
 	elif not is_on_floor(): 
 		if direction > 0:
 			velocity.x = move_toward(velocity.x, max_speed, air_drag)
@@ -60,10 +105,8 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
-
 func _on_coyote_timer_timeout() -> void:
 	can_jump = false
-
 
 func _on_area_2d_body_entered(_body: Node2D) -> void:
 	is_on_ice = true
