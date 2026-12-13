@@ -17,11 +17,13 @@ config/icon="res://icon.svg"
 [autoload]
 
 SaveSystem="*res://addons/save_system/save_system.gd"
+Settings="*uid://b3w10ub5o3qbq"
 
 [display]
 
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [editor_plugins]
 
