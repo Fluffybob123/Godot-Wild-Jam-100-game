@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://du1o6kog83yut"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gyf4o"]
+size = Vector2(32, 32)
+
+[sub_resource type="Gradient" id="Gradient_yoavq"]
+offsets = PackedFloat32Array(0.008130081)
+colors = PackedColorArray(0, 0, 0.7058824, 0.5058824)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_c0g8f"]
+gradient = SubResource("Gradient_yoavq")
+width = 32
+height = 32
+
+[node name="Water" type="Area2D" unique_id=1897798436]
+z_index = 2
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=364549299]
+position = Vector2(0, 1.5258789e-05)
+shape = SubResource("RectangleShape2D_gyf4o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1481807812]
+position = Vector2(0, -2.2888184e-05)
+texture = SubResource("GradientTexture2D_c0g8f")

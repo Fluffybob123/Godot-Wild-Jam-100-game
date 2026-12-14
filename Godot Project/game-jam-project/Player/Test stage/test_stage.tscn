@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dfn54eg2nofxh" path="res://Player/Player/player.tscn" id="1_2nybf"]
 [ext_resource type="Script" uid="uid://ds4rxmg05wkrd" path="res://Player/Test stage/area_2d.gd" id="2_0t3q5"]
 [ext_resource type="Script" uid="uid://bcnxidb3ch48l" path="res://Player/Test stage/TempSpawnPoint.gd" id="2_6jj1j"]
-[ext_resource type="PackedScene" uid="uid://binkmxiyysk3w" path="res://Player/Test stage/Spike.tscn" id="2_g6pn6"]
+[ext_resource type="PackedScene" uid="uid://binkmxiyysk3w" path="res://Main Stage/Assets/Scenes/Spike.tscn" id="2_g6pn6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vyllk"]
 size = Vector2(36.893524, 45.4368)

@@ -422,6 +422,10 @@ fill_to = Vector2(0.4957265, 1)
 radius = 16.0
 height = 63.0303
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gyf4o"]
+radius = 11.818184
+height = 26.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6jj1j"]
 radius = 11.818184
 height = 46.0
@@ -523,6 +527,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("..:current_health")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
 
 [sub_resource type="Animation" id="Animation_du0up"]
 resource_name = "hit"
@@ -551,6 +567,17 @@ _data = {
 material = SubResource("CanvasItemMaterial_6jj1j")
 scale = Vector2(1, 1.0153847)
 script = ExtResource("1_hoxq6")
+
+[node name="Health" type="Control" parent="." unique_id=1769215616]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Health" unique_id=1387965814]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Sword" type="Node2D" parent="." unique_id=344956325]
 script = ExtResource("2_2t1d7")
@@ -695,7 +722,7 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ice_Detector" unique_id=827852919]
 position = Vector2(0, 31.515148)
 rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_6jj1j")
+shape = SubResource("CapsuleShape2D_gyf4o")
 debug_color = Color(0.45115, 0.6874577, 0.953044, 0.41960785)
 
 [node name="Water_Detector" type="Area2D" parent="." unique_id=479169737]
@@ -728,6 +755,7 @@ shape = SubResource("CapsuleShape2D_2t1d7")
 debug_color = Color(0.84070396, 0, 0.09722728, 0.41960785)
 
 [node name="Death" type="Node2D" parent="." unique_id=1887179808]
+visible = false
 scale = Vector2(1, 0.98484844)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Death" unique_id=1077530317]
@@ -736,10 +764,19 @@ libraries/ = SubResource("AnimationLibrary_stnjt")
 
 [node name="ColorRect" type="ColorRect" parent="Death" unique_id=2071113076]
 z_index = 124
-offset_left = -871.0
-offset_top = -512.0
-offset_right = 892.0
-offset_bottom = 494.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1500.0
+offset_top = -1500.0
+offset_right = 1500.0
+offset_bottom = 1500.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 19
+size_flags_vertical = 17
 color = Color(0, 0, 0, 0)
 
 [node name="Hit" type="Node2D" parent="." unique_id=2072081730]

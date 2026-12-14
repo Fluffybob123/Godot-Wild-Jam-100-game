@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Game Jam Project"
+run/main_scene="uid://cewc1kpswprio"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -343,6 +344,7 @@ Debug={
 2d_physics/layer_3="Water"
 2d_physics/layer_4="Ice"
 2d_physics/layer_5="Spike"
+2d_physics/layer_9="Camera"
 
 [physics]
 

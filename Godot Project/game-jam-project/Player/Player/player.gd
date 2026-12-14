@@ -1,6 +1,9 @@
 extends CharacterBody2D
 
-
+@export_category("Health")
+@export var max_health: int = 5
+@export var current_health: int
+@export_category("Movement")
 @export var max_speed = 350.0
 @export var jump_velocity = -490.0
 @export var can_jump: bool
@@ -15,12 +18,14 @@ extends CharacterBody2D
 @export var ice_friction = 6
 @export var ice_acceleration: float = 15.5
 @export_category("Day")
-@export var day_jump_velocity = -490.0
+@export var day_max_speed = 475.0
+@export var day_jump_velocity = -580.0
 @export var day_acceleration: float = 75
 @export var day_friction: float = 150
-@export var day_gravity: float = 980
+@export var day_gravity: float = 1080
 @export var day_air_drag: float = 30.0
 @export_category("Night")
+@export var night_max_speed = 350.0
 @export var night_jump_velocity = -420.0
 @export var night_acceleration: float = 30.0
 @export var night_friction: float = 25
@@ -38,12 +43,14 @@ func _ready() -> void:
 	
 	#Changes for night
 	if DayNight.isDay == false:
+		max_speed = night_max_speed
 		jump_velocity = night_jump_velocity
 		acceleration = night_acceleration
 		friction = night_friction
 		air_drag = night_air_drag
 		gravity = night_gravity
 	else:
+		max_speed = day_max_speed
 		jump_velocity = day_jump_velocity
 		acceleration = day_acceleration
 		friction = day_friction
@@ -53,12 +60,14 @@ func _ready() -> void:
 func time_change():
 	#Changes for night
 	if DayNight.isDay == false:
+		max_speed = night_max_speed
 		jump_velocity = night_jump_velocity
 		acceleration = night_acceleration
 		friction = night_friction
 		air_drag = night_air_drag
 		gravity = night_gravity
 	else:
+		max_speed = day_max_speed
 		jump_velocity = day_jump_velocity
 		acceleration = day_acceleration
 		friction = day_friction
@@ -139,9 +148,11 @@ func _on_coyote_timer_timeout() -> void:
 	can_jump = false
 
 func _on_ice_detector_body_entered(_body: Node2D) -> void:
-	is_on_ice = true
+	if $Ice_Detector.has_overlapping_bodies():
+		is_on_ice = true
 func _on_ice_detector_body_exited(_body: Node2D) -> void:
-	is_on_ice = false
+	if not $Ice_Detector.has_overlapping_bodies():
+		is_on_ice = false
 
 func _on_water_detector_area_entered(_area: Area2D) -> void:
 	max_speed = water_max_speed
@@ -172,6 +183,9 @@ func _on_spike_detector_area_entered(_area: Area2D) -> void:
 	can_move = false
 	
 	$Hit/HitStun.start()
+
+func take_dmg():
+	current_health -= 1
 
 func _on_hit_stun_timeout() -> void:
 	can_move = true
