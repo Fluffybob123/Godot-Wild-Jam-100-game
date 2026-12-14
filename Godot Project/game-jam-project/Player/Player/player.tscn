@@ -728,7 +728,6 @@ shape = SubResource("CapsuleShape2D_2t1d7")
 debug_color = Color(0.84070396, 0, 0.09722728, 0.41960785)
 
 [node name="Death" type="Node2D" parent="." unique_id=1887179808]
-visible = false
 scale = Vector2(1, 0.98484844)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Death" unique_id=1077530317]
