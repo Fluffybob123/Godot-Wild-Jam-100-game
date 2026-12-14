@@ -111,6 +111,8 @@ _data = {
 
 [node name="Temp Day Plat" type="StaticBody2D" unique_id=1612559170]
 z_index = -1
+collision_layer = 65
+collision_mask = 65
 script = ExtResource("1_tifqg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1164173715]

@@ -1,0 +1,101 @@
+extends CharacterBody2D
+
+@export var health: int = 50
+
+@export var movementX: float = 0
+@export var speed: float = 20
+@export var max_speed: float = 400
+@export var can_move: bool = true
+@export var gravity: float = 600
+@export var gravity_enabled: bool = true
+var rng = RandomNumberGenerator.new()
+
+func _ready() -> void:
+	$cooldown.start()
+	$Jump.start()
+
+func _physics_process(delta: float) -> void:
+	velocity.x = movementX
+	if can_move == false:
+		movementX = 0
+		velocity = Vector2(0, 0)
+		gravity_enabled = false 
+	
+	if not is_on_floor() and gravity_enabled:
+		velocity.y += gravity * delta
+	
+	if Input.is_action_just_pressed("Debug"):
+		Dash_rng(false)
+	
+	move_and_slide()
+	
+	if not $AnimationPlayer.is_playing() and $Water_Detector.has_overlapping_areas():
+		velocity.y += -500
+		Dash_rng(true)
+
+	if not $AnimationPlayer.is_playing() and is_on_floor() and gravity_enabled and can_move:
+		if position.x < Boss.playerPos.x:
+			movementX = move_toward(0, max_speed, speed)
+		elif position.x > Boss.playerPos.x:
+			movementX = move_toward(0, -max_speed, speed)
+			
+
+func Dash_rng(jumped: bool) -> void:
+	if not $AnimationPlayer.is_playing():
+		if not jumped:
+			if Boss.playerPos.y < position.y:
+				Jump()
+		if position.x > Boss.playerPos.x:
+			var direction = rng.randi_range(1, 4)
+			print("position.x > 0")
+			print(direction)
+			if direction <= 3:
+				Dash(false)
+			elif direction > 3:
+				Dash(true)
+		elif position.x < Boss.playerPos.x:
+			var direction = rng.randi_range(1, 4)
+			print("position.x < 0")
+			print(direction)
+			if direction <= 3: 
+				Dash(true)
+			elif direction > 3:
+				Dash(false)
+		else:
+			var direction = rng.randi_range(1, 2)
+			print(direction)
+			if direction == 1:
+				Dash(false)
+			elif direction == 2:
+				Dash(true)
+
+func Dash(direction_left: bool) -> void:
+	if direction_left:
+		if not $AnimationPlayer.is_playing() and can_move:
+			$AnimationPlayer.play("Dash_Left")
+			$cooldown.start()
+	else:
+		if not $AnimationPlayer.is_playing() and can_move:
+			$AnimationPlayer.play("Dash_Right")
+			$cooldown.start()
+		
+		
+
+func Jump() -> void:
+	if not $AnimationPlayer.is_playing() and can_move and (is_on_floor() or $Water_Detector.has_overlapping_areas()):
+		velocity.y += -450
+		$Jump.start()
+
+func _on_cooldown_timeout() -> void:
+	Dash_rng(false)
+
+
+func _on_jump_timeout() -> void:
+	if Boss.playerPos.y < position.y:
+		Jump()
+
+
+func _on_hitbox_area_entered(_area: Area2D) -> void:
+	health -= 1
+	if health <= 0:
+		queue_free()

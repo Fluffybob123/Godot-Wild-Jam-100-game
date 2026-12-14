@@ -16,6 +16,7 @@ height = 32
 z_index = 2
 collision_layer = 4
 collision_mask = 4
+monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=364549299]
 position = Vector2(0, 1.5258789e-05)

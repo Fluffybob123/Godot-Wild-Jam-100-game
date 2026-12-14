@@ -1,8 +1,7 @@
 extends CharacterBody2D
 
 @export_category("Health")
-@export var max_health: int = 5
-@export var current_health: int
+
 @export_category("Movement")
 @export var max_speed = 350.0
 @export var jump_velocity = -490.0
@@ -41,6 +40,8 @@ extends CharacterBody2D
 func _ready() -> void:
 	DayNight.timeChange.connect(time_change.bind())
 	
+	Boss.playerPos = position
+	
 	#Changes for night
 	if DayNight.isDay == false:
 		max_speed = night_max_speed
@@ -76,12 +77,13 @@ func time_change():
 
 func _physics_process(delta: float) -> void:
 	#debug \/
-	if Input.is_action_just_pressed("Debug") and not DayNight.isDay:
-		DayNight.set_day()
-	elif Input.is_action_just_pressed("Debug") and DayNight.isDay:
-		DayNight.set_night()
+	#if Input.is_action_just_pressed("Debug") and not DayNight.isDay:
+	#	DayNight.set_day()
+	#elif Input.is_action_just_pressed("Debug") and DayNight.isDay:
+	#	DayNight.set_night()
 	#debug /\
 	
+	Boss.playerPos = position
 	
 	if is_on_floor():
 		can_jump = true
@@ -176,6 +178,12 @@ func _on_drowning_detector_area_entered(_area: Area2D) -> void:
 	player_death()
 
 func _on_spike_detector_area_entered(_area: Area2D) -> void:
+	take_dmg()
+
+func take_dmg():
+	PlayerHealth.current_health -= 1
+	if PlayerHealth.current_health <= 0:
+		player_death()
 	$Hit/AnimationPlayer.play("hit")
 	FreezeFrame.freeze_frame(0.1, 0.05)
 	velocity = -velocity
@@ -183,9 +191,6 @@ func _on_spike_detector_area_entered(_area: Area2D) -> void:
 	can_move = false
 	
 	$Hit/HitStun.start()
-
-func take_dmg():
-	current_health -= 1
 
 func _on_hit_stun_timeout() -> void:
 	can_move = true

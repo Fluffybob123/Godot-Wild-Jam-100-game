@@ -22,6 +22,8 @@ Settings="*uid://b3w10ub5o3qbq"
 DayNight="*uid://b6omtajacaeig"
 Respawn="*uid://oo0c43gw7l3r"
 FreezeFrame="*uid://7sc6r87xigmu"
+PlayerHealth="*uid://dt0dffnfinjxx"
+Boss="*uid://ctomyr0ipdsmt"
 
 [display]
 
@@ -344,6 +346,8 @@ Debug={
 2d_physics/layer_3="Water"
 2d_physics/layer_4="Ice"
 2d_physics/layer_5="Spike"
+2d_physics/layer_6="Boss"
+2d_physics/layer_7="Boss Floor"
 2d_physics/layer_9="Camera"
 
 [physics]
