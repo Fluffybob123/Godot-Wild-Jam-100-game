@@ -1,6 +1,414 @@
 [gd_scene format=3 uid="uid://dfn54eg2nofxh"]
 
 [ext_resource type="Script" uid="uid://bplx80ffup85a" path="res://Player/Player/player.gd" id="1_hoxq6"]
+[ext_resource type="Script" uid="uid://u7l0ju628f0a" path="res://Player/Player/sword.gd" id="2_2t1d7"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6jj1j"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="Animation_stnjt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwingLeft/Area2D/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("SwingDown/Area2D/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SwingDownLeft/Area2D/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SwingDownRight/Area2D/CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("SwingRight/Area2D/CollisionShape2D:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("SwingUp/Area2D/CollisionShape2D:disabled")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("SwingUpLeft/Area2D/CollisionShape2D:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("SwingUpRight/Area2D/CollisionShape2D:disabled")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_ero2x"]
+resource_name = "SwingDown"
+length = 0.15
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("SwingDown/Area2D/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.02, 0.12, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cooldown")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [-1],
+"method": &"start"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("SwingDown/Area2D/CollisionShape2D")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.02, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [&"disabled", true],
+"method": &"set_deferred"
+}, {
+"args": [&"disabled", false],
+"method": &"set_deferred"
+}, {
+"args": [&"disabled", true],
+"method": &"set_deferred"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_23422"]
+resource_name = "SwingDownLeft"
+length = 0.15
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwingDownLeft/Area2D/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.019999996, 0.11999999, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cooldown")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [-1],
+"method": &"start"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_l1x3h"]
+resource_name = "SwingDownRight"
+length = 0.15
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwingDownRight/Area2D/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.02, 0.11999999, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cooldown")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [-1],
+"method": &"start"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_any7c"]
+resource_name = "SwingLeft"
+length = 0.15
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwingLeft/Area2D/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.02, 0.12, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cooldown")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [-1],
+"method": &"start"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_6w6st"]
+resource_name = "SwingRight"
+length = 0.15
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwingRight/Area2D/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.019999996, 0.11999999, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cooldown")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [-1],
+"method": &"start"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_piis0"]
+resource_name = "SwingUp"
+length = 0.15
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwingUp/Area2D/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.02, 0.11999999, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cooldown")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [-1],
+"method": &"start"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_713sy"]
+resource_name = "SwingUpLeft"
+length = 0.15
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwingUpLeft/Area2D/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.02, 0.11999999, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cooldown")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [-1],
+"method": &"start"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_4iqyp"]
+resource_name = "SwingUpRight"
+length = 0.15
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwingUpRight/Area2D/CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.019914752, 0.12, 0.15),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, false, true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cooldown")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [-1],
+"method": &"start"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5ndd7"]
+_data = {
+&"RESET": SubResource("Animation_stnjt"),
+&"SwingDown": SubResource("Animation_ero2x"),
+&"SwingDownLeft": SubResource("Animation_23422"),
+&"SwingDownRight": SubResource("Animation_l1x3h"),
+&"SwingLeft": SubResource("Animation_any7c"),
+&"SwingRight": SubResource("Animation_6w6st"),
+&"SwingUp": SubResource("Animation_piis0"),
+&"SwingUpLeft": SubResource("Animation_713sy"),
+&"SwingUpRight": SubResource("Animation_4iqyp")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hoxq6"]
+size = Vector2(32, 15.757575)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2t1d7"]
+size = Vector2(32, 15.757575)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stnjt"]
+size = Vector2(31.515148, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_23422"]
+size = Vector2(35.370438, 10.913984)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1x3h"]
+size = Vector2(35.28473, 11.227996)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ero2x"]
+size = Vector2(39.393936, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_any7c"]
+size = Vector2(35.37044, 11.227999)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6w6st"]
+size = Vector2(35.28473, 11.227996)
 
 [sub_resource type="Gradient" id="Gradient_he8bn"]
 offsets = PackedFloat32Array(0.3495935, 0.81707317)
@@ -18,9 +426,247 @@ height = 63.0303
 radius = 11.818184
 height = 46.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6pn6"]
+radius = 4.924246
+height = 46.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2t1d7"]
+radius = 15.757574
+height = 45.30303
+
+[sub_resource type="Animation" id="Animation_hoxq6"]
+resource_name = "Death"
+length = 2.5000000000000004
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../..")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.01),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"player_respawn"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Death/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.15, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..:can_move")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.3666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_2t1d7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Death/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../..:can_move")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_stnjt"]
+_data = {
+&"Death": SubResource("Animation_hoxq6"),
+&"RESET": SubResource("Animation_2t1d7")
+}
+
+[sub_resource type="Animation" id="Animation_5ndd7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_du0up"]
+resource_name = "hit"
+length = 0.02
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.01, 0.02),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.911816, 0.0043285186, 2.8878452e-07, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8b8th"]
+_data = {
+&"RESET": SubResource("Animation_5ndd7"),
+&"hit": SubResource("Animation_du0up")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=978872369]
+material = SubResource("CanvasItemMaterial_6jj1j")
 scale = Vector2(1, 1.0153847)
 script = ExtResource("1_hoxq6")
+
+[node name="Sword" type="Node2D" parent="." unique_id=344956325]
+script = ExtResource("2_2t1d7")
+
+[node name="SwingAnimationPlayer" type="AnimationPlayer" parent="Sword" unique_id=1758288926]
+libraries/ = SubResource("AnimationLibrary_5ndd7")
+
+[node name="Cooldown" type="Timer" parent="Sword" unique_id=2138108307]
+wait_time = 0.12
+one_shot = true
+
+[node name="SwingLeft" type="Node2D" parent="Sword" unique_id=542080992]
+
+[node name="Area2D" type="Area2D" parent="Sword/SwingLeft" unique_id=295108135]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingLeft/Area2D" unique_id=1238475973]
+position = Vector2(-40, -2.3480617e-07)
+shape = SubResource("RectangleShape2D_hoxq6")
+disabled = true
+debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
+
+[node name="SwingRight" type="Node2D" parent="Sword" unique_id=87102230]
+
+[node name="Area2D" type="Area2D" parent="Sword/SwingRight" unique_id=2038109947]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingRight/Area2D" unique_id=1766532256]
+position = Vector2(40, -2.3480617e-07)
+shape = SubResource("RectangleShape2D_2t1d7")
+disabled = true
+debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
+
+[node name="SwingUp" type="Node2D" parent="Sword" unique_id=1706023599]
+
+[node name="Area2D" type="Area2D" parent="Sword/SwingUp" unique_id=550174561]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingUp/Area2D" unique_id=387568883]
+position = Vector2(3.1790088e-07, -47.272724)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_stnjt")
+disabled = true
+debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
+
+[node name="SwingUpLeft" type="Node2D" parent="Sword" unique_id=1789586707]
+
+[node name="Area2D" type="Area2D" parent="Sword/SwingUpLeft" unique_id=1827756460]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingUpLeft/Area2D" unique_id=1405603022]
+position = Vector2(-31.514772, -30.868494)
+rotation = 0.7853982
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_23422")
+disabled = true
+debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
+
+[node name="SwingUpRight" type="Node2D" parent="Sword" unique_id=1082743977]
+
+[node name="Area2D" type="Area2D" parent="Sword/SwingUpRight" unique_id=1611349581]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingUpRight/Area2D" unique_id=649312273]
+position = Vector2(31.373451, -30.949211)
+rotation = -0.7853982
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_l1x3h")
+disabled = true
+debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
+
+[node name="SwingDown" type="Node2D" parent="Sword" unique_id=1966831809]
+
+[node name="Area2D" type="Area2D" parent="Sword/SwingDown" unique_id=204695556]
+collision_layer = 18
+collision_mask = 18
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingDown/Area2D" unique_id=967225538]
+position = Vector2(1.7219634e-07, 51.21212)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_ero2x")
+disabled = true
+debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
+
+[node name="SwingDownLeft" type="Node2D" parent="Sword" unique_id=1047770207]
+
+[node name="Area2D" type="Area2D" parent="Sword/SwingDownLeft" unique_id=1288958599]
+collision_layer = 18
+collision_mask = 18
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingDownLeft/Area2D" unique_id=178842907]
+position = Vector2(-31.403753, 30.97951)
+rotation = -0.7853982
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_any7c")
+disabled = true
+debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
+
+[node name="SwingDownRight" type="Node2D" parent="Sword" unique_id=1882939943]
+
+[node name="Area2D" type="Area2D" parent="Sword/SwingDownRight" unique_id=1850598721]
+collision_layer = 18
+collision_mask = 18
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingDownRight/Area2D" unique_id=1835005493]
+position = Vector2(31.373451, 30.949211)
+rotation = 0.7853982
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_6w6st")
+disabled = true
+debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=652066740]
 position = Vector2(0, -31)
@@ -38,19 +684,89 @@ texture = SubResource("GradientTexture2D_2nybf")
 shape = SubResource("CapsuleShape2D_0t3q5")
 
 [node name="Coyote Timer" type="Timer" parent="." unique_id=738642199]
-wait_time = 0.2
+wait_time = 0.1
 one_shot = true
 
-[node name="Area2D" type="Area2D" parent="." unique_id=296274908]
+[node name="Ice_Detector" type="Area2D" parent="." unique_id=296274908]
 disable_mode = 2
 collision_layer = 8
 collision_mask = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=827852919]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ice_Detector" unique_id=827852919]
 position = Vector2(0, 31.515148)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_6jj1j")
+debug_color = Color(0.45115, 0.6874577, 0.953044, 0.41960785)
 
+[node name="Water_Detector" type="Area2D" parent="." unique_id=479169737]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Water_Detector" unique_id=882124007]
+position = Vector2(0, 8.863636)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_6jj1j")
+debug_color = Color(0.12352931, 0.014342964, 1, 0.41960785)
+
+[node name="Drowning_Detector" type="Area2D" parent="." unique_id=510324715]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Drowning_Detector" unique_id=2117659196]
+position = Vector2(0, -35.454544)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_g6pn6")
+debug_color = Color(0.89308923, 0.00023064256, 0.78686637, 0.41960785)
+
+[node name="Spike_Detector" type="Area2D" parent="." unique_id=2063781593]
+collision_layer = 16
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Spike_Detector" unique_id=243054451]
+position = Vector2(0, 7.8787875)
+shape = SubResource("CapsuleShape2D_2t1d7")
+debug_color = Color(0.84070396, 0, 0.09722728, 0.41960785)
+
+[node name="Death" type="Node2D" parent="." unique_id=1887179808]
+visible = false
+scale = Vector2(1, 0.98484844)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Death" unique_id=1077530317]
+root_node = NodePath("../../Water_Detector/CollisionShape2D")
+libraries/ = SubResource("AnimationLibrary_stnjt")
+
+[node name="ColorRect" type="ColorRect" parent="Death" unique_id=2071113076]
+z_index = 124
+offset_left = -871.0
+offset_top = -512.0
+offset_right = 892.0
+offset_bottom = 494.0
+color = Color(0, 0, 0, 0)
+
+[node name="Hit" type="Node2D" parent="." unique_id=2072081730]
+position = Vector2(0, 8.863636)
+rotation = 1.5707964
+
+[node name="HitStun" type="Timer" parent="Hit" unique_id=1449767155]
+wait_time = 0.1
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Hit" unique_id=1518222303]
+libraries/ = SubResource("AnimationLibrary_8b8th")
+
+[connection signal="area_entered" from="Sword/SwingLeft/Area2D" to="Sword" method="_on_Left_entered"]
+[connection signal="area_entered" from="Sword/SwingRight/Area2D" to="Sword" method="_on_Right_entered"]
+[connection signal="area_entered" from="Sword/SwingUp/Area2D" to="Sword" method="_on_up_entered"]
+[connection signal="area_entered" from="Sword/SwingUpLeft/Area2D" to="Sword" method="_on_UpLeft_entered"]
+[connection signal="area_entered" from="Sword/SwingUpRight/Area2D" to="Sword" method="_on_UpRight_entered"]
+[connection signal="area_entered" from="Sword/SwingDown/Area2D" to="Sword" method="_on_Down_entered"]
+[connection signal="area_entered" from="Sword/SwingDownLeft/Area2D" to="Sword" method="_on_DownLeft_entered"]
+[connection signal="area_entered" from="Sword/SwingDownRight/Area2D" to="Sword" method="_on_DownRight_entered"]
 [connection signal="timeout" from="Coyote Timer" to="." method="_on_coyote_timer_timeout"]
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="Ice_Detector" to="." method="_on_ice_detector_body_entered"]
+[connection signal="body_exited" from="Ice_Detector" to="." method="_on_ice_detector_body_exited"]
+[connection signal="area_entered" from="Water_Detector" to="." method="_on_water_detector_area_entered"]
+[connection signal="area_exited" from="Water_Detector" to="." method="_on_water_detector_area_exited"]
+[connection signal="area_entered" from="Drowning_Detector" to="." method="_on_drowning_detector_area_entered"]
+[connection signal="area_entered" from="Spike_Detector" to="." method="_on_spike_detector_area_entered"]
+[connection signal="timeout" from="Hit/HitStun" to="." method="_on_hit_stun_timeout"]

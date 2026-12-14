@@ -1,0 +1,8 @@
+extends Node
+
+
+@export var Current_Respawn_Point: Marker2D
+@export var Player: CharacterBody2D
+
+func Death() -> void:
+	Player.position = Current_Respawn_Point.position

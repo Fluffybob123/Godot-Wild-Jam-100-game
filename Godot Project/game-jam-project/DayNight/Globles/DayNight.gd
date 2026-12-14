@@ -1,7 +1,7 @@
 extends Node
 
 
-@export var isDay: bool
+@export var isDay: bool = true
 signal timeChange
 
 func set_day():
