@@ -193,6 +193,9 @@ func take_dmg():
 	PlayerHealth.current_health -= 1
 	if PlayerHealth.current_health <= 0:
 		player_death()
+	$Iframes.start()
+	$Boss_Detector.monitoring = false
+	$Spike_Detector.monitoring = false
 	$Hit/AnimationPlayer.play("hit")
 	FreezeFrame.freeze_frame(0.1, 0.05)
 	velocity = -velocity
@@ -233,18 +236,23 @@ func exit_arena(boss_defeated: bool, boss: String) -> void:
 #fight
 
 func _on_button_visibility_changed() -> void:
-	if $Camera2D/Fight/VSplitContainer/VBoxContainer2/Challenge.visible == true:
-		can_jump = false
+	if $Camera2D/Fight.visible == true:
 		can_move = false
 		$Camera2D/Fight/VSplitContainer/VBoxContainer2/Challenge.grab_focus()
 
 
 
 func _on_cancel_pressed() -> void:
-	can_jump = true
+	$Camera2D/Fight/VSplitContainer/VBoxContainer2/Challenge.release_focus()
+	$Camera2D/Fight/VSplitContainer/VBoxContainer2/Cancel.release_focus()
 	can_move = true
 	$Camera2D/Fight.visible = false
 
 
 func _on_challenge_pressed() -> void:
 	enter_arena()
+
+
+func _on_iframes_timeout() -> void:
+	$Boss_Detector.monitoring = true
+	$Spike_Detector.monitoring = true

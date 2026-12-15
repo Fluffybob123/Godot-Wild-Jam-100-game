@@ -454,10 +454,6 @@ fill_to = Vector2(0.4957265, 1)
 radius = 16.0
 height = 63.0303
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y244t"]
-radius = 15.757574
-height = 63.0303
-
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gyf4o"]
 radius = 11.818184
 height = 26.0
@@ -1021,14 +1017,10 @@ shape = SubResource("CapsuleShape2D_0t3q5")
 wait_time = 0.1
 one_shot = true
 
-[node name="Boss_Detector" type="Area2D" parent="." unique_id=1724710715]
-collision_layer = 32
-collision_mask = 32
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss_Detector" unique_id=1533941407]
-shape = SubResource("CapsuleShape2D_y244t")
-debug_color = Color(0.8392157, 0.63577193, 0, 0.41960785)
+[node name="Iframes" type="Timer" parent="." unique_id=1916610401]
+wait_time = 1.5
+one_shot = true
+ignore_time_scale = true
 
 [node name="Ice_Detector" type="Area2D" parent="." unique_id=296274908]
 disable_mode = 2
@@ -1068,6 +1060,16 @@ collision_layer = 16
 collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spike_Detector" unique_id=243054451]
+position = Vector2(0, 7.8787875)
+shape = SubResource("CapsuleShape2D_2t1d7")
+debug_color = Color(0.84070396, 0, 0.09722728, 0.41960785)
+
+[node name="Boss_Detector" type="Area2D" parent="." unique_id=776365960]
+collision_layer = 32
+collision_mask = 32
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boss_Detector" unique_id=2087690475]
 position = Vector2(0, 7.8787875)
 shape = SubResource("CapsuleShape2D_2t1d7")
 debug_color = Color(0.84070396, 0, 0.09722728, 0.41960785)
@@ -1119,11 +1121,12 @@ libraries/ = SubResource("AnimationLibrary_8b8th")
 [connection signal="visibility_changed" from="Camera2D/Fight/VSplitContainer/VBoxContainer2/Challenge" to="." method="_on_button_visibility_changed"]
 [connection signal="pressed" from="Camera2D/Fight/VSplitContainer/VBoxContainer2/Cancel" to="." method="_on_cancel_pressed"]
 [connection signal="timeout" from="Coyote Timer" to="." method="_on_coyote_timer_timeout"]
-[connection signal="area_entered" from="Boss_Detector" to="." method="_on_spike_detector_area_entered"]
+[connection signal="timeout" from="Iframes" to="." method="_on_iframes_timeout"]
 [connection signal="body_entered" from="Ice_Detector" to="." method="_on_ice_detector_body_entered"]
 [connection signal="body_exited" from="Ice_Detector" to="." method="_on_ice_detector_body_exited"]
 [connection signal="area_entered" from="Water_Detector" to="." method="_on_water_detector_area_entered"]
 [connection signal="area_exited" from="Water_Detector" to="." method="_on_water_detector_area_exited"]
 [connection signal="area_entered" from="Drowning_Detector" to="." method="_on_drowning_detector_area_entered"]
 [connection signal="area_entered" from="Spike_Detector" to="." method="_on_spike_detector_area_entered"]
+[connection signal="area_entered" from="Boss_Detector" to="." method="_on_spike_detector_area_entered"]
 [connection signal="timeout" from="Hit/HitStun" to="." method="_on_hit_stun_timeout"]

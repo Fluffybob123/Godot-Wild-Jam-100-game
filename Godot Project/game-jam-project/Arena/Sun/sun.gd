@@ -62,6 +62,9 @@ func _physics_process(delta: float) -> void:
 			movementX = 0
 			if $cooldown.is_stopped():
 				$cooldown.start(1)
+	
+	if not $AnimationPlayer.is_playing() and is_on_floor() and movementX == 0:
+		$AnimatedSprite2D.play("Idle")
 
 func Dash_rng(jumped: bool) -> void:
 	if not $AnimationPlayer.is_playing():

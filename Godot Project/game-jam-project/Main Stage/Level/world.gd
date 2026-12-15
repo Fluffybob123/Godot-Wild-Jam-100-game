@@ -5,3 +5,4 @@ extends Node2D
 func _ready() -> void:
 	Boss.fighting = false
 	$Player/Death/AnimationPlayer.play("enter area")
+	$Player/Camera2D.enabled = true
