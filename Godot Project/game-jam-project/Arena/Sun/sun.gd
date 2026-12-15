@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var health: int = 10
+@export var health: int = 8
 
 @export var movementX: float = 0
 @export var speed: float = 180
@@ -25,6 +25,10 @@ func _physics_process(delta: float) -> void:
 	
 	if not is_on_floor() and gravity_enabled:
 		velocity.y += gravity * delta
+	if not is_on_floor() and  not gravity_enabled:
+		var start_Y_velocity = velocity.y
+		velocity.y = move_toward(start_Y_velocity, 0, 2) 
+	
 	
 	if Input.is_action_just_pressed("Debug"):
 		Dash_rng(false)
@@ -115,7 +119,7 @@ func Jump() -> void:
 			velocity.y += -650
 		else:
 			print("LowJump")
-			velocity.y += -450
+			velocity.y += -550
 
 
 func _on_cooldown_timeout() -> void:
@@ -131,6 +135,7 @@ func _on_jump_timeout() -> void:
 
 func _on_hitbox_area_entered(_area: Area2D) -> void:
 	health -= 1
+	$hitbox/hit.play("hit")
 	if health <= 0:
 		$"../Player".beat_boss("sun")
 		$AnimationPlayer.play("Death")

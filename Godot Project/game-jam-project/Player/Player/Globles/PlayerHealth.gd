@@ -6,3 +6,6 @@ extends Node
 
 func _ready() -> void:
 	current_health = max_health
+
+func reset() -> void:
+	current_health = max_health

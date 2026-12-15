@@ -410,7 +410,7 @@ size = Vector2(35.37044, 11.227999)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6w6st"]
 size = Vector2(35.28473, 11.227996)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2t1d7"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fecal"]
 bg_color = Color(0.042968746, 0.38671875, 0.06206598, 1)
 border_width_left = 2
 border_width_top = 2
@@ -426,8 +426,72 @@ expand_margin_top = 2.0
 expand_margin_right = 4.0
 expand_margin_bottom = 2.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stnjt"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1o1ek"]
+bg_color = Color(0.6554891, 0.8984375, 0.65027684, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bcfcc"]
+bg_color = Color(0.31868118, 0.6640625, 0.33442608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gg6n8"]
 bg_color = Color(0.3882353, 0.008905208, 0.020492831, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcb6q"]
+bg_color = Color(1, 0.7700947, 0.8075785, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crsbg"]
+bg_color = Color(1, 0.3647059, 0.3254902, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -995,14 +1059,18 @@ theme_override_constants/separation = 28
 [node name="Challenge" type="Button" parent="Camera2D/Fight/VSplitContainer/VBoxContainer2" unique_id=23609569]
 layout_mode = 2
 theme_override_constants/click_margin = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_2t1d7")
+theme_override_styles/normal = SubResource("StyleBoxFlat_fecal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1o1ek")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bcfcc")
 text = "Challenge"
 
 [node name="Cancel" type="Button" parent="Camera2D/Fight/VSplitContainer/VBoxContainer2" unique_id=1492070013]
 layout_mode = 2
 theme_override_constants/click_margin = 20
 theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleBoxFlat_stnjt")
+theme_override_styles/normal = SubResource("StyleBoxFlat_gg6n8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xcb6q")
+theme_override_styles/hover = SubResource("StyleBoxFlat_crsbg")
 text = "Cancel"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=281152143]
@@ -1018,9 +1086,8 @@ wait_time = 0.1
 one_shot = true
 
 [node name="Iframes" type="Timer" parent="." unique_id=1916610401]
-wait_time = 1.5
+wait_time = 2.0
 one_shot = true
-ignore_time_scale = true
 
 [node name="Ice_Detector" type="Area2D" parent="." unique_id=296274908]
 disable_mode = 2

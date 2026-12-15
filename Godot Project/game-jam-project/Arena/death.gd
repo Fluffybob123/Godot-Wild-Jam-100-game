@@ -1,0 +1,18 @@
+extends Control
+
+
+
+
+
+func _on_continue_pressed() -> void:
+	PlayerHealth.reset()
+	get_tree().reload_current_scene()
+
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()
+
+
+func _on_v_split_container_visibility_changed() -> void:
+	if $VSplitContainer.visible == true:
+		$VSplitContainer/VBoxContainer2/Continue.grab_focus()

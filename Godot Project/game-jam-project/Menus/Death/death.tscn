@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://b25t5uex2ovms"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fecal"]
+bg_color = Color(0.042968746, 0.38671875, 0.06206598, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1o1ek"]
+bg_color = Color(0.6554891, 0.8984375, 0.65027684, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bcfcc"]
+bg_color = Color(0.31868118, 0.6640625, 0.33442608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gg6n8"]
+bg_color = Color(0.3882353, 0.008905208, 0.020492831, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcb6q"]
+bg_color = Color(1, 0.7700947, 0.8075785, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crsbg"]
+bg_color = Color(1, 0.3647059, 0.3254902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[node name="Death" type="Control" unique_id=960582194]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_scale = Vector2(2, 2)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=940636883]
+layout_mode = 0
+offset_right = 1288.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)
+
+[node name="VSplitContainer" type="VSplitContainer" parent="." unique_id=1639697312]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+split_offsets = PackedInt32Array(12)
+split_offset = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VSplitContainer" unique_id=51763236]
+layout_mode = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 250)
+
+[node name="Label" type="Label" parent="VSplitContainer/VBoxContainer" unique_id=1451316184]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "You Died"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="VSplitContainer/VBoxContainer" unique_id=412543003]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Continue?"
+horizontal_alignment = 1
+minimum_font_size = 8
+
+[node name="VBoxContainer2" type="HBoxContainer" parent="VSplitContainer" unique_id=1667257959]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_scale = Vector2(0.5, 0.5)
+theme_override_constants/separation = 28
+
+[node name="Continue" type="Button" parent="VSplitContainer/VBoxContainer2" unique_id=734824424]
+layout_mode = 2
+theme_override_constants/click_margin = 20
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_fecal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1o1ek")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bcfcc")
+text = "Continue"
+
+[node name="Quit" type="Button" parent="VSplitContainer/VBoxContainer2" unique_id=1510519135]
+layout_mode = 2
+theme_override_constants/click_margin = 20
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_gg6n8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xcb6q")
+theme_override_styles/hover = SubResource("StyleBoxFlat_crsbg")
+text = "Quit?"

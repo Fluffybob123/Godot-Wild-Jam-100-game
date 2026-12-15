@@ -208,7 +208,10 @@ func _on_hit_stun_timeout() -> void:
 	can_move = true
 
 func player_death():
-	$Death/AnimationPlayer.play("Death")
+	if Boss.fighting:
+		$"../AnimationPlayer".play("Death")
+	else:
+		$Death/AnimationPlayer.play("Death")
 
 func player_respawn():
 	Respawn.Player = self
