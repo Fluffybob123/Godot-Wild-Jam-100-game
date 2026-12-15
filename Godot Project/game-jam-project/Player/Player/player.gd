@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
-@export_category("Health")
+var mainStage: PackedScene = load("res://Main Stage/Level/World.tscn")
+var arena: PackedScene = load("res://Arena/Arena.tscn")
 
 @export_category("Movement")
 @export var max_speed = 350.0
@@ -39,7 +40,10 @@ extends CharacterBody2D
 
 func _ready() -> void:
 	DayNight.timeChange.connect(time_change.bind())
-	
+	if Boss.fighting:
+		$Camera2D.enabled = false
+	else:
+		$Camera2D.enabled = true 
 	Boss.playerPos = position
 	
 	#Changes for night
@@ -127,6 +131,7 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
+	
 																				
 	#Sword
 	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Left") and not Input.is_action_pressed("Down") and not Input.is_action_pressed("Up") and $Sword/Cooldown.is_stopped():
@@ -145,6 +150,10 @@ func _physics_process(delta: float) -> void:
 		$Sword/SwingAnimationPlayer.play("SwingDownLeft")
 	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and Input.is_action_pressed("Right") and not is_on_floor() and $Sword/Cooldown.is_stopped():
 		$Sword/SwingAnimationPlayer.play("SwingDownRight")
+																				
+	#fight
+	if Input.is_action_just_pressed("Fight") and Boss.fighting == false:
+		$Camera2D/Fight.visible = true
 
 func _on_coyote_timer_timeout() -> void:
 	can_jump = false
@@ -201,3 +210,41 @@ func player_death():
 func player_respawn():
 	Respawn.Player = self
 	Respawn.Death()
+
+func beat_boss(boss: String) -> void:
+	if boss == "sun":
+		$Death/AnimationPlayer.play("Beat_boss_sun")
+	elif boss == "moon":
+		$Death/AnimationPlayer.play("Beat_boss_moon")
+
+func enter_arena() -> void:
+	
+	get_tree().change_scene_to_packed(arena)
+
+func exit_arena(boss_defeated: bool, boss: String) -> void:
+	if boss == "sun" and boss_defeated:
+		DayNight.set_night()
+		get_tree().change_scene_to_packed(mainStage)
+	elif boss == "moon" and boss_defeated:
+		DayNight.set_day()
+	elif not boss_defeated:
+		get_tree().change_scene_to_packed(mainStage)
+
+#fight
+
+func _on_button_visibility_changed() -> void:
+	if $Camera2D/Fight/VSplitContainer/VBoxContainer2/Challenge.visible == true:
+		can_jump = false
+		can_move = false
+		$Camera2D/Fight/VSplitContainer/VBoxContainer2/Challenge.grab_focus()
+
+
+
+func _on_cancel_pressed() -> void:
+	can_jump = true
+	can_move = true
+	$Camera2D/Fight.visible = false
+
+
+func _on_challenge_pressed() -> void:
+	enter_arena()

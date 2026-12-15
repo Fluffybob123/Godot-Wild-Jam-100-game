@@ -56,6 +56,23 @@ tracks/1/keys = {
 "values": [false, false, true]
 }
 
+[sub_resource type="Animation" id="Animation_lleo1"]
+resource_name = "Death"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
 [sub_resource type="Animation" id="Animation_scgg3"]
 length = 0.001
 tracks/0/type = "value"
@@ -87,10 +104,19 @@ tracks/1/keys = {
 _data = {
 &"Dash_Left": SubResource("Animation_7ag2w"),
 &"Dash_Right": SubResource("Animation_bl82j"),
+&"Death": SubResource("Animation_lleo1"),
 &"RESET": SubResource("Animation_scgg3")
 }
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_scgg3"]
+radius = 15.136364
+height = 64.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gekt2"]
+radius = 15.136364
+height = 64.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bl82j"]
 radius = 15.136364
 height = 64.0
 
@@ -133,8 +159,30 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_scgg3")
 debug_color = Color(0.12352931, 0.014342964, 1, 0.41960785)
 
+[node name="Water_AvoiderLeft" type="Area2D" parent="." unique_id=455984941]
+position = Vector2(0, 48)
+collision_layer = 4
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Water_AvoiderLeft" unique_id=1819669828]
+position = Vector2(-88, 16)
+shape = SubResource("CapsuleShape2D_gekt2")
+debug_color = Color(0.12352931, 0.014342964, 1, 0.41960785)
+
+[node name="Water_AvoiderRight" type="Area2D" parent="." unique_id=1502323755]
+position = Vector2(0, 48)
+collision_layer = 4
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Water_AvoiderRight" unique_id=451939831]
+position = Vector2(88, 16)
+shape = SubResource("CapsuleShape2D_bl82j")
+debug_color = Color(0.12352931, 0.014342964, 1, 0.41960785)
+
 [node name="cooldown" type="Timer" parent="." unique_id=1645307969]
-wait_time = 6.0
+wait_time = 4.0
 one_shot = true
 
 [node name="Jump" type="Timer" parent="." unique_id=2040538862]

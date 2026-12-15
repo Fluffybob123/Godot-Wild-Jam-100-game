@@ -410,6 +410,38 @@ size = Vector2(35.37044, 11.227999)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6w6st"]
 size = Vector2(35.28473, 11.227996)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2t1d7"]
+bg_color = Color(0.042968746, 0.38671875, 0.06206598, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stnjt"]
+bg_color = Color(0.3882353, 0.008905208, 0.020492831, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
 [sub_resource type="Gradient" id="Gradient_he8bn"]
 offsets = PackedFloat32Array(0.3495935, 0.81707317)
 
@@ -441,6 +473,114 @@ height = 46.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2t1d7"]
 radius = 15.757574
 height = 45.30303
+
+[sub_resource type="Animation" id="Animation_8b8th"]
+resource_name = "Beat_boss_moon"
+length = 2.5000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Death/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.15, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../..:can_move")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.3666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.1333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true, "moon"],
+"method": &"exit_arena"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../Death:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_xo17f"]
+resource_name = "Beat_boss"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Death/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 1.15),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0.053818915, 0.1171875, 1), Color(0, 0.05490196, 0.11764706, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../..:can_move")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.1666666),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true, "sun"],
+"method": &"exit_arena"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../Death:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_hoxq6"]
 resource_name = "Death"
@@ -483,6 +623,18 @@ tracks/2/keys = {
 "update": 1,
 "values": [false, true]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../../Death:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="Animation" id="Animation_2t1d7"]
 length = 0.001
@@ -510,11 +662,89 @@ tracks/1/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../../Death:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../..:can_jump")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_g4e0w"]
+resource_name = "enter area"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Death:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Death/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../..:can_move")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../..:can_jump")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_stnjt"]
 _data = {
+&"Beat_boss_moon": SubResource("Animation_8b8th"),
+&"Beat_boss_sun": SubResource("Animation_xo17f"),
 &"Death": SubResource("Animation_hoxq6"),
-&"RESET": SubResource("Animation_2t1d7")
+&"RESET": SubResource("Animation_2t1d7"),
+&"enter area": SubResource("Animation_g4e0w")
 }
 
 [sub_resource type="Animation" id="Animation_5ndd7"]
@@ -571,17 +801,6 @@ _data = {
 material = SubResource("CanvasItemMaterial_6jj1j")
 scale = Vector2(1, 1.0153847)
 script = ExtResource("1_hoxq6")
-
-[node name="Health" type="Control" parent="." unique_id=1769215616]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Health" unique_id=1387965814]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
 
 [node name="Sword" type="Node2D" parent="." unique_id=344956325]
 script = ExtResource("2_2t1d7")
@@ -706,6 +925,90 @@ zoom = Vector2(1.2, 1.2)
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 
+[node name="Health" type="Control" parent="Camera2D" unique_id=1769215616]
+layout_mode = 3
+anchors_preset = 0
+offset_top = 31.476925
+offset_right = 40.0
+offset_bottom = 71.47693
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Camera2D/Health" unique_id=1387965814]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Fight" type="Control" parent="Camera2D" unique_id=1482191582]
+visible = false
+z_index = 4
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = -63.273075
+offset_right = 118.0
+offset_bottom = 123.35571
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Camera2D/Fight" unique_id=1939302230]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7490196)
+
+[node name="VSplitContainer" type="VSplitContainer" parent="Camera2D/Fight" unique_id=363091336]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+split_offsets = PackedInt32Array(12)
+split_offset = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/Fight/VSplitContainer" unique_id=113594855]
+layout_mode = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 33)
+
+[node name="Label" type="Label" parent="Camera2D/Fight/VSplitContainer/VBoxContainer" unique_id=363807785]
+layout_mode = 2
+text = "Do you want to Challange "
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Camera2D/Fight/VSplitContainer/VBoxContainer" unique_id=1585675896]
+layout_mode = 2
+text = "The Sun"
+horizontal_alignment = 1
+minimum_font_size = 8
+
+[node name="VBoxContainer2" type="HBoxContainer" parent="Camera2D/Fight/VSplitContainer" unique_id=441909447]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_scale = Vector2(0.5, 0.5)
+theme_override_constants/separation = 28
+
+[node name="Challenge" type="Button" parent="Camera2D/Fight/VSplitContainer/VBoxContainer2" unique_id=23609569]
+layout_mode = 2
+theme_override_constants/click_margin = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_2t1d7")
+text = "Challenge"
+
+[node name="Cancel" type="Button" parent="Camera2D/Fight/VSplitContainer/VBoxContainer2" unique_id=1492070013]
+layout_mode = 2
+theme_override_constants/click_margin = 20
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_stnjt")
+text = "Cancel"
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=281152143]
 position = Vector2(-3.3881318e-21, -1.1368684e-13)
 scale = Vector2(0.49999997, 0.9848484)
@@ -721,6 +1024,7 @@ one_shot = true
 [node name="Boss_Detector" type="Area2D" parent="." unique_id=1724710715]
 collision_layer = 32
 collision_mask = 32
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boss_Detector" unique_id=1533941407]
 shape = SubResource("CapsuleShape2D_y244t")
@@ -811,6 +1115,9 @@ libraries/ = SubResource("AnimationLibrary_8b8th")
 [connection signal="area_entered" from="Sword/SwingDown/Area2D" to="Sword" method="_on_Down_entered"]
 [connection signal="area_entered" from="Sword/SwingDownLeft/Area2D" to="Sword" method="_on_DownLeft_entered"]
 [connection signal="area_entered" from="Sword/SwingDownRight/Area2D" to="Sword" method="_on_DownRight_entered"]
+[connection signal="pressed" from="Camera2D/Fight/VSplitContainer/VBoxContainer2/Challenge" to="." method="_on_challenge_pressed"]
+[connection signal="visibility_changed" from="Camera2D/Fight/VSplitContainer/VBoxContainer2/Challenge" to="." method="_on_button_visibility_changed"]
+[connection signal="pressed" from="Camera2D/Fight/VSplitContainer/VBoxContainer2/Cancel" to="." method="_on_cancel_pressed"]
 [connection signal="timeout" from="Coyote Timer" to="." method="_on_coyote_timer_timeout"]
 [connection signal="area_entered" from="Boss_Detector" to="." method="_on_spike_detector_area_entered"]
 [connection signal="body_entered" from="Ice_Detector" to="." method="_on_ice_detector_body_entered"]

@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cewc1kpswprio"]
 
 [ext_resource type="PackedScene" uid="uid://fjf4xi0xe1ol" path="res://Main Stage/Assets/Scenes/water_ice.tscn" id="1_36cms"]
+[ext_resource type="Script" uid="uid://c5agrogk2jnp0" path="res://Main Stage/Level/world.gd" id="1_crayo"]
 [ext_resource type="PackedScene" uid="uid://binkmxiyysk3w" path="res://Main Stage/Assets/Scenes/Spike.tscn" id="2_do57i"]
 [ext_resource type="PackedScene" uid="uid://cfnmcecslcmx2" path="res://Main Stage/Assets/Scenes/Temp/temp_ground.tscn" id="3_do57i"]
 [ext_resource type="PackedScene" uid="uid://dfn54eg2nofxh" path="res://Player/Player/player.tscn" id="5_36cms"]
@@ -27,6 +28,7 @@ sources/1 = SubResource("TileSetScenesCollectionSource_jc7nb")
 sources/2 = SubResource("TileSetScenesCollectionSource_36cms")
 
 [node name="World" type="Node2D" unique_id=1857272542]
+script = ExtResource("1_crayo")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=626741076]
 position = Vector2(8, 0)
