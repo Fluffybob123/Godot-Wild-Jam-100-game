@@ -875,8 +875,8 @@ one_shot = true
 [node name="SwingLeft" type="Node2D" parent="Sword" unique_id=542080992]
 
 [node name="Area2D" type="Area2D" parent="Sword/SwingLeft" unique_id=295108135]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 50
+collision_mask = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingLeft/Area2D" unique_id=1238475973]
 position = Vector2(-40, -2.3480617e-07)
@@ -887,8 +887,8 @@ debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
 [node name="SwingRight" type="Node2D" parent="Sword" unique_id=87102230]
 
 [node name="Area2D" type="Area2D" parent="Sword/SwingRight" unique_id=2038109947]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 50
+collision_mask = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingRight/Area2D" unique_id=1766532256]
 position = Vector2(40, -2.3480617e-07)
@@ -899,8 +899,8 @@ debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
 [node name="SwingUp" type="Node2D" parent="Sword" unique_id=1706023599]
 
 [node name="Area2D" type="Area2D" parent="Sword/SwingUp" unique_id=550174561]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 50
+collision_mask = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingUp/Area2D" unique_id=387568883]
 position = Vector2(3.1790088e-07, -47.272724)
@@ -912,8 +912,8 @@ debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
 [node name="SwingUpLeft" type="Node2D" parent="Sword" unique_id=1789586707]
 
 [node name="Area2D" type="Area2D" parent="Sword/SwingUpLeft" unique_id=1827756460]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 50
+collision_mask = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingUpLeft/Area2D" unique_id=1405603022]
 position = Vector2(-31.514772, -30.868494)
@@ -926,8 +926,8 @@ debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
 [node name="SwingUpRight" type="Node2D" parent="Sword" unique_id=1082743977]
 
 [node name="Area2D" type="Area2D" parent="Sword/SwingUpRight" unique_id=1611349581]
-collision_layer = 2
-collision_mask = 2
+collision_layer = 50
+collision_mask = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingUpRight/Area2D" unique_id=649312273]
 position = Vector2(31.373451, -30.949211)
@@ -940,8 +940,8 @@ debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
 [node name="SwingDown" type="Node2D" parent="Sword" unique_id=1966831809]
 
 [node name="Area2D" type="Area2D" parent="Sword/SwingDown" unique_id=204695556]
-collision_layer = 18
-collision_mask = 18
+collision_layer = 50
+collision_mask = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingDown/Area2D" unique_id=967225538]
 position = Vector2(1.7219634e-07, 51.21212)
@@ -953,8 +953,8 @@ debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
 [node name="SwingDownLeft" type="Node2D" parent="Sword" unique_id=1047770207]
 
 [node name="Area2D" type="Area2D" parent="Sword/SwingDownLeft" unique_id=1288958599]
-collision_layer = 18
-collision_mask = 18
+collision_layer = 50
+collision_mask = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingDownLeft/Area2D" unique_id=178842907]
 position = Vector2(-31.403753, 30.97951)
@@ -967,8 +967,8 @@ debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
 [node name="SwingDownRight" type="Node2D" parent="Sword" unique_id=1882939943]
 
 [node name="Area2D" type="Area2D" parent="Sword/SwingDownRight" unique_id=1850598721]
-collision_layer = 18
-collision_mask = 18
+collision_layer = 50
+collision_mask = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingDownRight/Area2D" unique_id=1835005493]
 position = Vector2(31.373451, 30.949211)

@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://fjf4xi0xe1ol" path="res://Main Stage/Assets/Scenes/water_ice.tscn" id="1_661re"]
 [ext_resource type="Script" uid="uid://bpjxy2d52rusi" path="res://Arena/arena.gd" id="1_tqys7"]
-[ext_resource type="Script" uid="uid://bcnxidb3ch48l" path="res://Player/Test stage/TempSpawnPoint.gd" id="2_gekt2"]
 [ext_resource type="PackedScene" uid="uid://binkmxiyysk3w" path="res://Main Stage/Assets/Scenes/Spike.tscn" id="2_ifb4t"]
 [ext_resource type="PackedScene" uid="uid://dfn54eg2nofxh" path="res://Player/Player/player.tscn" id="2_ndmwc"]
 [ext_resource type="PackedScene" uid="uid://cfnmcecslcmx2" path="res://Main Stage/Assets/Scenes/Temp/temp_ground.tscn" id="3_tqys7"]
@@ -114,6 +113,23 @@ tracks/2/keys = {
 "values": [false]
 }
 
+[sub_resource type="Animation" id="Animation_pa6jk"]
+resource_name = "SpawnMoon"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"spwan_moon"
+}]
+}
+
 [sub_resource type="Animation" id="Animation_gekt2"]
 resource_name = "SpawnSun"
 tracks/0/type = "method"
@@ -135,6 +151,7 @@ tracks/0/keys = {
 _data = {
 &"Death": SubResource("Animation_wn8xa"),
 &"RESET": SubResource("Animation_fv1ta"),
+&"SpawnMoon": SubResource("Animation_pa6jk"),
 &"SpawnSun": SubResource("Animation_gekt2")
 }
 
@@ -237,13 +254,20 @@ expand_margin_bottom = 2.0
 [node name="Arena" type="Node2D" unique_id=189079996]
 script = ExtResource("1_tqys7")
 
-[node name="Marker2D" type="Marker2D" parent="." unique_id=1870938936]
-position = Vector2(-320, 176)
+[node name="Spawn Day" type="Marker2D" parent="." unique_id=1870938936]
+position = Vector2(0, -104)
 scale = Vector2(1, 1.031006)
-script = ExtResource("2_gekt2")
 
-[node name="Sun_moon_spawnpoint" type="Marker2D" parent="." unique_id=2123593719]
+[node name="Spawn Night" type="Marker2D" parent="." unique_id=1947042163]
+position = Vector2(0, 152)
+scale = Vector2(1, 1.031006)
+
+[node name="Sun_spawnpoint" type="Marker2D" parent="." unique_id=2123593719]
 position = Vector2(456, -232)
+scale = Vector2(1, 1.031006)
+
+[node name="Moon_spawnpoint" type="Marker2D" parent="." unique_id=10378402]
+position = Vector2(-448, 128)
 scale = Vector2(1, 1.031006)
 
 [node name="Player" parent="." unique_id=978872369 instance=ExtResource("2_ndmwc")]

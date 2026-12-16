@@ -207,8 +207,8 @@ position = Vector2(0, -2.2888184e-05)
 texture = SubResource("GradientTexture2D_c0g8f")
 
 [node name="Temp Ice" type="StaticBody2D" parent="." unique_id=1612559170]
-collision_layer = 9
-collision_mask = 9
+collision_layer = 73
+collision_mask = 73
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Temp Ice" unique_id=2044140442]
 position = Vector2(0, 1.5258789e-05)

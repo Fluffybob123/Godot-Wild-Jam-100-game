@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://fc27a7at3he3"]
 
+[ext_resource type="PackedScene" uid="uid://binkmxiyysk3w" path="res://Main Stage/Assets/Scenes/Spike.tscn" id="1_14tri"]
+[ext_resource type="Script" uid="uid://d0hlq8ufgnvxa" path="res://Main Stage/Assets/Scenes/Temp/temp_puddle.gd" id="1_s2q8m"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b3ksv"]
 size = Vector2(32, 32)
 
@@ -17,11 +20,40 @@ fill_to = Vector2(0.5, 0)
 [node name="Temp Puddle" type="StaticBody2D" unique_id=1612559170]
 collision_layer = 65
 collision_mask = 65
+script = ExtResource("1_s2q8m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2044140442]
 position = Vector2(0, 1.5258789e-05)
 shape = SubResource("RectangleShape2D_b3ksv")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1164173715]
-position = Vector2(0, -2.2888184e-05)
+position = Vector2(4.7683716e-07, -2.4795532e-05)
+scale = Vector2(0.99999994, 0.99999994)
 texture = SubResource("GradientTexture2D_vcwhe")
+
+[node name="Spikes" type="Node2D" parent="." unique_id=1287151741]
+
+[node name="Area2D" parent="Spikes" unique_id=132654731 instance=ExtResource("1_14tri")]
+position = Vector2(11.999999, -19)
+scale = Vector2(0.2, 0.2)
+monitoring = false
+
+[node name="Area2D2" parent="Spikes" unique_id=560926565 instance=ExtResource("1_14tri")]
+position = Vector2(-11.999997, -19.000002)
+scale = Vector2(0.2, 0.2)
+monitoring = false
+
+[node name="Area2D3" parent="Spikes" unique_id=1182934890 instance=ExtResource("1_14tri")]
+position = Vector2(-7, -22)
+scale = Vector2(0.4, 0.4)
+monitoring = false
+
+[node name="Area2D5" parent="Spikes" unique_id=659276853 instance=ExtResource("1_14tri")]
+position = Vector2(0, -20)
+scale = Vector2(0.3, 0.3)
+monitoring = false
+
+[node name="Area2D4" parent="Spikes" unique_id=267423830 instance=ExtResource("1_14tri")]
+position = Vector2(6.999999, -22)
+scale = Vector2(0.4, 0.4)
+monitoring = false
