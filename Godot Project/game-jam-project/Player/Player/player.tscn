@@ -10,6 +10,9 @@
 [ext_resource type="Texture2D" uid="uid://d2oje3wtll8fx" path="res://Player/Player/Sprites/player-fall.png" id="6_l1x3h"]
 [ext_resource type="Texture2D" uid="uid://bmlts60srq4de" path="res://Player/Player/Sprites/player-side-attack.png" id="7_any7c"]
 [ext_resource type="Texture2D" uid="uid://cbyxbgn4fsblv" path="res://Player/Player/Sprites/player-up-attack.png" id="9_piis0"]
+[ext_resource type="Script" uid="uid://bxuuyqgisa3cf" path="res://Main Stage/Assets/Scripts/sky.gd" id="11_du0up"]
+[ext_resource type="Texture2D" uid="uid://blv2i4o5maurv" path="res://Main Stage/Assets/Sprites/DayBG.png" id="12_8b8th"]
+[ext_resource type="Texture2D" uid="uid://nk1itihacax8" path="res://Main Stage/Assets/Sprites/clouds.png" id="13_xo17f"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6jj1j"]
 blend_mode = 1
@@ -24,6 +27,44 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0, 0.5)
 metadata/_snap_enabled = true
+
+[sub_resource type="Animation" id="Animation_1ypf5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DaySky/Clouds:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2xn3u"]
+resource_name = "clouds"
+length = 40.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DaySky/Clouds:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 40),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-7679.999, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g4e0w"]
+_data = {
+&"RESET": SubResource("Animation_1ypf5"),
+&"clouds": SubResource("Animation_2xn3u")
+}
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fecal"]
 bg_color = Color(0.042968746, 0.38671875, 0.06206598, 1)
@@ -2332,6 +2373,49 @@ scale = Vector2(3, 3)
 texture = SubResource("GradientTexture2D_713sy")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1110168627]
+layer = -2
+
+[node name="Sky" type="Node2D" parent="CanvasLayer" unique_id=1629820619]
+position = Vector2(616.00006, 312)
+scale = Vector2(0.4, 0.4)
+script = ExtResource("11_du0up")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Sky" unique_id=1481488257]
+libraries/ = SubResource("AnimationLibrary_g4e0w")
+autoplay = &"clouds"
+
+[node name="DaySky" type="Node2D" parent="CanvasLayer/Sky" unique_id=1057923868]
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="DayBg" type="Sprite2D" parent="CanvasLayer/Sky/DaySky" unique_id=513388550]
+z_index = -10
+scale = Vector2(1.2499999, 1.2499999)
+texture = ExtResource("12_8b8th")
+
+[node name="Clouds" type="Node2D" parent="CanvasLayer/Sky/DaySky" unique_id=515024554]
+
+[node name="Clouds" type="Sprite2D" parent="CanvasLayer/Sky/DaySky/Clouds" unique_id=1372942335]
+z_index = -9
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("13_xo17f")
+offset = Vector2(0, -150)
+
+[node name="Clouds2" type="Sprite2D" parent="CanvasLayer/Sky/DaySky/Clouds" unique_id=742627691]
+z_index = -9
+position = Vector2(3839.9995, -7.6293945e-06)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("13_xo17f")
+offset = Vector2(0, -150)
+flip_h = true
+
+[node name="Clouds3" type="Sprite2D" parent="CanvasLayer/Sky/DaySky/Clouds" unique_id=1081365391]
+z_index = -9
+position = Vector2(7679.999, 1.9073486e-06)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("13_xo17f")
+offset = Vector2(0, -150)
+
+[node name="NightSky" type="Node2D" parent="CanvasLayer/Sky" unique_id=1028652961]
 
 [node name="Health" type="Control" parent="CanvasLayer" unique_id=1769215616]
 visible = false

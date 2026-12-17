@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	
-	if not $AnimationPlayer.is_playing() and is_on_floor() and gravity_enabled and can_move and not Idle:
+	if not $AnimationPlayer.is_playing() and is_on_floor() and gravity_enabled and can_move and not Idle and not int(position.x) in range((int(Boss.playerPos.x) - 10), (int(Boss.playerPos.x) + 10)):
 		if position.x < Boss.playerPos.x:
 			movementX = move_toward(0, max_speed, speed)
 			if $cooldown.is_stopped():
@@ -50,7 +50,7 @@ func _physics_process(delta: float) -> void:
 			movementX = move_toward(0, -max_speed, speed)
 			if $cooldown.is_stopped():
 				$cooldown.start(1)
-	elif not $AnimationPlayer.is_playing() and not is_on_floor() and gravity_enabled and can_move and not Idle:
+	elif not $AnimationPlayer.is_playing() and not is_on_floor() and gravity_enabled and can_move and not Idle and not int(position.x) in range((int(Boss.playerPos.x) - 10), (int(Boss.playerPos.x) + 10)):
 		if position.x < Boss.playerPos.x:
 			movementX = move_toward(0, max_speed, speed / 2)
 			if $cooldown.is_stopped():
@@ -59,8 +59,13 @@ func _physics_process(delta: float) -> void:
 			movementX = move_toward(0, -max_speed, speed / 2)
 			if $cooldown.is_stopped():
 				$cooldown.start(1)
+	elif not $AnimationPlayer.is_playing() and int(position.x) in range((int(Boss.playerPos.x) - 3), (int(Boss.playerPos.x) + 3)) :
+		movementX = 0
 	
-	if not $AnimationPlayer.is_playing() and is_on_floor() and movementX == 0:
+	if int(position.x) in range((int(Boss.playerPos.x) - 10), (int(Boss.playerPos.x) + 10)):
+		print(range((Boss.playerPos.x - 10), (Boss.playerPos.x + 10)))
+	
+	if not $AnimationPlayer.current_animation == "Idle" and is_on_floor() and (movementX == 0 or int(position.x) in range((int(Boss.playerPos.x) - 10), (int(Boss.playerPos.x) + 10))):
 		$AnimatedSprite2D.play("Idle")
 	elif not $AnimationPlayer.is_playing() and is_on_floor() and movementX > 0 and not $AnimatedSprite2D.animation == "WalkingRight":
 		$AnimatedSprite2D.play("WalkingRight")

@@ -44,8 +44,10 @@ func _ready() -> void:
 	DayNight.timeChange.connect(time_change.bind())
 	if Boss.fighting:
 		$Camera2D.enabled = false
+		$CanvasLayer/Sky.visible = false
 	else:
 		$Camera2D.enabled = true 
+		$CanvasLayer/Sky.visible = true
 	Boss.playerPos = position
 	
 	#Changes for night

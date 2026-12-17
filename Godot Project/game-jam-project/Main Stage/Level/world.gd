@@ -8,10 +8,8 @@ func _ready() -> void:
 	$Player/Camera2D.enabled = true
 	
 	if DayNight.isDay:
-		$BGDay.visible = true
 		$BGNight.visible = false
 		$CanvasModulate.visible = false
 	elif DayNight.isDay == false:
-		$BGDay.visible = false
 		$BGNight.visible = true
 		$CanvasModulate.visible = true
