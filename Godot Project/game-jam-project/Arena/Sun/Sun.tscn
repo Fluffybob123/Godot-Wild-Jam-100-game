@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b8qv4ouovmjuc" path="res://Arena/Sun/sun.gd" id="1_7ag2w"]
 [ext_resource type="Texture2D" uid="uid://36no6aqrsbk2" path="res://Arena/Sun/Sprites/sun-dash.png" id="2_bl82j"]
 [ext_resource type="Texture2D" uid="uid://d20fiqfwlwc52" path="res://Arena/Sun/Sprites/sun-idle.png" id="3_lleo1"]
+[ext_resource type="Texture2D" uid="uid://dhxu28xvl8npn" path="res://Arena/Sun/Sprites/thesun-run.png" id="4_lleo1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8onnv"]
 atlas = ExtResource("2_bl82j")
@@ -84,6 +85,22 @@ region = Rect2(1240, 878, 620, 439)
 atlas = ExtResource("3_lleo1")
 region = Rect2(1860, 878, 620, 439)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_au2ub"]
+atlas = ExtResource("4_lleo1")
+region = Rect2(0, 0, 620, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vghps"]
+atlas = ExtResource("4_lleo1")
+region = Rect2(620, 0, 620, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjwno"]
+atlas = ExtResource("4_lleo1")
+region = Rect2(1240, 0, 620, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywbk7"]
+atlas = ExtResource("4_lleo1")
+region = Rect2(1860, 0, 620, 439)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_7ag2w"]
 animations = [{
 "frames": [{
@@ -106,7 +123,30 @@ animations = [{
 "texture": SubResource("AtlasTexture_cse6u")
 }],
 "loop": 1,
-"name": &"Dash",
+"name": &"DashLeft",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8onnv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e03q6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tdl2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cugma")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dyxt6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cse6u")
+}],
+"loop": 1,
+"name": &"DashRight",
 "speed": 12.0
 }, {
 "frames": [{
@@ -155,12 +195,47 @@ animations = [{
 "loop": 1,
 "name": &"Idle",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_au2ub")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vghps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjwno")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywbk7")
+}],
+"loop": 1,
+"name": &"WalkingLeft",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_au2ub")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vghps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjwno")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywbk7")
+}],
+"loop": 1,
+"name": &"WalkingRight",
+"speed": 12.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y244t"]
 radius = 24.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7ag2w"]
+radius = 26.0
 height = 96.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7ag2w"]
@@ -229,7 +304,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0.2),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [&"Dash", 1.0, false],
+"args": [&"DashLeft", 1.0, false],
 "method": &"play"
 }]
 }
@@ -310,7 +385,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0.2),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [&"Dash", 1.0, false],
+"args": [&"DashRight", 1.0, false],
 "method": &"play"
 }]
 }
@@ -433,6 +508,7 @@ radius = 15.136364
 height = 64.0
 
 [node name="Sun" type="CharacterBody2D" unique_id=707982082]
+scale = Vector2(1.2, 1.2)
 collision_layer = 98
 collision_mask = 98
 script = ExtResource("1_7ag2w")
@@ -441,15 +517,14 @@ script = ExtResource("1_7ag2w")
 position = Vector2(0, -24)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_7ag2w")
-animation = &"Dash"
-frame = 4
-frame_progress = 0.37903705
+animation = &"WalkingLeft"
+frame_progress = 0.5039386
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1453578428]
 shape = SubResource("CircleShape2D_y244t")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1527775622]
-position = Vector2(0, 56)
+position = Vector2(0, 37.500008)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_7ag2w")
 

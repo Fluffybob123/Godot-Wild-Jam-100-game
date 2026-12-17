@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d0blt47wmia1k" path="res://Arena/Moon/moon.gd" id="1_pan6x"]
 [ext_resource type="Texture2D" uid="uid://bqm4ntu7ama58" path="res://Arena/Moon/Sprites/moon-dash.png" id="2_pan6x"]
 [ext_resource type="Texture2D" uid="uid://cl8fs7umcluud" path="res://Arena/Moon/Sprites/moon-idle.png" id="3_ct7vl"]
+[ext_resource type="Texture2D" uid="uid://bcif7jcb42xpk" path="res://Arena/Moon/Sprites/moon-run .png" id="4_ct7vl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_auijv"]
 atlas = ExtResource("2_pan6x")
@@ -80,6 +81,22 @@ region = Rect2(1240, 878, 620, 439)
 atlas = ExtResource("3_ct7vl")
 region = Rect2(1860, 878, 620, 439)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_h4i15"]
+atlas = ExtResource("4_ct7vl")
+region = Rect2(0, 0, 620, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i843p"]
+atlas = ExtResource("4_ct7vl")
+region = Rect2(620, 0, 620, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0oebl"]
+atlas = ExtResource("4_ct7vl")
+region = Rect2(1240, 0, 620, 439)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnt4m"]
+atlas = ExtResource("4_ct7vl")
+region = Rect2(1860, 0, 620, 439)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_7ag2w"]
 animations = [{
 "frames": [{
@@ -105,7 +122,33 @@ animations = [{
 "texture": SubResource("AtlasTexture_4t0qw")
 }],
 "loop": 1,
-"name": &"Dash",
+"name": &"DashLeft",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_auijv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a1pqo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldp2d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2p1v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_supel")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qeywv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4t0qw")
+}],
+"loop": 1,
+"name": &"DashRight",
 "speed": 12.0
 }, {
 "frames": [{
@@ -148,12 +191,47 @@ animations = [{
 "loop": 1,
 "name": &"Idle",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4i15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i843p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0oebl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnt4m")
+}],
+"loop": 1,
+"name": &"WalkingLeft",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h4i15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i843p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0oebl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnt4m")
+}],
+"loop": 1,
+"name": &"WalkingRight",
+"speed": 12.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y244t"]
 radius = 24.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7ag2w"]
+radius = 20.0
 height = 96.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7ag2w"]
@@ -222,7 +300,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0.2),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [&"Dash", 1.0, false],
+"args": [&"DashLeft", 1.0, false],
 "method": &"play"
 }]
 }
@@ -247,7 +325,7 @@ tracks/3/path = NodePath("AnimatedSprite2D:flip_h")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 1.8),
+"times": PackedFloat32Array(0.2, 1.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, false]
@@ -303,7 +381,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0.2),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [&"Dash", 1.0, false],
+"args": [&"DashRight", 1.0, false],
 "method": &"play"
 }]
 }
@@ -328,7 +406,7 @@ tracks/4/path = NodePath("AnimatedSprite2D:flip_h")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 1.8),
+"times": PackedFloat32Array(0.2, 1.8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -414,6 +492,7 @@ _data = {
 }
 
 [node name="moon" type="CharacterBody2D" unique_id=707982082]
+scale = Vector2(1.2, 1.2)
 collision_layer = 98
 collision_mask = 98
 script = ExtResource("1_pan6x")
@@ -422,14 +501,13 @@ script = ExtResource("1_pan6x")
 position = Vector2(0, -24)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_7ag2w")
-animation = &"Idle"
-frame_progress = 0.63860494
+animation = &"WalkingRight"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1453578428]
 shape = SubResource("CircleShape2D_y244t")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1527775622]
-position = Vector2(0, 56)
+position = Vector2(0, 44.166653)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_7ag2w")
 
