@@ -37,6 +37,7 @@ var arena: PackedScene = load("res://Arena/Arena.tscn")
 @export var water_gravity: float = 1200.0
 @export var water_acceleration: float = 20
 
+var left: bool = true
 
 func _ready() -> void:
 	DayNight.timeChange.connect(time_change.bind())
@@ -95,8 +96,45 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += Vector2(0, gravity) * delta
 	
+	if left:
+		$Sprites/Idle.flip_h = false
+	else:
+		$Sprites/Idle.flip_h = true
+	
+	if not $Sprites/AnimationPlayer.current_animation == "Swing Left" and not $Sprites/AnimationPlayer.current_animation == "Swing Right" and not $Sprites/AnimationPlayer.current_animation == "Swing Down" and not $Sprites/AnimationPlayer.current_animation == "Swing Up":
+		if velocity == Vector2(0, 0) and is_on_floor() and $Sprites/AnimationPlayer.current_animation != "Idle":
+			$Sprites/AnimationPlayer.play("Idle")
+		if velocity.y < 0 and velocity.x < 0 and $Sprites/AnimationPlayer.current_animation != "Jump Left":
+			$Sprites/AnimationPlayer.play("Jump Left")
+			left = true
+		elif velocity.y < 0 and velocity.x > 0 and $Sprites/AnimationPlayer.current_animation != "Jump Right":
+			$Sprites/AnimationPlayer.play("Jump Right")
+			left = false
+		elif velocity.y < 0 and velocity.x == 0 and ($Sprites/AnimationPlayer.current_animation != "Jump Right" or $Sprites/AnimationPlayer.current_animation != "Jump Left"):
+			if left:
+				$Sprites/AnimationPlayer.play("Jump Left")
+			elif left == false:
+				$Sprites/AnimationPlayer.play("Jump Right")
+		elif velocity.y > 0 and velocity.x < 0 and $Sprites/AnimationPlayer.current_animation != "Falling Left":
+			$Sprites/AnimationPlayer.play("Falling Left")
+			left = true
+		elif velocity.y > 0 and velocity.x > 0 and $Sprites/AnimationPlayer.current_animation != "Falling Right":
+			$Sprites/AnimationPlayer.play("Falling Right")
+			left = false
+		elif velocity.y > 0 and velocity.x == 0 and ($Sprites/AnimationPlayer.current_animation != "Falling Right" or $Sprites/AnimationPlayer.current_animation != "Falling Left"):
+			if left:
+				$Sprites/AnimationPlayer.play("Falling Left")
+			elif left == false:
+				$Sprites/AnimationPlayer.play("Falling Right")
+	
 	# Handle jump.
 	if Input.is_action_just_pressed("Jump") and can_jump == true and can_move:
+		if left:
+			if not $Sprites/AnimationPlayer.current_animation == "Swing Left" and not $Sprites/AnimationPlayer.current_animation == "Swing Right" and not $Sprites/AnimationPlayer.current_animation == "Swing Down" and not $Sprites/AnimationPlayer.current_animation == "Swing Up":
+				$Sprites/AnimationPlayer.play("Jump Left")
+		else:
+			if not $Sprites/AnimationPlayer.current_animation == "Swing Left" and not $Sprites/AnimationPlayer.current_animation == "Swing Right" and not $Sprites/AnimationPlayer.current_animation == "Swing Down" and not $Sprites/AnimationPlayer.current_animation == "Swing Up":
+				$Sprites/AnimationPlayer.play("Jump Right")
 		velocity.y = jump_velocity
 		can_jump = false
 	 
@@ -106,6 +144,15 @@ func _physics_process(delta: float) -> void:
 	
 	# Get the input direction and handle the acceleration/deceleration.
 	var direction := Input.get_axis("Left", "Right")
+	if velocity.x > 0 and can_move and is_on_floor():
+		if not $Sprites/AnimationPlayer.current_animation == "Swing Left" and not $Sprites/AnimationPlayer.current_animation == "Swing Right" and not $Sprites/AnimationPlayer.current_animation == "Swing Down" and not $Sprites/AnimationPlayer.current_animation == "Swing Up":
+			$Sprites/AnimationPlayer.play("Run Right")
+		left = false
+	elif velocity.x < 0 and can_move and is_on_floor():
+		if not $Sprites/AnimationPlayer.current_animation == "Swing Left" and not $Sprites/AnimationPlayer.current_animation == "Swing Right" and not $Sprites/AnimationPlayer.current_animation == "Swing Down" and not $Sprites/AnimationPlayer.current_animation == "Swing Up":
+			$Sprites/AnimationPlayer.play("Run Left")
+		left = true
+
 	if is_on_ice and is_on_floor():
 		if direction > 0 and can_move:
 			velocity.x = move_toward(velocity.x, max_speed, ice_acceleration)
@@ -134,21 +181,29 @@ func _physics_process(delta: float) -> void:
 	
 																				
 	#Sword
-	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Left") and not Input.is_action_pressed("Down") and not Input.is_action_pressed("Up") and $Sword/Cooldown.is_stopped():
+	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Left") and not Input.is_action_pressed("Down") and not Input.is_action_pressed("Up") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
 		$Sword/SwingAnimationPlayer.play("SwingLeft")
-	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Right") and not Input.is_action_pressed("Down") and not Input.is_action_pressed("Up") and $Sword/Cooldown.is_stopped():
+		$Sprites/AnimationPlayer.stop()
+		$Sprites/AnimationPlayer.play("Swing Left")
+	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Right") and not Input.is_action_pressed("Down") and not Input.is_action_pressed("Up") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
 		$Sword/SwingAnimationPlayer.play("SwingRight")
-	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and not Input.is_action_pressed("Left") and not Input.is_action_pressed("Right") and $Sword/Cooldown.is_stopped():
+		$Sprites/AnimationPlayer.stop()
+		$Sprites/AnimationPlayer.play("Swing Right")
+	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and not Input.is_action_pressed("Left") and not Input.is_action_pressed("Right") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
 		$Sword/SwingAnimationPlayer.play("SwingUp")
-	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and Input.is_action_pressed("Left") and $Sword/Cooldown.is_stopped():
+		$Sprites/AnimationPlayer.stop()
+		$Sprites/AnimationPlayer.play("Swing Up")
+	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and Input.is_action_pressed("Left") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
 		$Sword/SwingAnimationPlayer.play("SwingUpLeft")
-	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and Input.is_action_pressed("Right") and $Sword/Cooldown.is_stopped():
+	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and Input.is_action_pressed("Right") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
 		$Sword/SwingAnimationPlayer.play("SwingUpRight")
-	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and not Input.is_action_pressed("Left") and not Input.is_action_pressed("Right") and not is_on_floor() and $Sword/Cooldown.is_stopped():
+	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and not Input.is_action_pressed("Left") and not Input.is_action_pressed("Right") and not is_on_floor() and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
 		$Sword/SwingAnimationPlayer.play("SwingDown")
-	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and Input.is_action_pressed("Left") and not is_on_floor() and $Sword/Cooldown.is_stopped():
+		$Sprites/AnimationPlayer.stop()
+		$Sprites/AnimationPlayer.play("Swing Down")
+	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and Input.is_action_pressed("Left") and not is_on_floor() and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
 		$Sword/SwingAnimationPlayer.play("SwingDownLeft")
-	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and Input.is_action_pressed("Right") and not is_on_floor() and $Sword/Cooldown.is_stopped():
+	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and Input.is_action_pressed("Right") and not is_on_floor() and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
 		$Sword/SwingAnimationPlayer.play("SwingDownRight")
 																				
 	#fight
