@@ -6,3 +6,4 @@ extends Node
 
 func Death() -> void:
 	Player.position = Current_Respawn_Point.position
+	PlayerHealth.current_health = PlayerHealth.max_health

@@ -1,0 +1,431 @@
+[gd_scene format=4 uid="uid://suv6nx61djd0"]
+
+[ext_resource type="PackedScene" uid="uid://fjf4xi0xe1ol" path="res://Main Stage/Assets/Scenes/water_ice.tscn" id="1_661re"]
+[ext_resource type="Script" uid="uid://bpjxy2d52rusi" path="res://Arena/arena.gd" id="1_tqys7"]
+[ext_resource type="PackedScene" uid="uid://binkmxiyysk3w" path="res://Main Stage/Assets/Scenes/Spike.tscn" id="2_ifb4t"]
+[ext_resource type="PackedScene" uid="uid://dfn54eg2nofxh" path="res://Player/Player/player.tscn" id="2_ndmwc"]
+[ext_resource type="PackedScene" uid="uid://cfnmcecslcmx2" path="res://Main Stage/Assets/Scenes/Temp/temp_ground.tscn" id="3_tqys7"]
+[ext_resource type="PackedScene" uid="uid://br1kmn5tmxnq5" path="res://Main Stage/Assets/Scenes/Temp/temp_Day_Plat.tscn" id="4_ndmwc"]
+[ext_resource type="PackedScene" uid="uid://fc27a7at3he3" path="res://Main Stage/Assets/Scenes/Temp/temp_puddle.tscn" id="7_wn8xa"]
+[ext_resource type="Script" uid="uid://28ks34i0jun3" path="res://Arena/death.gd" id="9_wn8xa"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_gekt2"]
+resource_name = "Water"
+scenes/1/scene = ExtResource("1_661re")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_wn8xa"]
+resource_name = "Spikes"
+scenes/1/scene = ExtResource("2_ifb4t")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_fv1ta"]
+resource_name = "Temp"
+scenes/1/scene = ExtResource("3_tqys7")
+scenes/2/scene = ExtResource("7_wn8xa")
+scenes/3/scene = ExtResource("4_ndmwc")
+
+[sub_resource type="TileSet" id="TileSet_pa6jk"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetScenesCollectionSource_gekt2")
+sources/1 = SubResource("TileSetScenesCollectionSource_wn8xa")
+sources/2 = SubResource("TileSetScenesCollectionSource_fv1ta")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gekt2"]
+size = Vector2(23, 667)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1pbkm"]
+size = Vector2(1333, 42)
+
+[sub_resource type="Animation" id="Animation_wn8xa"]
+resource_name = "Death"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Death:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Death/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 1.0333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1), Color(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Death/VSplitContainer:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_fv1ta"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Death:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Death/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Death/VSplitContainer:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_pa6jk"]
+resource_name = "SpawnMoon"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"spwan_moon"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_gekt2"]
+resource_name = "SpawnSun"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"spwan_sun"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wn8xa"]
+_data = {
+&"Death": SubResource("Animation_wn8xa"),
+&"RESET": SubResource("Animation_fv1ta"),
+&"SpawnMoon": SubResource("Animation_pa6jk"),
+&"SpawnSun": SubResource("Animation_gekt2")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fecal"]
+bg_color = Color(0.042968746, 0.38671875, 0.06206598, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1o1ek"]
+bg_color = Color(0.6554891, 0.8984375, 0.65027684, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bcfcc"]
+bg_color = Color(0.31868118, 0.6640625, 0.33442608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wn8xa"]
+bg_color = Color(0.043137256, 0.3882353, 0.0627451, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gg6n8"]
+bg_color = Color(0.3882353, 0.008905208, 0.020492831, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcb6q"]
+bg_color = Color(1, 0.7700947, 0.8075785, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crsbg"]
+bg_color = Color(1, 0.3647059, 0.3254902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fv1ta"]
+bg_color = Color(0.3882353, 0.007843138, 0.019607844, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[node name="Arena" type="Node2D" unique_id=189079996]
+script = ExtResource("1_tqys7")
+
+[node name="Spawn Day" type="Marker2D" parent="." unique_id=1870938936]
+position = Vector2(0, -104)
+scale = Vector2(1, 1.031006)
+
+[node name="Spawn Night" type="Marker2D" parent="." unique_id=1947042163]
+position = Vector2(0, 152)
+scale = Vector2(1, 1.031006)
+
+[node name="Sun_spawnpoint" type="Marker2D" parent="." unique_id=2123593719]
+position = Vector2(456, -232)
+scale = Vector2(1, 1.031006)
+
+[node name="Moon_spawnpoint" type="Marker2D" parent="." unique_id=10378402]
+position = Vector2(-448, 128)
+scale = Vector2(1, 1.031006)
+
+[node name="Player" parent="." unique_id=978872369 instance=ExtResource("2_ndmwc")]
+position = Vector2(-544, 152)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=206092470]
+position = Vector2(-640, -359)
+tile_map_data = PackedByteArray("AAAAABIAAgAAAAAAAQAAABMAAgAAAAAAAQAAABQAAgAAAAAAAQAAABUAAgAAAAAAAQAAABYAAgAAAAAAAQABABIAAgAAAAAAAQABABMAAgAAAAAAAQABABQAAgAAAAAAAQABABUAAgAAAAAAAQABABYAAgAAAAAAAQACABIAAgAAAAAAAQACABMAAgAAAAAAAQACABQAAgAAAAAAAQACABUAAgAAAAAAAQACABYAAgAAAAAAAQADABIAAgAAAAAAAgADABMAAgAAAAAAAQADABQAAgAAAAAAAQADABUAAgAAAAAAAQADABYAAgAAAAAAAQAEABIAAgAAAAAAAgAEABMAAgAAAAAAAQAEABQAAgAAAAAAAQAEABUAAgAAAAAAAQAEABYAAgAAAAAAAQAFABIAAgAAAAAAAgAFABMAAgAAAAAAAQAFABQAAgAAAAAAAQAFABUAAgAAAAAAAQAFABYAAgAAAAAAAQAGABIAAgAAAAAAAgAGABMAAgAAAAAAAQAGABQAAgAAAAAAAQAGABUAAgAAAAAAAQAGABYAAgAAAAAAAQAHABIAAgAAAAAAAgAHABMAAgAAAAAAAQAHABQAAgAAAAAAAQAHABUAAgAAAAAAAQAHABYAAgAAAAAAAQAIABIAAgAAAAAAAQAIABMAAgAAAAAAAQAIABQAAgAAAAAAAQAIABUAAgAAAAAAAQAIABYAAgAAAAAAAQAJABIAAgAAAAAAAQAJABMAAgAAAAAAAQAJABQAAgAAAAAAAQAJABUAAgAAAAAAAQAJABYAAgAAAAAAAQAKABIAAgAAAAAAAQAKABMAAgAAAAAAAQAKABQAAgAAAAAAAQAKABUAAgAAAAAAAQAKABYAAgAAAAAAAQALABIAAgAAAAAAAQALABMAAgAAAAAAAQALABQAAgAAAAAAAQALABUAAgAAAAAAAQALABYAAgAAAAAAAQAMABIAAgAAAAAAAQAMABMAAgAAAAAAAQAMABQAAgAAAAAAAQAMABUAAgAAAAAAAQAMABYAAgAAAAAAAQANABIAAAAAAAAAAQANABMAAgAAAAAAAQANABQAAgAAAAAAAQANABUAAgAAAAAAAQANABYAAgAAAAAAAQAOABIAAAAAAAAAAQAOABMAAgAAAAAAAQAOABQAAgAAAAAAAQAOABUAAgAAAAAAAQAOABYAAgAAAAAAAQAPABIAAAAAAAAAAQAPABMAAgAAAAAAAQAPABQAAgAAAAAAAQAPABUAAgAAAAAAAQAPABYAAgAAAAAAAQAQABIAAAAAAAAAAQAQABMAAAAAAAAAAQAQABQAAgAAAAAAAQAQABUAAgAAAAAAAQAQABYAAgAAAAAAAQARABIAAAAAAAAAAQARABMAAAAAAAAAAQARABQAAgAAAAAAAQARABUAAgAAAAAAAQARABYAAgAAAAAAAQASABIAAAAAAAAAAQASABMAAAAAAAAAAQASABUAAgAAAAAAAQASABYAAgAAAAAAAQATABIAAAAAAAAAAQATABMAAAAAAAAAAQATABUAAgAAAAAAAQATABYAAgAAAAAAAQAUABIAAAAAAAAAAQAUABMAAAAAAAAAAQAUABUAAgAAAAAAAQAUABYAAgAAAAAAAQAVABIAAAAAAAAAAQAVABMAAAAAAAAAAQAVABUAAgAAAAAAAQAVABYAAgAAAAAAAQAWABIAAAAAAAAAAQAWABMAAAAAAAAAAQAWABQAAgAAAAAAAQAWABUAAgAAAAAAAQAWABYAAgAAAAAAAQAXABIAAAAAAAAAAQAXABMAAAAAAAAAAQAXABQAAgAAAAAAAQAXABUAAgAAAAAAAQAXABYAAgAAAAAAAQAYABIAAAAAAAAAAQAYABMAAgAAAAAAAQAYABQAAgAAAAAAAQAYABUAAgAAAAAAAQAYABYAAgAAAAAAAQAZABIAAAAAAAAAAQAZABMAAgAAAAAAAQAZABQAAgAAAAAAAQAZABUAAgAAAAAAAQAZABYAAgAAAAAAAQAaABIAAAAAAAAAAQAaABMAAgAAAAAAAQAaABQAAgAAAAAAAQAaABUAAgAAAAAAAQAaABYAAgAAAAAAAQAbABIAAgAAAAAAAQAbABMAAgAAAAAAAQAbABQAAgAAAAAAAQAbABUAAgAAAAAAAQAbABYAAgAAAAAAAQAcABIAAgAAAAAAAQAcABMAAgAAAAAAAQAcABQAAgAAAAAAAQAcABUAAgAAAAAAAQAcABYAAgAAAAAAAQAdABIAAgAAAAAAAQAdABMAAgAAAAAAAQAdABQAAgAAAAAAAQAdABUAAgAAAAAAAQAdABYAAgAAAAAAAQAeABIAAgAAAAAAAQAeABMAAgAAAAAAAQAeABQAAgAAAAAAAQAeABUAAgAAAAAAAQAeABYAAgAAAAAAAQAfABIAAgAAAAAAAQAfABMAAgAAAAAAAQAfABQAAgAAAAAAAQAfABUAAgAAAAAAAQAfABYAAgAAAAAAAQAgABIAAgAAAAAAAgAgABMAAgAAAAAAAQAgABQAAgAAAAAAAQAgABUAAgAAAAAAAQAgABYAAgAAAAAAAQAhABIAAgAAAAAAAgAhABMAAgAAAAAAAQAhABQAAgAAAAAAAQAhABUAAgAAAAAAAQAhABYAAgAAAAAAAQAiABIAAgAAAAAAAgAiABMAAgAAAAAAAQAiABQAAgAAAAAAAQAiABUAAgAAAAAAAQAiABYAAgAAAAAAAQAjABIAAgAAAAAAAgAjABMAAgAAAAAAAQAjABQAAgAAAAAAAQAjABUAAgAAAAAAAQAjABYAAgAAAAAAAQAkABIAAgAAAAAAAgAkABMAAgAAAAAAAQAkABQAAgAAAAAAAQAkABUAAgAAAAAAAQAkABYAAgAAAAAAAQAlABIAAgAAAAAAAQAlABMAAgAAAAAAAQAlABQAAgAAAAAAAQAlABUAAgAAAAAAAQAlABYAAgAAAAAAAQAmABIAAgAAAAAAAQAmABMAAgAAAAAAAQAmABQAAgAAAAAAAQAmABUAAgAAAAAAAQAmABYAAgAAAAAAAQAnABIAAgAAAAAAAQAnABMAAgAAAAAAAQAnABQAAgAAAAAAAQAnABUAAgAAAAAAAQAnABYAAgAAAAAAAQAOAA8AAgAAAAAAAwAPAA8AAgAAAAAAAwAQAA8AAgAAAAAAAwAYAA8AAgAAAAAAAwAXAA8AAgAAAAAAAwAWAA8AAgAAAAAAAwASAAsAAgAAAAAAAwATAAsAAgAAAAAAAwAUAAsAAgAAAAAAAwAVAAsAAgAAAAAAAwARAA8AAgAAAAAAAwAZAA8AAgAAAAAAAwANAA8AAgAAAAAAAwAgAAgAAgAAAAAAAwAhAAgAAgAAAAAAAwAiAAgAAgAAAAAAAwAGAAgAAgAAAAAAAwAEAAgAAgAAAAAAAwAFAAgAAgAAAAAAAwAHAAgAAgAAAAAAAwAjAAgAAgAAAAAAAwD//xIAAgAAAAAAAQD//xMAAgAAAAAAAQD//xQAAgAAAAAAAQD//xUAAgAAAAAAAQD//xYAAgAAAAAAAQAoABIAAgAAAAAAAQAoABMAAgAAAAAAAQAoABQAAgAAAAAAAQAoABUAAgAAAAAAAQAoABYAAgAAAAAAAQADAAgAAgAAAAAAAwAkAAgAAgAAAAAAAwAaAA8AAgAAAAAAAwAWAAsAAgAAAAAAAwARAAsAAgAAAAAAAwASABQAAAAAAAAAAQATABQAAAAAAAAAAQAUABQAAAAAAAAAAQAVABQAAAAAAAAAAQA=")
+tile_set = SubResource("TileSet_pa6jk")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=947966714]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=192964998]
+position = Vector2(-640, -360)
+collision_layer = 65
+collision_mask = 65
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1615871851]
+position = Vector2(-12, 239)
+shape = SubResource("RectangleShape2D_gekt2")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1037911346]
+position = Vector2(663, -355)
+collision_layer = 65
+collision_mask = 65
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=365465096]
+position = Vector2(-11.5, 242.5)
+shape = SubResource("RectangleShape2D_gekt2")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1591340150]
+position = Vector2(663, -355)
+collision_layer = 65
+collision_mask = 65
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=781108452]
+position = Vector2(-663, -29)
+shape = SubResource("RectangleShape2D_1pbkm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=171556244]
+libraries/ = SubResource("AnimationLibrary_wn8xa")
+
+[node name="Death" type="Control" parent="." unique_id=960582194]
+process_mode = 3
+visible = false
+top_level = true
+z_index = 6
+layout_mode = 3
+anchor_left = -0.51900005
+anchor_top = -0.55600005
+anchor_right = 0.51900005
+anchor_bottom = 0.55600005
+offset_left = 664.32007
+offset_top = 400.32004
+offset_right = -664.32007
+offset_bottom = -400.32004
+offset_transform_scale = Vector2(2, 2)
+script = ExtResource("9_wn8xa")
+
+[node name="ColorRect" type="ColorRect" parent="Death" unique_id=940636883]
+layout_mode = 0
+offset_left = -688.0
+offset_top = -400.0
+offset_right = 680.0
+offset_bottom = 400.0
+color = Color(0, 0, 0, 1)
+
+[node name="VSplitContainer" type="VSplitContainer" parent="Death" unique_id=1639697312]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+split_offsets = PackedInt32Array(12)
+split_offset = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Death/VSplitContainer" unique_id=51763236]
+layout_mode = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -137)
+
+[node name="Label" type="Label" parent="Death/VSplitContainer/VBoxContainer" unique_id=1451316184]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "You Died"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Death/VSplitContainer/VBoxContainer" unique_id=412543003]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Continue?"
+horizontal_alignment = 1
+minimum_font_size = 8
+
+[node name="VBoxContainer2" type="HBoxContainer" parent="Death/VSplitContainer" unique_id=1667257959]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_scale = Vector2(0.5, 0.5)
+theme_override_constants/separation = 28
+
+[node name="Continue" type="Button" parent="Death/VSplitContainer/VBoxContainer2" unique_id=734824424]
+layout_mode = 2
+theme_override_constants/click_margin = 20
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_fecal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1o1ek")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bcfcc")
+theme_override_styles/focus = SubResource("StyleBoxFlat_wn8xa")
+text = "Continue"
+
+[node name="Quit" type="Button" parent="Death/VSplitContainer/VBoxContainer2" unique_id=1510519135]
+layout_mode = 2
+theme_override_constants/click_margin = 20
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_gg6n8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xcb6q")
+theme_override_styles/hover = SubResource("StyleBoxFlat_crsbg")
+theme_override_styles/focus = SubResource("StyleBoxFlat_fv1ta")
+text = "Quit?"
+
+[connection signal="visibility_changed" from="Death/VSplitContainer" to="Death" method="_on_v_split_container_visibility_changed"]
+[connection signal="pressed" from="Death/VSplitContainer/VBoxContainer2/Continue" to="Death" method="_on_continue_pressed"]
+[connection signal="pressed" from="Death/VSplitContainer/VBoxContainer2/Quit" to="Death" method="_on_quit_pressed"]

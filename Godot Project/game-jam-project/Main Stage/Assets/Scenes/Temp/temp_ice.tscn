@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ctc01vu8jxp1g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b3ksv"]
+size = Vector2(32, 32)
+
+[sub_resource type="Gradient" id="Gradient_wg77m"]
+offsets = PackedFloat32Array(0.008130081)
+colors = PackedColorArray(0.42974102, 0.91006714, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vcwhe"]
+gradient = SubResource("Gradient_wg77m")
+width = 32
+height = 32
+
+[node name="Temp Ice" type="StaticBody2D" unique_id=1612559170]
+collision_layer = 73
+collision_mask = 73
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2044140442]
+position = Vector2(0, 1.5258789e-05)
+shape = SubResource("RectangleShape2D_b3ksv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1164173715]
+position = Vector2(0, -2.2888184e-05)
+texture = SubResource("GradientTexture2D_vcwhe")

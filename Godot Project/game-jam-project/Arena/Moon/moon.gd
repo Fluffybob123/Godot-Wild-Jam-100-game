@@ -1,0 +1,137 @@
+extends CharacterBody2D
+
+@export var health: int = 15
+
+@export var movementX: float = 0
+@export var speed: float = 180
+@export var max_speed: float = 300
+@export var can_move: bool = true
+@export var Idle: bool = false
+@export var gravity: float = 600
+@export var gravity_enabled: bool = true
+var rng = RandomNumberGenerator.new()
+
+
+func _ready() -> void:
+	health = 15
+	$cooldown.start()
+	$Jump.start()
+	$IdleCooldown.start()
+
+func _physics_process(delta: float) -> void:
+	
+	velocity.x = movementX
+	if can_move == false:
+		movementX = 0
+		velocity = Vector2(0, 0)
+		gravity_enabled = false 
+	
+	if Idle == true:
+		movementX = 0
+		velocity = Vector2(0, 0)
+	
+	if Boss.playerPos.x >= position.x and not $AnimationPlayer.is_playing():
+		$AnimatedSprite2D.flip_h = false
+	elif Boss.playerPos.x < position.x and not $AnimationPlayer.is_playing():
+		$AnimatedSprite2D.flip_h = true
+	
+	if not is_on_floor() and gravity_enabled:
+		velocity.y += gravity * delta
+	if not is_on_floor() and  not gravity_enabled:
+		var start_Y_velocity = velocity.y
+		velocity.y = move_toward(start_Y_velocity, 0, 2) 
+	
+	
+	move_and_slide()
+	
+	
+	if not $AnimationPlayer.is_playing() and is_on_floor() and gravity_enabled and can_move and not Idle:
+		if position.x < Boss.playerPos.x:
+			movementX = move_toward(0, max_speed, speed)
+			if $cooldown.is_stopped():
+				$cooldown.start(1)
+		elif position.x > Boss.playerPos.x:
+			movementX = move_toward(0, -max_speed, speed)
+			if $cooldown.is_stopped():
+				$cooldown.start(1)
+	elif not $AnimationPlayer.is_playing() and not is_on_floor() and gravity_enabled and can_move and not Idle:
+		if position.x < Boss.playerPos.x:
+			movementX = move_toward(0, max_speed, speed / 2)
+			if $cooldown.is_stopped():
+				$cooldown.start(1)
+		elif position.x > Boss.playerPos.x:
+			movementX = move_toward(0, -max_speed, speed / 2)
+			if $cooldown.is_stopped():
+				$cooldown.start(1)
+	
+	if not $AnimationPlayer.is_playing() and is_on_floor() and movementX == 0:
+		$AnimatedSprite2D.play("Idle")
+
+func Dash_rng(jumped: bool) -> void:
+	if not $AnimationPlayer.is_playing():
+		if jumped == false and Boss.playerPos.y < position.y:
+			print("JumpDash")
+			Jump()
+		
+		if position.x <= -544.0:
+			Dash(true)
+		elif position.x >= 544.0:
+			Dash(false)
+		elif position.x > Boss.playerPos.x:
+			Dash(false)
+		elif position.x < Boss.playerPos.x:
+			Dash(true)
+		else:
+			var direction = rng.randi_range(1, 2)
+			print(direction)
+			if direction == 1:
+				Dash(false)
+			elif direction == 2:
+				Dash(true)
+
+func Dash(direction_left: bool) -> void:
+	if direction_left:
+		if not $AnimationPlayer.is_playing() and can_move and not Idle: 
+			$AnimationPlayer.play("Dash_Left")
+			$cooldown.start()
+	else:
+		if not $AnimationPlayer.is_playing() and can_move and not Idle:
+			$AnimationPlayer.play("Dash_Right")
+			$cooldown.start()
+		
+		
+
+
+func _on_cooldown_timeout() -> void:
+	Dash_rng(false)
+
+func Jump() -> void:
+	if not $AnimationPlayer.is_playing() and can_move and not Idle and is_on_floor():
+		if position.x <= -544 or position.x >= 544.0:
+			velocity.y += -600
+		else:
+			velocity.y += -150
+
+func _on_jump_timeout() -> void:
+	if Boss.playerPos.y < position.y:
+		print("jump")
+		Jump()
+		$Jump.start()
+
+
+func _on_hitbox_area_entered(_area: Area2D) -> void:
+	health -= 1
+	$hitbox/hit.play("hit")
+	if health <= 0:
+		$"../Player".beat_boss("moon")
+		$AnimationPlayer.play("Death")
+
+
+func _on_idle_cooldown_timeout() -> void:
+	if not $AnimationPlayer.is_playing() and is_on_floor():
+		Idle = true
+	$Idle.start()
+
+func _on_idle_timeout() -> void:
+	Idle = false
+	$IdleCooldown.start()
