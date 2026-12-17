@@ -3,8 +3,8 @@ extends CharacterBody2D
 @export var health: int = 8
 
 @export var movementX: float = 0
-@export var speed: float = 180
-@export var max_speed: float = 300
+@export var speed: float = 150
+@export var max_speed: float = 250
 @export var can_move: bool = true
 @export var gravity: float = 600
 @export var gravity_enabled: bool = true
@@ -70,6 +70,18 @@ func _physics_process(delta: float) -> void:
 	
 	if not $AnimationPlayer.is_playing() and is_on_floor() and movementX == 0:
 		$AnimatedSprite2D.play("Idle")
+	elif not $AnimationPlayer.is_playing() and is_on_floor() and movementX > 0 and not $AnimatedSprite2D.animation == "WalkingRight":
+		$AnimatedSprite2D.flip_h = false
+		$AnimatedSprite2D.play("WalkingRight")
+	elif not $AnimationPlayer.is_playing() and is_on_floor() and movementX < 0 and not $AnimatedSprite2D.animation == "WalkingLeft":
+		$AnimatedSprite2D.flip_h = true
+		$AnimatedSprite2D.play("WalkingLeft")
+	elif not $AnimationPlayer.is_playing() and not is_on_floor() and movementX > 0 and not $AnimatedSprite2D.animation == "DashRight":
+		$AnimatedSprite2D.flip_h = false
+		$AnimatedSprite2D.play("DashRight")
+	elif not $AnimationPlayer.is_playing() and not is_on_floor() and movementX < 0 and not $AnimatedSprite2D.animation == "DashLeft":
+		$AnimatedSprite2D.flip_h = true
+		$AnimatedSprite2D.play("DashLeft")
 
 func Dash_rng(jumped: bool) -> void:
 	if not $AnimationPlayer.is_playing():
@@ -117,10 +129,10 @@ func Jump() -> void:
 		@warning_ignore("narrowing_conversion")
 		if position.y > 0 and Boss.playerPos.y < 0 :
 			print("HighJump")
-			velocity.y += -650
+			velocity.y += -600
 		else:
 			print("LowJump")
-			velocity.y += -550
+			velocity.y += -500
 
 
 func _on_cooldown_timeout() -> void:

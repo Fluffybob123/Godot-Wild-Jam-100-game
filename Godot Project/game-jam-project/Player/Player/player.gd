@@ -262,8 +262,7 @@ func take_dmg():
 		if PlayerHealth.current_health <= 0:
 			player_death()
 		$Iframes.start()
-		$Boss_Detector.monitoring = false
-		$Spike_Detector.monitoring = false
+		can_take_dmg = false
 		$Hit/AnimationPlayer.play("hit")
 		FreezeFrame.freeze_frame(0.1, 0.05)
 		velocity = -velocity
@@ -326,5 +325,4 @@ func _on_challenge_pressed() -> void:
 
 
 func _on_iframes_timeout() -> void:
-	$Boss_Detector.monitoring = true
-	$Spike_Detector.monitoring = true
+	can_take_dmg = true
