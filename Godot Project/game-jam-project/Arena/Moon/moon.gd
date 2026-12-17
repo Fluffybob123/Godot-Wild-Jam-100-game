@@ -13,6 +13,7 @@ var rng = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	health = 15
 	$cooldown.start()
 	$Jump.start()
 	$IdleCooldown.start()
@@ -71,7 +72,12 @@ func Dash_rng(jumped: bool) -> void:
 		if jumped == false and Boss.playerPos.y < position.y:
 			print("JumpDash")
 			Jump()
-		if position.x > Boss.playerPos.x:
+		
+		if position.x <= -544.0:
+			Dash(true)
+		elif position.x >= 544.0:
+			Dash(false)
+		elif position.x > Boss.playerPos.x:
 			Dash(false)
 		elif position.x < Boss.playerPos.x:
 			Dash(true)
@@ -95,14 +101,16 @@ func Dash(direction_left: bool) -> void:
 		
 		
 
-func Jump() -> void:
-	if not $AnimationPlayer.is_playing() and can_move and not Idle and is_on_floor():
-			velocity.y += -150
-
 
 func _on_cooldown_timeout() -> void:
 	Dash_rng(false)
 
+func Jump() -> void:
+	if not $AnimationPlayer.is_playing() and can_move and not Idle and is_on_floor():
+		if position.x <= -544 or position.x >= 544.0:
+			velocity.y += -600
+		else:
+			velocity.y += -150
 
 func _on_jump_timeout() -> void:
 	if Boss.playerPos.y < position.y:
@@ -115,7 +123,7 @@ func _on_hitbox_area_entered(_area: Area2D) -> void:
 	health -= 1
 	$hitbox/hit.play("hit")
 	if health <= 0:
-		$"../Player".beat_boss("sun")
+		$"../Player".beat_boss("moon")
 		$AnimationPlayer.play("Death")
 
 

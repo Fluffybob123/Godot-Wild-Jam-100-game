@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0blt47wmia1k" path="res://Arena/Moon/moon.gd" id="1_pan6x"]
 [ext_resource type="Texture2D" uid="uid://bqm4ntu7ama58" path="res://Arena/Moon/Sprites/moon-dash.png" id="2_pan6x"]
-[ext_resource type="Texture2D" uid="uid://76dk6s4vwukc" path="res://Arena/Moon/Sprites/moon-idle.png" id="3_ct7vl"]
+[ext_resource type="Texture2D" uid="uid://cl8fs7umcluud" path="res://Arena/Moon/Sprites/moon-idle.png" id="3_ct7vl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_auijv"]
 atlas = ExtResource("2_pan6x")
@@ -451,7 +451,7 @@ wait_time = 4.0
 one_shot = true
 
 [node name="Jump" type="Timer" parent="." unique_id=2040538862]
-wait_time = 5.0
+wait_time = 4.0
 one_shot = true
 
 [node name="Idle" type="Timer" parent="." unique_id=744336217]

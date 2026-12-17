@@ -12,6 +12,7 @@ var rng = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	health = 8
 	$cooldown.start()
 	$Jump.start()
 

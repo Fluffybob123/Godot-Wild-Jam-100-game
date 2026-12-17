@@ -203,6 +203,23 @@ expand_margin_top = 2.0
 expand_margin_right = 4.0
 expand_margin_bottom = 2.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wn8xa"]
+bg_color = Color(0.043137256, 0.3882353, 0.0627451, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gg6n8"]
 bg_color = Color(0.3882353, 0.008905208, 0.020492831, 1)
 border_width_left = 2
@@ -251,6 +268,23 @@ expand_margin_top = 2.0
 expand_margin_right = 4.0
 expand_margin_bottom = 2.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fv1ta"]
+bg_color = Color(0.3882353, 0.007843138, 0.019607844, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
 [node name="Arena" type="Node2D" unique_id=189079996]
 script = ExtResource("1_tqys7")
 
@@ -271,7 +305,7 @@ position = Vector2(-448, 128)
 scale = Vector2(1, 1.031006)
 
 [node name="Player" parent="." unique_id=978872369 instance=ExtResource("2_ndmwc")]
-position = Vector2(-320, 176)
+position = Vector2(-544, 152)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=206092470]
 position = Vector2(-640, -359)
@@ -379,6 +413,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_fecal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_1o1ek")
 theme_override_styles/hover = SubResource("StyleBoxFlat_bcfcc")
+theme_override_styles/focus = SubResource("StyleBoxFlat_wn8xa")
 text = "Continue"
 
 [node name="Quit" type="Button" parent="Death/VSplitContainer/VBoxContainer2" unique_id=1510519135]
@@ -388,6 +423,7 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_gg6n8")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_xcb6q")
 theme_override_styles/hover = SubResource("StyleBoxFlat_crsbg")
+theme_override_styles/focus = SubResource("StyleBoxFlat_fv1ta")
 text = "Quit?"
 
 [connection signal="visibility_changed" from="Death/VSplitContainer" to="Death" method="_on_v_split_container_visibility_changed"]

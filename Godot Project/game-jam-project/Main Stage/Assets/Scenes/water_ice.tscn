@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://fjf4xi0xe1ol"]
 
-[ext_resource type="Script" uid="uid://cq216uu7q56y6" path="res://Main Stage/Assets/Scenes/water_ice.gd" id="1_wh4ao"]
+[ext_resource type="Script" uid="uid://cq216uu7q56y6" path="res://Main Stage/Assets/Scripts/water_ice.gd" id="1_wh4ao"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gyf4o"]
 size = Vector2(32, 32)

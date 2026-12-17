@@ -8,6 +8,7 @@ var arena: PackedScene = load("res://Arena/Arena.tscn")
 @export var jump_velocity = -490.0
 @export var can_jump: bool
 @export var can_move: bool = true
+@export var can_take_dmg: bool = true
 @export var frozen: bool = false
 @export var acceleration: float = 75
 @export var friction: float = 150
@@ -49,6 +50,7 @@ func _ready() -> void:
 	
 	#Changes for night
 	if DayNight.isDay == false:
+		$PointLight2D.enabled = true
 		max_speed = night_max_speed
 		jump_velocity = night_jump_velocity
 		acceleration = night_acceleration
@@ -56,6 +58,7 @@ func _ready() -> void:
 		air_drag = night_air_drag
 		gravity = night_gravity
 	else:
+		$PointLight2D.enabled = false
 		max_speed = day_max_speed
 		jump_velocity = day_jump_velocity
 		acceleration = day_acceleration
@@ -89,6 +92,15 @@ func _physics_process(delta: float) -> void:
 	#debug /\
 	
 	Boss.playerPos = position
+	if velocity.x > 1000:
+		velocity.x = 999
+	elif velocity.x < -1000:
+		velocity.x = -999
+	
+	if velocity.y > 1000:
+		velocity.y = 999
+	elif velocity.y < -1000:
+		velocity.y = -999
 	
 	if is_on_floor():
 		can_jump = true
@@ -102,7 +114,7 @@ func _physics_process(delta: float) -> void:
 		$Sprites/Idle.flip_h = true
 	
 	if not $Sprites/AnimationPlayer.current_animation == "Swing Left" and not $Sprites/AnimationPlayer.current_animation == "Swing Right" and not $Sprites/AnimationPlayer.current_animation == "Swing Down" and not $Sprites/AnimationPlayer.current_animation == "Swing Up":
-		if velocity == Vector2(0, 0) and is_on_floor() and $Sprites/AnimationPlayer.current_animation != "Idle":
+		if (velocity == Vector2(0, 0) or (is_on_ice and not Input.is_action_pressed("Left") and not Input.is_action_pressed("Jump") and not Input.is_action_pressed("Right"))) and is_on_floor() and $Sprites/AnimationPlayer.current_animation != "Idle":
 			$Sprites/AnimationPlayer.play("Idle")
 		if velocity.y < 0 and velocity.x < 0 and $Sprites/AnimationPlayer.current_animation != "Jump Left":
 			$Sprites/AnimationPlayer.play("Jump Left")
@@ -208,7 +220,7 @@ func _physics_process(delta: float) -> void:
 																				
 	#fight
 	if Input.is_action_just_pressed("Fight") and Boss.fighting == false:
-		$Camera2D/Fight.visible = true
+		$CanvasLayer/Fight.visible = true
 
 func _on_coyote_timer_timeout() -> void:
 	can_jump = false
@@ -245,19 +257,20 @@ func _on_spike_detector_area_entered(_area: Area2D) -> void:
 	take_dmg()
 
 func take_dmg():
-	PlayerHealth.current_health -= 1
-	if PlayerHealth.current_health <= 0:
-		player_death()
-	$Iframes.start()
-	$Boss_Detector.monitoring = false
-	$Spike_Detector.monitoring = false
-	$Hit/AnimationPlayer.play("hit")
-	FreezeFrame.freeze_frame(0.1, 0.05)
-	velocity = -velocity
-	velocity.x *= 1.5
-	can_move = false
-	
-	$Hit/HitStun.start()
+	if can_take_dmg:
+		PlayerHealth.current_health -= 1
+		if PlayerHealth.current_health <= 0:
+			player_death()
+		$Iframes.start()
+		$Boss_Detector.monitoring = false
+		$Spike_Detector.monitoring = false
+		$Hit/AnimationPlayer.play("hit")
+		FreezeFrame.freeze_frame(0.1, 0.05)
+		velocity = -velocity
+		velocity.x *= 1.5
+		can_move = false
+		
+		$Hit/HitStun.start()
 
 func _on_hit_stun_timeout() -> void:
 	can_move = true
@@ -288,23 +301,24 @@ func exit_arena(boss_defeated: bool, boss: String) -> void:
 		get_tree().change_scene_to_packed(mainStage)
 	elif boss == "moon" and boss_defeated:
 		DayNight.set_day()
+		get_tree().change_scene_to_packed(mainStage)
 	elif not boss_defeated:
 		get_tree().change_scene_to_packed(mainStage)
 
 #fight
 
 func _on_button_visibility_changed() -> void:
-	if $Camera2D/Fight.visible == true:
+	if $CanvasLayer/Fight.visible == true:
 		can_move = false
-		$Camera2D/Fight/VSplitContainer/VBoxContainer2/Challenge.grab_focus()
+		$CanvasLayer/Fight/VSplitContainer/VBoxContainer2/Challenge.grab_focus()
 
 
 
 func _on_cancel_pressed() -> void:
-	$Camera2D/Fight/VSplitContainer/VBoxContainer2/Challenge.release_focus()
-	$Camera2D/Fight/VSplitContainer/VBoxContainer2/Cancel.release_focus()
+	$CanvasLayer/Fight/VSplitContainer/VBoxContainer2/Challenge.release_focus()
+	$CanvasLayer/Fight/VSplitContainer/VBoxContainer2/Cancel.release_focus()
 	can_move = true
-	$Camera2D/Fight.visible = false
+	$CanvasLayer/Fight.visible = false
 
 
 func _on_challenge_pressed() -> void:

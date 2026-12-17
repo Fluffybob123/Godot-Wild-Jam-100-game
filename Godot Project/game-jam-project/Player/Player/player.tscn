@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bplx80ffup85a" path="res://Player/Player/player.gd" id="1_hoxq6"]
 [ext_resource type="Script" uid="uid://u7l0ju628f0a" path="res://Player/Player/sword.gd" id="2_2t1d7"]
+[ext_resource type="Script" uid="uid://dt31y471anypd" path="res://Player/Player/text.gd" id="3_713sy"]
 [ext_resource type="Texture2D" uid="uid://bacqogfu7m8um" path="res://Player/Player/Sprites/player-idle.png" id="3_23422"]
 [ext_resource type="Texture2D" uid="uid://d00ypcmjl2ou7" path="res://Player/Player/Sprites/player-run.png" id="4_l1x3h"]
 [ext_resource type="Texture2D" uid="uid://biqcy2s3nvqdj" path="res://Player/Player/Sprites/player-jump.png" id="5_23422"]
@@ -12,6 +13,147 @@
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6jj1j"]
 blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_713sy"]
+offsets = PackedFloat32Array(0.30601093, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_713sy"]
+gradient = SubResource("Gradient_713sy")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0.5)
+metadata/_snap_enabled = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fecal"]
+bg_color = Color(0.042968746, 0.38671875, 0.06206598, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1o1ek"]
+bg_color = Color(0.6554891, 0.8984375, 0.65027684, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bcfcc"]
+bg_color = Color(0.31868118, 0.6640625, 0.33442608, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_713sy"]
+bg_color = Color(0.043137256, 0.3882353, 0.0627451, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gg6n8"]
+bg_color = Color(0.3882353, 0.008905208, 0.020492831, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcb6q"]
+bg_color = Color(1, 0.7700947, 0.8075785, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crsbg"]
+bg_color = Color(1, 0.3647059, 0.3254902, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gekt2"]
+bg_color = Color(0.3882353, 0.007843138, 0.019607844, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(1, 1, 1, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 4.0
+expand_margin_top = 2.0
+expand_margin_right = 4.0
+expand_margin_bottom = 2.0
 
 [sub_resource type="Animation" id="Animation_stnjt"]
 tracks/0/type = "value"
@@ -113,7 +255,7 @@ tracks/7/keys = {
 
 [sub_resource type="Animation" id="Animation_ero2x"]
 resource_name = "SwingDown"
-length = 0.20833750620894134
+length = 0.20833750620894137
 step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -268,7 +410,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_piis0"]
 resource_name = "SwingUp"
-length = 0.20833750620894134
+length = 0.20833750620894137
 step = 0.041666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -396,101 +538,8 @@ size = Vector2(35.37044, 11.227999)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6w6st"]
 size = Vector2(35.28473, 11.227996)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fecal"]
-bg_color = Color(0.042968746, 0.38671875, 0.06206598, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_blend = true
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-expand_margin_left = 4.0
-expand_margin_top = 2.0
-expand_margin_right = 4.0
-expand_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1o1ek"]
-bg_color = Color(0.6554891, 0.8984375, 0.65027684, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_blend = true
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-expand_margin_left = 4.0
-expand_margin_top = 2.0
-expand_margin_right = 4.0
-expand_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bcfcc"]
-bg_color = Color(0.31868118, 0.6640625, 0.33442608, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_blend = true
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-expand_margin_left = 4.0
-expand_margin_top = 2.0
-expand_margin_right = 4.0
-expand_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gg6n8"]
-bg_color = Color(0.3882353, 0.008905208, 0.020492831, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_blend = true
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-expand_margin_left = 4.0
-expand_margin_top = 2.0
-expand_margin_right = 4.0
-expand_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xcb6q"]
-bg_color = Color(1, 0.7700947, 0.8075785, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_blend = true
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-expand_margin_left = 4.0
-expand_margin_top = 2.0
-expand_margin_right = 4.0
-expand_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crsbg"]
-bg_color = Color(1, 0.3647059, 0.3254902, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_blend = true
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-expand_margin_left = 4.0
-expand_margin_top = 2.0
-expand_margin_right = 4.0
-expand_margin_bottom = 2.0
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4iqyp"]
+light_mode = 1
 
 [sub_resource type="Animation" id="Animation_0wvoa"]
 resource_name = "Falling Left"
@@ -2277,6 +2326,104 @@ material = SubResource("CanvasItemMaterial_6jj1j")
 scale = Vector2(1.5, 1.523)
 script = ExtResource("1_hoxq6")
 
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=404245220]
+position = Vector2(-1.9073486e-06, 2.6263921)
+scale = Vector2(3, 3)
+texture = SubResource("GradientTexture2D_713sy")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1110168627]
+
+[node name="Health" type="Control" parent="CanvasLayer" unique_id=1769215616]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.000004
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Health" unique_id=1387965814]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Fight" type="Control" parent="CanvasLayer" unique_id=1482191582]
+visible = false
+z_index = 11
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = -93.31439
+offset_right = 118.0
+offset_bottom = 93.31439
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Fight" unique_id=1939302230]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7490196)
+
+[node name="VSplitContainer" type="VSplitContainer" parent="CanvasLayer/Fight" unique_id=363091336]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+split_offsets = PackedInt32Array(12)
+split_offset = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Fight/VSplitContainer" unique_id=113594855]
+layout_mode = 2
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 33)
+
+[node name="Label" type="Label" parent="CanvasLayer/Fight/VSplitContainer/VBoxContainer" unique_id=363807785]
+layout_mode = 2
+text = "Do you want to Challange "
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/Fight/VSplitContainer/VBoxContainer" unique_id=1585675896]
+layout_mode = 2
+text = "The Sun"
+horizontal_alignment = 1
+minimum_font_size = 8
+script = ExtResource("3_713sy")
+
+[node name="VBoxContainer2" type="HBoxContainer" parent="CanvasLayer/Fight/VSplitContainer" unique_id=441909447]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_scale = Vector2(0.5, 0.5)
+theme_override_constants/separation = 28
+
+[node name="Challenge" type="Button" parent="CanvasLayer/Fight/VSplitContainer/VBoxContainer2" unique_id=23609569]
+layout_mode = 2
+theme_override_constants/click_margin = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_fecal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1o1ek")
+theme_override_styles/hover = SubResource("StyleBoxFlat_bcfcc")
+theme_override_styles/focus = SubResource("StyleBoxFlat_713sy")
+text = "Challenge"
+
+[node name="Cancel" type="Button" parent="CanvasLayer/Fight/VSplitContainer/VBoxContainer2" unique_id=1492070013]
+layout_mode = 2
+theme_override_constants/click_margin = 20
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_gg6n8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xcb6q")
+theme_override_styles/hover = SubResource("StyleBoxFlat_crsbg")
+theme_override_styles/focus = SubResource("StyleBoxFlat_gekt2")
+text = "Cancel"
+
 [node name="Sword" type="Node2D" parent="." unique_id=344956325]
 script = ExtResource("2_2t1d7")
 
@@ -2294,7 +2441,7 @@ collision_layer = 50
 collision_mask = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingLeft/Area2D" unique_id=1238475973]
-position = Vector2(-37.33333, -2.3480617e-07)
+position = Vector2(-36, -2.3480617e-07)
 shape = SubResource("CapsuleShape2D_any7c")
 disabled = true
 debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
@@ -2306,7 +2453,7 @@ collision_layer = 50
 collision_mask = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingRight/Area2D" unique_id=1766532256]
-position = Vector2(37.33333, 0)
+position = Vector2(36, 0)
 shape = SubResource("CapsuleShape2D_6w6st")
 disabled = true
 debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
@@ -2359,7 +2506,7 @@ collision_layer = 50
 collision_mask = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwingDown/Area2D" unique_id=967225538]
-position = Vector2(3, 49.848476)
+position = Vector2(-0.28299332, 47.18182)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_p0347")
 disabled = true
@@ -2400,98 +2547,11 @@ zoom = Vector2(1.2, 1.2)
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 
-[node name="Health" type="Control" parent="Camera2D" unique_id=1769215616]
-layout_mode = 3
-anchors_preset = 0
-offset_top = 31.476925
-offset_right = 40.0
-offset_bottom = 71.47693
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Camera2D/Health" unique_id=1387965814]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Fight" type="Control" parent="Camera2D" unique_id=1482191582]
-visible = false
-z_index = 4
-layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -118.0
-offset_top = -63.273075
-offset_right = 118.0
-offset_bottom = 123.35571
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="Camera2D/Fight" unique_id=1939302230]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.7490196)
-
-[node name="VSplitContainer" type="VSplitContainer" parent="Camera2D/Fight" unique_id=363091336]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-split_offsets = PackedInt32Array(12)
-split_offset = 12
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/Fight/VSplitContainer" unique_id=113594855]
-layout_mode = 2
-size_flags_vertical = 0
-offset_transform_enabled = true
-offset_transform_position = Vector2(0, 33)
-
-[node name="Label" type="Label" parent="Camera2D/Fight/VSplitContainer/VBoxContainer" unique_id=363807785]
-layout_mode = 2
-text = "Do you want to Challange "
-horizontal_alignment = 1
-
-[node name="Label2" type="Label" parent="Camera2D/Fight/VSplitContainer/VBoxContainer" unique_id=1585675896]
-layout_mode = 2
-text = "The Sun"
-horizontal_alignment = 1
-minimum_font_size = 8
-
-[node name="VBoxContainer2" type="HBoxContainer" parent="Camera2D/Fight/VSplitContainer" unique_id=441909447]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-offset_transform_scale = Vector2(0.5, 0.5)
-theme_override_constants/separation = 28
-
-[node name="Challenge" type="Button" parent="Camera2D/Fight/VSplitContainer/VBoxContainer2" unique_id=23609569]
-layout_mode = 2
-theme_override_constants/click_margin = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_fecal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_1o1ek")
-theme_override_styles/hover = SubResource("StyleBoxFlat_bcfcc")
-text = "Challenge"
-
-[node name="Cancel" type="Button" parent="Camera2D/Fight/VSplitContainer/VBoxContainer2" unique_id=1492070013]
-layout_mode = 2
-theme_override_constants/click_margin = 20
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleBoxFlat_gg6n8")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_xcb6q")
-theme_override_styles/hover = SubResource("StyleBoxFlat_crsbg")
-text = "Cancel"
-
 [node name="Sprites" type="Node2D" parent="." unique_id=314312780]
 
 [node name="Idle" type="Sprite2D" parent="Sprites" unique_id=40726459]
 visible = false
+material = SubResource("CanvasItemMaterial_4iqyp")
 position = Vector2(-2, -3.9393938)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_23422")
@@ -2500,6 +2560,7 @@ vframes = 2
 
 [node name="Running" type="Sprite2D" parent="Sprites" unique_id=864486352]
 visible = false
+material = SubResource("CanvasItemMaterial_4iqyp")
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_l1x3h")
 offset = Vector2(0, -14)
@@ -2507,6 +2568,7 @@ hframes = 4
 vframes = 3
 
 [node name="Jumping" type="Sprite2D" parent="Sprites" unique_id=567407283]
+material = SubResource("CanvasItemMaterial_4iqyp")
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("5_23422")
 offset = Vector2(0, -47)
@@ -2514,6 +2576,7 @@ flip_h = true
 hframes = 4
 
 [node name="Falling" type="Sprite2D" parent="Sprites" unique_id=1510868113]
+material = SubResource("CanvasItemMaterial_4iqyp")
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("6_l1x3h")
 offset = Vector2(0, -68)
@@ -2521,12 +2584,14 @@ flip_h = true
 hframes = 4
 
 [node name="SwingLR" type="Sprite2D" parent="Sprites" unique_id=559115738]
+material = SubResource("CanvasItemMaterial_4iqyp")
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("7_any7c")
 offset = Vector2(0, -18)
 hframes = 5
 
 [node name="SwingDown" type="Sprite2D" parent="Sprites" unique_id=1004307272]
+material = SubResource("CanvasItemMaterial_4iqyp")
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("5_any7c")
 offset = Vector2(0, 20)
@@ -2534,6 +2599,7 @@ hframes = 5
 
 [node name="SwingUp" type="Sprite2D" parent="Sprites" unique_id=2071221852]
 visible = false
+material = SubResource("CanvasItemMaterial_4iqyp")
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("9_piis0")
 offset = Vector2(0, -24)
@@ -2554,7 +2620,6 @@ wait_time = 2.0
 one_shot = true
 
 [node name="Ice_Detector" type="Area2D" parent="." unique_id=296274908]
-visible = false
 disable_mode = 2
 collision_layer = 8
 collision_mask = 8
@@ -2566,7 +2631,6 @@ shape = SubResource("CapsuleShape2D_gyf4o")
 debug_color = Color(0.45115, 0.6874577, 0.953044, 0.41960785)
 
 [node name="Water_Detector" type="Area2D" parent="." unique_id=479169737]
-visible = false
 collision_layer = 4
 collision_mask = 4
 monitorable = false
@@ -2578,7 +2642,6 @@ shape = SubResource("CapsuleShape2D_6jj1j")
 debug_color = Color(0.12352931, 0.014342964, 1, 0.41960785)
 
 [node name="Drowning_Detector" type="Area2D" parent="." unique_id=510324715]
-visible = false
 collision_layer = 4
 collision_mask = 4
 monitorable = false
@@ -2590,7 +2653,6 @@ shape = SubResource("CapsuleShape2D_g6pn6")
 debug_color = Color(0.89308923, 0.00023064256, 0.78686637, 0.41960785)
 
 [node name="Spike_Detector" type="Area2D" parent="." unique_id=2063781593]
-visible = false
 collision_layer = 16
 collision_mask = 16
 
@@ -2600,7 +2662,6 @@ shape = SubResource("CapsuleShape2D_2t1d7")
 debug_color = Color(0.84070396, 0, 0.09722728, 0.41960785)
 
 [node name="Boss_Detector" type="Area2D" parent="." unique_id=776365960]
-visible = false
 collision_layer = 32
 collision_mask = 32
 monitorable = false
@@ -2624,10 +2685,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -1504.0
-offset_top = -1500.0
-offset_right = 1496.0
-offset_bottom = 1500.0
+offset_left = -1509.3334
+offset_top = -1498.7424
+offset_right = 1490.6666
+offset_bottom = 1501.2576
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 19
@@ -2645,6 +2706,9 @@ one_shot = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Hit" unique_id=1518222303]
 libraries/ = SubResource("AnimationLibrary_8b8th")
 
+[connection signal="pressed" from="CanvasLayer/Fight/VSplitContainer/VBoxContainer2/Challenge" to="." method="_on_challenge_pressed"]
+[connection signal="visibility_changed" from="CanvasLayer/Fight/VSplitContainer/VBoxContainer2/Challenge" to="." method="_on_button_visibility_changed"]
+[connection signal="pressed" from="CanvasLayer/Fight/VSplitContainer/VBoxContainer2/Cancel" to="." method="_on_cancel_pressed"]
 [connection signal="area_entered" from="Sword/SwingLeft/Area2D" to="Sword" method="_on_Left_entered"]
 [connection signal="area_entered" from="Sword/SwingRight/Area2D" to="Sword" method="_on_Right_entered"]
 [connection signal="area_entered" from="Sword/SwingUp/Area2D" to="Sword" method="_on_up_entered"]
@@ -2653,9 +2717,6 @@ libraries/ = SubResource("AnimationLibrary_8b8th")
 [connection signal="area_entered" from="Sword/SwingDown/Area2D" to="Sword" method="_on_Down_entered"]
 [connection signal="area_entered" from="Sword/SwingDownLeft/Area2D" to="Sword" method="_on_DownLeft_entered"]
 [connection signal="area_entered" from="Sword/SwingDownRight/Area2D" to="Sword" method="_on_DownRight_entered"]
-[connection signal="pressed" from="Camera2D/Fight/VSplitContainer/VBoxContainer2/Challenge" to="." method="_on_challenge_pressed"]
-[connection signal="visibility_changed" from="Camera2D/Fight/VSplitContainer/VBoxContainer2/Challenge" to="." method="_on_button_visibility_changed"]
-[connection signal="pressed" from="Camera2D/Fight/VSplitContainer/VBoxContainer2/Cancel" to="." method="_on_cancel_pressed"]
 [connection signal="timeout" from="Coyote Timer" to="." method="_on_coyote_timer_timeout"]
 [connection signal="timeout" from="Iframes" to="." method="_on_iframes_timeout"]
 [connection signal="body_entered" from="Ice_Detector" to="." method="_on_ice_detector_body_entered"]
