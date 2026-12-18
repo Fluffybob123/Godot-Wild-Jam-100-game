@@ -62,8 +62,6 @@ func _physics_process(delta: float) -> void:
 	elif not $AnimationPlayer.is_playing() and int(position.x) in range((int(Boss.playerPos.x) - 3), (int(Boss.playerPos.x) + 3)) :
 		movementX = 0
 	
-	if int(position.x) in range((int(Boss.playerPos.x) - 10), (int(Boss.playerPos.x) + 10)):
-		print(range((Boss.playerPos.x - 10), (Boss.playerPos.x + 10)))
 	
 	if not $AnimationPlayer.current_animation == "Idle" and is_on_floor() and (movementX == 0 or int(position.x) in range((int(Boss.playerPos.x) - 10), (int(Boss.playerPos.x) + 10))):
 		$AnimatedSprite2D.play("Idle")

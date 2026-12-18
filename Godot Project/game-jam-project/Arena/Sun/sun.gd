@@ -67,21 +67,24 @@ func _physics_process(delta: float) -> void:
 			movementX = 0
 			if $cooldown.is_stopped():
 				$cooldown.start(1)
+	elif not $AnimationPlayer.is_playing() and int(position.x) in range((int(Boss.playerPos.x) - 3), (int(Boss.playerPos.x) + 3)) :
+		movementX = 0
 	
-	if not $AnimationPlayer.is_playing() and is_on_floor() and movementX == 0:
+	
+	if not $AnimationPlayer.current_animation == "Idle" and is_on_floor() and (movementX == 0 or int(position.x) in range((int(Boss.playerPos.x) - 10), (int(Boss.playerPos.x) + 10))):
 		$AnimatedSprite2D.play("Idle")
 	elif not $AnimationPlayer.is_playing() and is_on_floor() and movementX > 0 and not $AnimatedSprite2D.animation == "WalkingRight":
-		$AnimatedSprite2D.flip_h = false
 		$AnimatedSprite2D.play("WalkingRight")
-	elif not $AnimationPlayer.is_playing() and is_on_floor() and movementX < 0 and not $AnimatedSprite2D.animation == "WalkingLeft":
-		$AnimatedSprite2D.flip_h = true
-		$AnimatedSprite2D.play("WalkingLeft")
-	elif not $AnimationPlayer.is_playing() and not is_on_floor() and movementX > 0 and not $AnimatedSprite2D.animation == "DashRight":
 		$AnimatedSprite2D.flip_h = false
-		$AnimatedSprite2D.play("DashRight")
-	elif not $AnimationPlayer.is_playing() and not is_on_floor() and movementX < 0 and not $AnimatedSprite2D.animation == "DashLeft":
+	elif not $AnimationPlayer.is_playing() and is_on_floor() and movementX < 0 and not $AnimatedSprite2D.animation == "WalkingLeft":
+		$AnimatedSprite2D.play("WalkingLeft")
 		$AnimatedSprite2D.flip_h = true
+	elif not $AnimationPlayer.is_playing() and not is_on_floor() and movementX > 0 and not $AnimatedSprite2D.animation == "DashRight":
+		$AnimatedSprite2D.play("DashRight")
+		$AnimatedSprite2D.flip_h = false
+	elif not $AnimationPlayer.is_playing() and not is_on_floor() and movementX < 0 and not $AnimatedSprite2D.animation == "DashLeft":
 		$AnimatedSprite2D.play("DashLeft")
+		$AnimatedSprite2D.flip_h = true
 
 func Dash_rng(jumped: bool) -> void:
 	if not $AnimationPlayer.is_playing():

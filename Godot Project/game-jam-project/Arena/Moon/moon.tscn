@@ -123,7 +123,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"DashLeft",
-"speed": 12.0
+"speed": 16.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -149,7 +149,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"DashRight",
-"speed": 12.0
+"speed": 16.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -190,7 +190,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Idle",
-"speed": 12.0
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -207,7 +207,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"WalkingLeft",
-"speed": 12.0
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -224,7 +224,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"WalkingRight",
-"speed": 12.0
+"speed": 14.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y244t"]
@@ -501,7 +501,8 @@ script = ExtResource("1_pan6x")
 position = Vector2(0, -24)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_7ag2w")
-animation = &"WalkingRight"
+animation = &"DashLeft"
+frame_progress = 0.0018430242
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1453578428]
 shape = SubResource("CircleShape2D_y244t")

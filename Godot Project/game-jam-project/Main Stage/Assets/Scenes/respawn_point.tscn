@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b3syyf4gwbl38"]
+
+[ext_resource type="Script" uid="uid://bcnxidb3ch48l" path="res://Player/Test stage/TempSpawnPoint.gd" id="1_mwj54"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xqym8"]
+size = Vector2(293, 1007.46375)
+
+[node name="RespawnPoint" type="Node2D" unique_id=601878585]
+scale = Vector2(1, 1.0153847)
+
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1757388332]
+script = ExtResource("1_mwj54")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=421296559]
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1650040132]
+position = Vector2(0, -527.482)
+scale = Vector2(1, 1.4514757)
+shape = SubResource("RectangleShape2D_xqym8")
+
+[connection signal="body_entered" from="Area2D" to="RespawnPoint" method="_on_area_2d_body_entered"]

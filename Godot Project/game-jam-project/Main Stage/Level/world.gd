@@ -7,9 +7,10 @@ func _ready() -> void:
 	$Player/Death/AnimationPlayer.play("enter area")
 	$Player/Camera2D.enabled = true
 	
+	if Respawn.Current_Respawn_Point == null:
+		Respawn.Current_Respawn_Point = $RespawnPoint/RespawnPoint
+	
 	if DayNight.isDay:
-		$BGNight.visible = false
 		$CanvasModulate.visible = false
 	elif DayNight.isDay == false:
-		$BGNight.visible = true
 		$CanvasModulate.visible = true

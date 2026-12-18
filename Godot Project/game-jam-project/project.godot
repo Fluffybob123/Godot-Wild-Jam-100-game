@@ -440,6 +440,7 @@ Fight={
 2d_physics/layer_5="Spike"
 2d_physics/layer_6="Boss"
 2d_physics/layer_7="Boss Floor"
+2d_physics/layer_8="Respawn"
 2d_physics/layer_9="Camera"
 
 [physics]
