@@ -15,10 +15,10 @@ var rng = RandomNumberGenerator.new()
 
 func _ready() -> void:
 	health = 15
-	$cooldown.start()
-	$Jump.start()
-	$IdleCooldown.start()
-	$Projectile.start()
+	$cooldown.start(rng.randi_range(3, 5))
+	$Jump.start(rng.randf_range(1, 2))
+	$IdleCooldown.start(rng.randf_range(5, 6))
+	$Projectile.start(rng.randi_range(2, 4))
 
 func _physics_process(delta: float) -> void:
 	
@@ -106,11 +106,11 @@ func Dash(direction_left: bool) -> void:
 	if direction_left:
 		if not $AnimationPlayer.is_playing() and can_move and not Idle: 
 			$AnimationPlayer.play("Dash_Left")
-			$cooldown.start()
+			$cooldown.start(rng.randi_range(3, 5))
 	else:
 		if not $AnimationPlayer.is_playing() and can_move and not Idle:
 			$AnimationPlayer.play("Dash_Right")
-			$cooldown.start()
+			$cooldown.start(rng.randi_range(3, 5))
 		
 		
 
@@ -129,13 +129,18 @@ func _on_jump_timeout() -> void:
 	if Boss.playerPos.y < position.y:
 		print("jump")
 		Jump()
-		$Jump.start()
+		$Jump.start(rng.randf_range(1, 2))
 
+@export var can_be_hit: bool = true
 
 func _on_hitbox_area_entered(_area: Area2D) -> void:
-	health -= 1
-	$hitbox/hit.play("hit")
-	if health <= 0:
+	if can_be_hit:
+		health -= 1
+		$hitbox/hit.play("hit")
+		can_be_hit = false
+		await get_tree().create_timer(0.2, true, false, true).timeout
+		can_be_hit = true
+	if health <= 0 and $"../Player".dead == false:
 		$"../Player".beat_boss("moon")
 		$AnimationPlayer.play("Death")
 
@@ -147,7 +152,7 @@ func _on_idle_cooldown_timeout() -> void:
 
 func _on_idle_timeout() -> void:
 	Idle = false
-	$IdleCooldown.start()
+	$IdleCooldown.start(rng.randf_range(5, 6))
 
 
 func _on_projectile_timeout() -> void:
@@ -163,4 +168,4 @@ func _on_projectile_timeout() -> void:
 			get_tree().root.add_child(b)
 			b.transform = $AnimatedSprite2D/Left.global_transform
 		
-	$Projectile.start()
+	$Projectile.start(rng.randi_range(2, 4))

@@ -2775,7 +2775,6 @@ wait_time = 0.1
 one_shot = true
 
 [node name="Iframes" type="Timer" parent="." unique_id=1916610401]
-wait_time = 2.0
 one_shot = true
 
 [node name="Ice_Detector" type="Area2D" parent="." unique_id=296274908]

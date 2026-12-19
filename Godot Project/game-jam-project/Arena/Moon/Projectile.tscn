@@ -52,7 +52,7 @@ tracks/0/path = NodePath(".:VELOCITY")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1.5, 4, 8),
+"times": PackedFloat32Array(0, 0.5, 1.5, 3.5, 8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(-500, 0), Vector2(0, -150), Vector2(800, 0), Vector2(800, 0)]
@@ -64,7 +64,7 @@ tracks/1/path = NodePath("AnimatedSprite2D:speed_scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5, 2, 4),
+"times": PackedFloat32Array(0, 0.5, 2, 3.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [1.0, 1.2, -0.25, -1.2]
@@ -95,7 +95,7 @@ tracks/0/path = NodePath(".:VELOCITY")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1.5, 4, 8),
+"times": PackedFloat32Array(0, 0.5, 1.5, 3.5, 8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(500, 0), Vector2(0, -150), Vector2(-800, 0), Vector2(-800, 0)]
@@ -121,7 +121,7 @@ tracks/2/path = NodePath("AnimatedSprite2D:speed_scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5, 2, 4),
+"times": PackedFloat32Array(0, 0.5, 2, 3.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [-1.0, -1.2, 0.25, 1.2]

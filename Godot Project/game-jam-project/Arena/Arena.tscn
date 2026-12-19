@@ -333,7 +333,7 @@ position = Vector2(0, 152)
 scale = Vector2(1, 1.031006)
 
 [node name="Sun_spawnpoint" type="Marker2D" parent="." unique_id=2123593719]
-position = Vector2(456, -232)
+position = Vector2(456, -272)
 scale = Vector2(1, 1.031006)
 
 [node name="Moon_spawnpoint" type="Marker2D" parent="." unique_id=10378402]

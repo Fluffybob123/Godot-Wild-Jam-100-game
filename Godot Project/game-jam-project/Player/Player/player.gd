@@ -322,15 +322,26 @@ func take_dmg():
 func _on_hit_stun_timeout() -> void:
 	can_move = true
 
+																				
+#Death/Respawn \/
+
+@export var dead: bool = false
+
 func player_death():
 	if Boss.fighting:
+		dead = true
 		$"../AnimationPlayer".play("Death")
 	else:
+		dead = true
 		$Death/AnimationPlayer.play("Death")
 
 func player_respawn():
 	Respawn.Player = self
 	Respawn.Death()
+
+#Death/Respawn /\
+																				
+
 
 func beat_boss(boss: String) -> void:
 	if boss == "sun":
@@ -339,10 +350,11 @@ func beat_boss(boss: String) -> void:
 		$Death/AnimationPlayer.play("Beat_boss_moon")
 
 func enter_arena() -> void:
-	
+	PlayerHealth.current_health = PlayerHealth.max_health
 	get_tree().change_scene_to_packed(arena)
 
 func exit_arena(boss_defeated: bool, boss: String) -> void:
+	PlayerHealth.current_health = PlayerHealth.max_health
 	if boss == "sun" and boss_defeated:
 		DayNight.set_night()
 		get_tree().change_scene_to_packed(mainStage)
