@@ -6,7 +6,7 @@ var arena: PackedScene = load("res://Arena/Arena.tscn")
 @export_category("Movement")
 @export var max_speed_right = 350.0
 @export var max_speed_left = 350.0
-@export var jump_velocity = -490.0
+@export var jump_velocity = -590.0
 @export var can_jump: bool
 @export var can_move: bool = true
 @export var can_take_dmg: bool = true
@@ -22,23 +22,24 @@ var arena: PackedScene = load("res://Arena/Arena.tscn")
 @export var ice_acceleration: float = 15.5
 @export_category("Day")
 @export var day_max_speed = 475.0
-@export var day_jump_velocity = -580.0
+@export var day_jump_velocity = -680.0
 @export var day_acceleration: float = 75
 @export var day_friction: float = 150
 @export var day_gravity: float = 1080
 @export var day_air_drag: float = 30.0
 @export var wind: bool = false
-@export var wind_speed: float =  50
+@export var wind_speed: float =  300
+@export var wind_slowdown: float =  150
 @export_category("Night")
 @export var night_max_speed = 350.0
-@export var night_jump_velocity = -420.0
+@export var night_jump_velocity = -520.0
 @export var night_acceleration: float = 30.0
 @export var night_friction: float = 25
 @export var night_gravity: float = 400.0
 @export var night_air_drag: float = 10
 @export_category("Water")
 @export var water_max_speed = 200
-@export var water_jump_velocity = -320
+@export var water_jump_velocity = -370
 @export var water_gravity: float = 1200.0
 @export var water_acceleration: float = 20
 
@@ -95,24 +96,26 @@ func time_change():
 
 func _physics_process(delta: float) -> void:
 	#debug \/
-	#if Input.is_action_just_pressed("Debug") and not DayNight.isDay:
-	#	DayNight.set_day()
-	#elif Input.is_action_just_pressed("Debug") and DayNight.isDay:
-	#	DayNight.set_night()
+	if Input.is_action_just_pressed("Debug") and not DayNight.isDay:
+		DayNight.set_day()
+	elif Input.is_action_just_pressed("Debug") and DayNight.isDay:
+		DayNight.set_night()
 	
-	if Input.is_action_just_pressed("Debug"):
-		if wind:
-			wind = false
-			if DayNight.isDay:
-				max_speed_left = day_max_speed
-				max_speed_right = day_max_speed
-			else :
-				max_speed_right = night_max_speed
-				max_speed_left = night_max_speed
-		else :
-			wind = true
-			max_speed_left = (day_max_speed - wind_speed)
-			max_speed_right = (day_max_speed + wind_speed)
+	#$UI/Health/HBoxContainer/Label.set_text()
+	
+	#if Input.is_action_just_pressed("Debug"):
+	#	if wind:
+	#		wind = false
+	#		if DayNight.isDay:
+	#			max_speed_left = day_max_speed
+	#			max_speed_right = day_max_speed
+	#		else :
+	#			max_speed_right = night_max_speed
+	#			max_speed_left = night_max_speed
+	#	else :
+	#		wind = true
+	#		max_speed_left = (day_max_speed - wind_speed)
+	#		max_speed_right = (day_max_speed + wind_speed)
 	#debug /\
 	
 	#wind \/
@@ -230,7 +233,22 @@ func _physics_process(delta: float) -> void:
 			
 	
 	#friction /\
-																			
+																				
+	#wind \/
+	if wind == false:
+		if DayNight.isDay:
+			max_speed_left = day_max_speed
+			max_speed_right = day_max_speed
+		else :
+				max_speed_right = night_max_speed
+				max_speed_left = night_max_speed
+	else :
+			max_speed_left = (day_max_speed - wind_slowdown)
+			max_speed_right = (day_max_speed + wind_speed)
+	
+	#wind /\
+																				
+	
 	move_and_slide()
 	
 	
@@ -321,7 +339,23 @@ func take_dmg():
 
 func _on_hit_stun_timeout() -> void:
 	can_move = true
+																				
+#wind \/
 
+func switch_wind(turnOn: bool) -> void:
+	if turnOn == false and DayNight.isDay:
+		wind = false
+	elif turnOn and DayNight.isDay :
+			wind = true
+
+func _on_wind_detector_area_entered(_area: Area2D) -> void:
+	switch_wind(true)
+
+
+func _on_wind_detector_area_exited(_area: Area2D) -> void:
+	switch_wind(false)
+
+#wind /\
 																				
 #Death/Respawn \/
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://byi6iqbyi21ih"]
 
 [ext_resource type="Script" uid="uid://dl66hifhl5271" path="res://Menus/Settings/settings.gd" id="1_mtlae"]
+[ext_resource type="Theme" uid="uid://bplcuves7un7n" path="res://Menus/theme.tres" id="2_pqjlc"]
 
 [node name="Settings" type="Control" unique_id=144141048]
 layout_mode = 3
@@ -13,12 +14,15 @@ script = ExtResource("1_mtlae")
 
 [node name="Menu" type="VBoxContainer" parent="." unique_id=1059503993]
 layout_mode = 1
-anchors_preset = 13
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
+anchor_bottom = 0.5
 offset_left = -109.0
+offset_top = -33.0
 offset_right = 109.0
+offset_bottom = 33.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -31,6 +35,7 @@ text = "Resolution: "
 
 [node name="ResolutionOptionButton" type="OptionButton" parent="Menu/Resolution" unique_id=912709257]
 layout_mode = 2
+theme = ExtResource("2_pqjlc")
 selected = 1
 item_count = 3
 popup/item_0/text = "640x360"
@@ -49,6 +54,7 @@ text = "Fullscreen: "
 
 [node name="FullscreenOptionButton" type="OptionButton" parent="Menu/Fullscreen" unique_id=562503611]
 layout_mode = 2
+theme = ExtResource("2_pqjlc")
 selected = 0
 fit_to_longest_item = false
 item_count = 2
@@ -57,11 +63,5 @@ popup/item_0/id = 0
 popup/item_1/text = "Fullscreen"
 popup/item_1/id = 1
 
-[node name="Vsync" type="CheckBox" parent="Menu" unique_id=1908869303]
-layout_mode = 2
-button_pressed = true
-text = "Vsync"
-
 [connection signal="item_selected" from="Menu/Resolution/ResolutionOptionButton" to="." method="_on_option_button_item_selected"]
 [connection signal="item_selected" from="Menu/Fullscreen/FullscreenOptionButton" to="." method="_on_fullscreen_option_button_item_selected"]
-[connection signal="toggled" from="Menu/Vsync" to="." method="_on_vsync_toggled"]

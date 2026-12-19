@@ -98,6 +98,248 @@ _data = {
 &"stars": SubResource("Animation_u0a0l")
 }
 
+[sub_resource type="Gradient" id="Gradient_8yelb"]
+offsets = PackedFloat32Array(0.30601093, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xo17f"]
+gradient = SubResource("Gradient_8yelb")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0.5)
+metadata/_snap_enabled = true
+
+[sub_resource type="Animation" id="Animation_60xac"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D2:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PointLight2D3:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PointLight2D7:energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PointLight2D8:energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.2]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PointLight2D4:energy")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.2]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PointLight2D9:energy")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.2]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PointLight2D10:energy")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.2]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("PointLight2D5:energy")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.2]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("PointLight2D6:energy")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.2]
+}
+
+[sub_resource type="Animation" id="Animation_j6f8x"]
+resource_name = "Stars"
+length = 7.0
+loop_mode = 1
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D2:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4, 7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.2, 0.4, 1.2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PointLight2D3:energy")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3, 7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.2, 0.4, 1.2]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PointLight2D7:energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 5, 7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.2, 0.4, 1.2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PointLight2D8:energy")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 4, 7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.2, 0.4, 1.2]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("PointLight2D4:energy")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3, 7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.2, 0.4, 1.2]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("PointLight2D9:energy")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 4, 7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.2, 0.4, 1.2]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("PointLight2D10:energy")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 3, 7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.2, 0.4, 1.2]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("PointLight2D5:energy")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 2, 7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.2, 0.4, 1.2]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("PointLight2D6:energy")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 5, 7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.2, 0.4, 1.2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qgqhe"]
+_data = {
+&"RESET": SubResource("Animation_60xac"),
+&"Stars": SubResource("Animation_j6f8x")
+}
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fecal"]
 bg_color = Color(0.042968746, 0.38671875, 0.06206598, 1)
 border_width_left = 2
@@ -2063,6 +2305,10 @@ height = 26.0
 radius = 11.818184
 height = 46.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wxoxr"]
+radius = 11.818184
+height = 46.0
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g6pn6"]
 radius = 4.924246
 height = 46.0
@@ -2428,6 +2674,7 @@ scale = Vector2(1.15, 1.15)
 texture = ExtResource("12_8b8th")
 
 [node name="Clouds" type="Node2D" parent="CanvasLayer/Sky/DaySky" unique_id=515024554]
+visible = false
 
 [node name="Clouds" type="Sprite2D" parent="CanvasLayer/Sky/DaySky/Clouds" unique_id=1372942335]
 z_index = -9
@@ -2461,44 +2708,126 @@ position = Vector2(-0.00015258786, 0)
 scale = Vector2(1.15, 1.15)
 texture = ExtResource("5_xo17f")
 
+[node name="CanvasModulate" type="CanvasModulate" parent="CanvasLayer/Sky/NightSky" unique_id=41645816]
+z_index = 10
+color = Color(0.703125, 0.703125, 0.703125, 1)
+
 [node name="Stars" type="Node2D" parent="CanvasLayer/Sky/NightSky" unique_id=1533930209]
 
 [node name="Stars" type="Sprite2D" parent="CanvasLayer/Sky/NightSky/Stars" unique_id=1310917342]
-z_index = -9
+position = Vector2(0.00015258786, 0)
 texture = ExtResource("6_g4e0w")
 offset = Vector2(0, -150)
 
 [node name="Stars2" type="Sprite2D" parent="CanvasLayer/Sky/NightSky/Stars" unique_id=1604473411]
-z_index = -9
-position = Vector2(3799.9993, 150.00027)
+position = Vector2(3799.9995, 150.00027)
 texture = ExtResource("6_g4e0w")
 offset = Vector2(0, -150)
 
 [node name="Stars3" type="Sprite2D" parent="CanvasLayer/Sky/NightSky/Stars" unique_id=377155655]
-z_index = -9
 position = Vector2(7599.9995, -249.99971)
 texture = ExtResource("6_g4e0w")
 offset = Vector2(0, -150)
 
 [node name="Stars4" type="Sprite2D" parent="CanvasLayer/Sky/NightSky/Stars" unique_id=50024626]
-z_index = -9
 position = Vector2(11479, 0)
 texture = ExtResource("6_g4e0w")
 offset = Vector2(0, -150)
 
+[node name="PointLight2D2" type="PointLight2D" parent="CanvasLayer/Sky/NightSky/Stars" unique_id=107150390]
+position = Vector2(-160.5, -687.5)
+scale = Vector2(0.9999998, 0.9999998)
+energy = 1.2
+range_layer_min = -2
+texture = SubResource("GradientTexture2D_xo17f")
+texture_scale = 3.0
+
+[node name="PointLight2D3" type="PointLight2D" parent="CanvasLayer/Sky/NightSky/Stars" unique_id=1984596513]
+position = Vector2(-1149.4, -367.5)
+scale = Vector2(0.9999998, 0.9999998)
+energy = 1.2
+range_layer_min = -2
+texture = SubResource("GradientTexture2D_xo17f")
+texture_scale = 3.0
+
+[node name="PointLight2D7" type="PointLight2D" parent="CanvasLayer/Sky/NightSky/Stars" unique_id=970647754]
+position = Vector2(10329.5, -367.50024)
+scale = Vector2(0.9999998, 0.9999998)
+energy = 1.2
+range_layer_min = -2
+texture = SubResource("GradientTexture2D_xo17f")
+texture_scale = 3.0
+
+[node name="PointLight2D8" type="PointLight2D" parent="CanvasLayer/Sky/NightSky/Stars" unique_id=839087378]
+position = Vector2(11318.5, -687.5)
+scale = Vector2(0.9999998, 0.9999998)
+energy = 1.2
+range_layer_min = -2
+texture = SubResource("GradientTexture2D_xo17f")
+texture_scale = 3.0
+
+[node name="PointLight2D4" type="PointLight2D" parent="CanvasLayer/Sky/NightSky/Stars" unique_id=1313012684]
+position = Vector2(2649.9993, -219.99997)
+scale = Vector2(0.9999998, 0.9999998)
+energy = 1.2
+range_layer_min = -2
+texture = SubResource("GradientTexture2D_xo17f")
+texture_scale = 3.0
+
+[node name="PointLight2D9" type="PointLight2D" parent="CanvasLayer/Sky/NightSky/Stars" unique_id=879180660]
+position = Vector2(4914.999, 62.500023)
+scale = Vector2(0.9999998, 0.9999998)
+energy = 1.2
+range_layer_min = -2
+texture = SubResource("GradientTexture2D_xo17f")
+texture_scale = 3.0
+
+[node name="PointLight2D10" type="PointLight2D" parent="CanvasLayer/Sky/NightSky/Stars" unique_id=243917965]
+position = Vector2(8714.998, -337.49994)
+scale = Vector2(0.9999998, 0.9999998)
+energy = 1.2
+range_layer_min = -2
+texture = SubResource("GradientTexture2D_xo17f")
+texture_scale = 3.0
+
+[node name="PointLight2D5" type="PointLight2D" parent="CanvasLayer/Sky/NightSky/Stars" unique_id=640366465]
+position = Vector2(3642.499, -539.99994)
+scale = Vector2(0.9999998, 0.9999998)
+energy = 1.2
+range_layer_min = -2
+texture = SubResource("GradientTexture2D_xo17f")
+texture_scale = 3.0
+
+[node name="PointLight2D6" type="PointLight2D" parent="CanvasLayer/Sky/NightSky/Stars" unique_id=535682953]
+position = Vector2(6452.499, -617.4999)
+scale = Vector2(0.9999998, 0.9999998)
+energy = 1.2
+range_layer_min = -2
+texture = SubResource("GradientTexture2D_xo17f")
+texture_scale = 3.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Sky/NightSky/Stars" unique_id=1934770711]
+libraries/ = SubResource("AnimationLibrary_qgqhe")
+autoplay = &"Stars"
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=834711005]
 
 [node name="Health" type="Control" parent="UI" unique_id=1769215616]
-visible = false
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.000004
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/Health" unique_id=1387965814]
-layout_mode = 0
+layout_mode = 1
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="UI/Health/HBoxContainer" unique_id=489654157]
+layout_mode = 2
+text = "Health 5/5"
 
 [node name="Fight" type="Control" parent="UI" unique_id=1482191582]
 visible = false
@@ -2702,7 +3031,7 @@ debug_color = Color(0.3877332, 0.001921187, 0.75959724, 0.41960785)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=652066740]
 position = Vector2(0, -31)
 scale = Vector2(1, 0.98484844)
-zoom = Vector2(1.2, 1.2)
+zoom = Vector2(1.1, 1.1)
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
 
@@ -2799,6 +3128,26 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_6jj1j")
 debug_color = Color(0.12352931, 0.014342964, 1, 0.41960785)
 
+[node name="Wind_Detector" type="Area2D" parent="." unique_id=30855063]
+collision_layer = 256
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wind_Detector" unique_id=392447327]
+position = Vector2(0, 8.863636)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_wxoxr")
+debug_color = Color(0.12352931, 0.014342964, 1, 0.41960785)
+
+[node name="Darkness_Detector" type="Area2D" parent="." unique_id=449621940]
+collision_layer = 512
+collision_mask = 512
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Darkness_Detector" unique_id=1996009852]
+position = Vector2(0, 8.863636)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_wxoxr")
+debug_color = Color(0.12352931, 0.014342964, 1, 0.41960785)
+
 [node name="Drowning_Detector" type="Area2D" parent="." unique_id=510324715]
 collision_layer = 4
 collision_mask = 4
@@ -2881,6 +3230,10 @@ libraries/ = SubResource("AnimationLibrary_8b8th")
 [connection signal="body_exited" from="Ice_Detector" to="." method="_on_ice_detector_body_exited"]
 [connection signal="area_entered" from="Water_Detector" to="." method="_on_water_detector_area_entered"]
 [connection signal="area_exited" from="Water_Detector" to="." method="_on_water_detector_area_exited"]
+[connection signal="area_entered" from="Wind_Detector" to="." method="_on_wind_detector_area_entered"]
+[connection signal="area_exited" from="Wind_Detector" to="." method="_on_wind_detector_area_exited"]
+[connection signal="area_entered" from="Darkness_Detector" to="." method="_on_wind_detector_area_entered"]
+[connection signal="area_exited" from="Darkness_Detector" to="." method="_on_wind_detector_area_exited"]
 [connection signal="area_entered" from="Drowning_Detector" to="." method="_on_drowning_detector_area_entered"]
 [connection signal="area_entered" from="Spike_Detector" to="." method="_on_spike_detector_area_entered"]
 [connection signal="area_entered" from="Boss_Detector" to="." method="_on_spike_detector_area_entered"]

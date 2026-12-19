@@ -13,8 +13,8 @@ func _on_fullscreen_option_button_item_selected(index: int) -> void:
 	Settings.window_mode_changed(index)
 
 #Vsync Code
-func _on_vsync_toggled(toggled_on: bool) -> void:
-	Settings.vsync_changed(toggled_on)
+#func _on_vsync_toggled(toggled_on: bool) -> void:
+#	Settings.vsync_changed(toggled_on)
 
 #Sets Buttons Values on load
 func _ready() -> void:
@@ -30,4 +30,4 @@ func _ready() -> void:
 	$Menu/Fullscreen/FullscreenOptionButton.selected = Settings.window_mode
 	
 	#Sets if Vsync button is on or off on load
-	$Menu/Vsync.button_pressed = Settings.vsync
+	#$Menu/Vsync.button_pressed = Settings.vsync

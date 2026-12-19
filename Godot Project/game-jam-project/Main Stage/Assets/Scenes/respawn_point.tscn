@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bcnxidb3ch48l" path="res://Player/Test stage/TempSpawnPoint.gd" id="1_mwj54"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xqym8"]
-size = Vector2(293, 1007.46375)
+size = Vector2(293, 1276.2874)
 
 [node name="RespawnPoint" type="Node2D" unique_id=601878585]
 scale = Vector2(1, 1.0153847)
@@ -16,7 +16,7 @@ collision_layer = 128
 collision_mask = 128
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1650040132]
-position = Vector2(0, -527.482)
+position = Vector2(0, -332.3865)
 scale = Vector2(1, 1.4514757)
 shape = SubResource("RectangleShape2D_xqym8")
 

@@ -2,7 +2,7 @@ extends Node
 
 var resolution: Vector2
 var window_mode: int
-var vsync: bool
+#var vsync: bool
 
 func resolution_changed(new_resolution: Vector2) -> void:
 	resolution = new_resolution
@@ -17,13 +17,13 @@ func window_mode_changed(Id: int) -> void:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 	setting_changed()
 
-func vsync_changed(on: bool) -> void:
-	vsync = on
-	if on:
-		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
-	else:
-		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED) 
-	setting_changed()
+#func vsync_changed(on: bool) -> void:
+#	vsync = on
+#	if on:
+#		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+#	else:
+#		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED) 
+#	setting_changed()
 
 #Config File Don't change unless adding new settings
 func setting_changed():
@@ -32,7 +32,7 @@ func setting_changed():
 	
 	config.set_value("resolution", "resolution", resolution)
 	config.set_value("window_mode", "window_mode", window_mode)
-	config.set_value("vsync", "vsync", vsync)
+	#config.set_value("vsync", "vsync", vsync)
 	
 	config.save("user://Settings.cfg")
 func _ready() -> void:
@@ -45,8 +45,8 @@ func _ready() -> void:
 	
 	resolution = config.get_value("resolution", "resolution")
 	window_mode = config.get_value("window_mode", "window_mode")
-	vsync = config.get_value("vsync", "vsync")
+	#vsync = config.get_value("vsync", "vsync")
 	
 	resolution_changed(resolution)
 	window_mode_changed(window_mode)
-	vsync_changed(vsync)
+	#vsync_changed(vsync)
