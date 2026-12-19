@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcif7jcb42xpk"
-path="res://.godot/imported/moon-run .png-541f2b50dae55ab34223bd572cd7e5ff.ctex"
+path="res://.godot/imported/moon-run.png-08107cb20250bcca3cb7c7072582f37d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Arena/Moon/Sprites/moon-run .png"
-dest_files=["res://.godot/imported/moon-run .png-541f2b50dae55ab34223bd572cd7e5ff.ctex"]
+source_file="res://Arena/Moon/Sprites/moon-run.png"
+dest_files=["res://.godot/imported/moon-run.png-08107cb20250bcca3cb7c7072582f37d.ctex"]
 
 [params]
 

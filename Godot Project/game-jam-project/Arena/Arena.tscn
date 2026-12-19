@@ -4,7 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://binkmxiyysk3w" path="res://Main Stage/Assets/Scenes/Spike.tscn" id="2_ifb4t"]
 [ext_resource type="PackedScene" uid="uid://dfn54eg2nofxh" path="res://Player/Player/player.tscn" id="2_ndmwc"]
 [ext_resource type="PackedScene" uid="uid://cfnmcecslcmx2" path="res://Main Stage/Assets/Scenes/Temp/temp_ground.tscn" id="3_tqys7"]
-[ext_resource type="PackedScene" uid="uid://br1kmn5tmxnq5" path="res://Main Stage/Assets/Scenes/Temp/temp_Day_Plat.tscn" id="4_ndmwc"]
+[ext_resource type="PackedScene" uid="uid://br1kmn5tmxnq5" path="res://Main Stage/Assets/Scenes/Day_Plat.tscn" id="4_ndmwc"]
+[ext_resource type="Texture2D" uid="uid://cc346w0doe8ca" path="res://Main Stage/Assets/Sprites/grass_side.png" id="7_2xn3u"]
 [ext_resource type="PackedScene" uid="uid://fc27a7at3he3" path="res://Main Stage/Assets/Scenes/Temp/temp_puddle.tscn" id="7_wn8xa"]
 [ext_resource type="Texture2D" uid="uid://cecyjvb0osujq" path="res://Main Stage/Assets/Sprites/grass.png" id="8_erlvi"]
 [ext_resource type="Script" uid="uid://28ks34i0jun3" path="res://Arena/death.gd" id="9_wn8xa"]
@@ -27,6 +28,11 @@ scenes/3/scene = ExtResource("4_ndmwc")
 tile_size = Vector2i(32, 32)
 sources/1 = SubResource("TileSetScenesCollectionSource_wn8xa")
 sources/2 = SubResource("TileSetScenesCollectionSource_fv1ta")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1ypf5"]
+texture = ExtResource("7_2xn3u")
+texture_region_size = Vector2i(250, 250)
+0:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sv44y"]
 texture = ExtResource("8_erlvi")
@@ -52,6 +58,7 @@ tile_size = Vector2i(250, 250)
 physics_layer_0/collision_layer = 65
 physics_layer_0/collision_mask = 65
 sources/3 = SubResource("TileSetAtlasSource_sv44y")
+sources/0 = SubResource("TileSetAtlasSource_1ypf5")
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_5cuw2"]
 resource_name = "Water"
@@ -325,11 +332,11 @@ expand_margin_bottom = 2.0
 script = ExtResource("1_tqys7")
 
 [node name="Spawn Day" type="Marker2D" parent="." unique_id=1870938936]
-position = Vector2(0, -160)
+position = Vector2(0, -200)
 scale = Vector2(1, 1.031006)
 
 [node name="Spawn Night" type="Marker2D" parent="." unique_id=1947042163]
-position = Vector2(0, 152)
+position = Vector2(0, 128)
 scale = Vector2(1, 1.031006)
 
 [node name="Sun_spawnpoint" type="Marker2D" parent="." unique_id=2123593719]
@@ -345,21 +352,38 @@ position = Vector2(-544, 152)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=206092470]
 position = Vector2(-640, -416)
-tile_map_data = PackedByteArray("AAAOAA8AAgAAAAAAAwAPAA8AAgAAAAAAAwAQAA8AAgAAAAAAAwAYAA8AAgAAAAAAAwAXAA8AAgAAAAAAAwAWAA8AAgAAAAAAAwASAAsAAgAAAAAAAwATAAsAAgAAAAAAAwAUAAsAAgAAAAAAAwAVAAsAAgAAAAAAAwARAA8AAgAAAAAAAwAZAA8AAgAAAAAAAwANAA8AAgAAAAAAAwAgAAgAAgAAAAAAAwAhAAgAAgAAAAAAAwAiAAgAAgAAAAAAAwAGAAgAAgAAAAAAAwAEAAgAAgAAAAAAAwAFAAgAAgAAAAAAAwAHAAgAAgAAAAAAAwAjAAgAAgAAAAAAAwADAAgAAgAAAAAAAwAkAAgAAgAAAAAAAwAaAA8AAgAAAAAAAwAWAAsAAgAAAAAAAwARAAsAAgAAAAAAAwA=")
 tile_set = SubResource("TileSet_pa6jk")
 
 [node name="TileMapMain" type="TileMapLayer" parent="." unique_id=1972182813]
 z_index = 4
+position = Vector2(31, 0)
 scale = Vector2(0.256, 0.256)
-tile_map_data = PackedByteArray("AAD1/wMAAwABAAMAACD7/wMAAwACAAMAACD8/wMAAwADAAMAAGACAAMAAwADAAMAADADAAMAAwABAAMAACAEAAMAAwACAAMAACAJAAMAAwABAAMAACAKAAMAAwACAAMAACD2/wMAAwACAAMAACD6/wMAAwACAAMAACD9/wQAAwADAAMAAGD+/wUAAwADAAMAAGABAAQAAwADAAMAADAAAAUAAwADAAMAADD//wYAAwACAAMAADD6/wUAAwACAAIAAAD6/wQAAwACAAIAAAD5/wQAAwACAAIAAAD3/wQAAwACAAIAAAD2/wQAAwACAAIAAAD1/wQAAwACAAIAAAD1/wUAAwACAAIAAAD1/wYAAwACAAIAAAD2/wYAAwACAAIAAAD2/wUAAwACAAIAAAD3/wUAAwACAAIAAAD3/wYAAwACAAIAAAD4/wYAAwACAAIAAAD4/wUAAwACAAIAAAD4/wQAAwACAAIAAAD5/wUAAwACAAIAAAD5/wYAAwACAAIAAAD6/wYAAwACAAIAAAD7/wYAAwACAAIAAAD7/wUAAwACAAIAAAD7/wQAAwACAAIAAAD8/wQAAwACAAIAAAD8/wUAAwACAAIAAAD8/wYAAwACAAIAAAD9/wYAAwACAAIAAAD9/wUAAwACAAIAAAD+/wYAAwACAAIAAAAEAAUAAwACAAIAAAAEAAQAAwACAAIAAAADAAQAAwACAAIAAAACAAQAAwACAAIAAAACAAUAAwACAAIAAAABAAUAAwACAAIAAAABAAYAAwACAAIAAAAAAAYAAwACAAIAAAACAAYAAwACAAIAAAADAAYAAwACAAIAAAADAAUAAwACAAIAAAAEAAYAAwACAAIAAAAFAAYAAwACAAIAAAAFAAUAAwACAAIAAAAFAAQAAwACAAIAAAAGAAQAAwACAAIAAAAGAAUAAwACAAIAAAAGAAYAAwACAAIAAAAHAAYAAwACAAIAAAAHAAUAAwACAAIAAAAHAAQAAwACAAIAAAAIAAQAAwACAAIAAAAIAAUAAwACAAIAAAAIAAYAAwACAAIAAAAJAAYAAwACAAIAAAAJAAUAAwACAAIAAAAJAAQAAwACAAIAAAAKAAQAAwACAAIAAAAKAAUAAwACAAIAAAAKAAYAAwACAAIAAAD3/wMAAwABAAMAACD4/wMAAwACAAMAACD5/wMAAwABAAMAACAFAAMAAwABAAMAACAGAAMAAwACAAMAACAHAAMAAwABAAMAACAIAAMAAwACAAMAACA=")
+tile_map_data = PackedByteArray("AAD1/wMAAwABAAMAACD7/wMAAwACAAMAACD8/wMAAwADAAMAAGACAAMAAwADAAMAADADAAMAAwABAAMAACAEAAMAAwACAAMAACAJAAMAAwABAAMAACAKAAMAAwACAAMAACD2/wMAAwACAAMAACD6/wMAAwACAAMAACD9/wQAAwADAAMAAGD+/wUAAwACAAMAACABAAQAAwADAAMAADAAAAUAAwACAAMAACD6/wUAAwACAAIAAAD6/wQAAwACAAIAAAD5/wQAAwACAAIAAAD3/wQAAwACAAIAAAD2/wQAAwACAAIAAAD1/wQAAwACAAIAAAD1/wUAAwACAAIAAAD1/wYAAwACAAIAAAD2/wYAAwACAAIAAAD2/wUAAwACAAIAAAD3/wUAAwACAAIAAAD3/wYAAwACAAIAAAD4/wYAAwACAAIAAAD4/wUAAwACAAIAAAD4/wQAAwACAAIAAAD5/wUAAwACAAIAAAD5/wYAAwACAAIAAAD6/wYAAwACAAIAAAD7/wYAAwACAAIAAAD7/wUAAwACAAIAAAD7/wQAAwACAAIAAAD8/wUAAwACAAIAAAD8/wYAAwACAAIAAAD9/wYAAwACAAIAAAD9/wUAAAAAAAAAAAD+/wYAAwACAAIAAAAEAAUAAwACAAIAAAAEAAQAAwACAAIAAAADAAQAAwACAAIAAAACAAQAAAAAAAAAABACAAUAAwACAAIAAAABAAUAAAAAAAAAABABAAYAAwACAAIAAAAAAAYAAwACAAIAAAACAAYAAwACAAIAAAADAAYAAwACAAIAAAADAAUAAwACAAIAAAAEAAYAAwACAAIAAAAFAAYAAwACAAIAAAAFAAUAAwACAAIAAAAFAAQAAwACAAIAAAAGAAQAAwACAAIAAAAGAAUAAwACAAIAAAAGAAYAAwACAAIAAAAHAAYAAwACAAIAAAAHAAUAAwACAAIAAAAHAAQAAwACAAIAAAAIAAQAAwACAAIAAAAIAAUAAwACAAIAAAAIAAYAAwACAAIAAAAJAAYAAwACAAIAAAAJAAUAAwACAAIAAAAJAAQAAwACAAIAAAAKAAQAAwACAAIAAAAKAAUAAwACAAIAAAAKAAYAAwACAAIAAAD3/wMAAwABAAMAACD4/wMAAwACAAMAACD5/wMAAwABAAMAACAFAAMAAwABAAMAACAGAAMAAwACAAMAACAHAAMAAwABAAMAACAIAAMAAwACAAMAACD8/wQAAAAAAAAAAAD//wUAAwACAAMAACD//wYAAwACAAIAAAA=")
 tile_set = SubResource("TileSet_c1ncb")
 
 [node name="TileMapWater" type="TileMapLayer" parent="." unique_id=286482828]
 z_index = 1
-position = Vector2(0, -63.999992)
+position = Vector2(31, -63.999992)
 scale = Vector2(0.256, 0.256)
 tile_map_data = PackedByteArray("AAD9/wEAAAAAAAAAAQD+/wEAAAAAAAAAAgD//wEAAAAAAAAAAwAAAAEAAAAAAAAABAABAAEAAAAAAAAAAQD8/wEAAAAAAAAABAACAAEAAAAAAAAAAgA=")
 tile_set = SubResource("TileSet_j75jd")
+
+[node name="FlowerPlats" type="Node2D" parent="." unique_id=2140897521]
+
+[node name="Temp Day Plat" parent="FlowerPlats" unique_id=1612559170 instance=ExtResource("4_ndmwc")]
+position = Vector2(0, -49)
+
+[node name="Temp Day Plat4" parent="FlowerPlats" unique_id=1436160215 instance=ExtResource("4_ndmwc")]
+position = Vector2(-456, -80)
+
+[node name="Temp Day Plat5" parent="FlowerPlats" unique_id=130561617 instance=ExtResource("4_ndmwc")]
+position = Vector2(456, -80)
+
+[node name="Temp Day Plat2" parent="FlowerPlats" unique_id=2020188964 instance=ExtResource("4_ndmwc")]
+position = Vector2(-128, 128)
+
+[node name="Temp Day Plat3" parent="FlowerPlats" unique_id=723269989 instance=ExtResource("4_ndmwc")]
+position = Vector2(128, 79)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=947966714]
 

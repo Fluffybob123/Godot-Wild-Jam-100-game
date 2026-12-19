@@ -2175,6 +2175,18 @@ tracks/7/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("SwingUp:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_bo2kg"]
 resource_name = "Swing Up"
@@ -2674,7 +2686,6 @@ scale = Vector2(1.15, 1.15)
 texture = ExtResource("12_8b8th")
 
 [node name="Clouds" type="Node2D" parent="CanvasLayer/Sky/DaySky" unique_id=515024554]
-visible = false
 
 [node name="Clouds" type="Sprite2D" parent="CanvasLayer/Sky/DaySky/Clouds" unique_id=1372942335]
 z_index = -9
@@ -3052,8 +3063,8 @@ material = SubResource("CanvasItemMaterial_4iqyp")
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("4_l1x3h")
 offset = Vector2(0, -14)
-hframes = 4
-vframes = 3
+hframes = 6
+vframes = 2
 
 [node name="Jumping" type="Sprite2D" parent="Sprites" unique_id=567407283]
 material = SubResource("CanvasItemMaterial_4iqyp")

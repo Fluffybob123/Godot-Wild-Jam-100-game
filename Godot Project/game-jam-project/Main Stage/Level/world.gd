@@ -8,7 +8,7 @@ func _ready() -> void:
 	$Player/Camera2D.enabled = true
 	
 	if Respawn.Current_Respawn_Point == null:
-		Respawn.Current_Respawn_Point = $RespawnPoint/RespawnPoint
+		Respawn.Current_Respawn_Point = $RespawnPoints/RespawnPoint/RespawnPoint
 	
 	if DayNight.isDay:
 		$CanvasModulate.visible = false

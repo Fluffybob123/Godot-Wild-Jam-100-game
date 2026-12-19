@@ -101,7 +101,7 @@ func _physics_process(delta: float) -> void:
 	elif Input.is_action_just_pressed("Debug") and DayNight.isDay:
 		DayNight.set_night()
 	
-	#$UI/Health/HBoxContainer/Label.set_text()
+	$UI/Health/HBoxContainer/Label.set_text("Health %s/%s" % [PlayerHealth.current_health, PlayerHealth.max_health])
 	
 	#if Input.is_action_just_pressed("Debug"):
 	#	if wind:
@@ -267,17 +267,33 @@ func _physics_process(delta: float) -> void:
 		$Sprites/AnimationPlayer.stop()
 		$Sprites/AnimationPlayer.play("Swing Up")
 	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and Input.is_action_pressed("Left") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
-		$Sword/SwingAnimationPlayer.play("SwingUpLeft")
+		$Sword/SwingAnimationPlayer.play("SwingUp")
+		$Sprites/AnimationPlayer.stop()
+		$Sprites/AnimationPlayer.play("Swing Up")
 	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and Input.is_action_pressed("Right") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
-		$Sword/SwingAnimationPlayer.play("SwingUpRight")
+		$Sword/SwingAnimationPlayer.play("SwingUp")
+		$Sprites/AnimationPlayer.stop()
+		$Sprites/AnimationPlayer.play("Swing Up")
+	#if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and Input.is_action_pressed("Left") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
+	#	$Sword/SwingAnimationPlayer.play("SwingUpLeft")
+	#if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and Input.is_action_pressed("Right") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
+	#	$Sword/SwingAnimationPlayer.play("SwingUpRight")
 	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and not Input.is_action_pressed("Left") and not Input.is_action_pressed("Right") and not is_on_floor() and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
 		$Sword/SwingAnimationPlayer.play("SwingDown")
 		$Sprites/AnimationPlayer.stop()
 		$Sprites/AnimationPlayer.play("Swing Down")
 	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and Input.is_action_pressed("Left") and not is_on_floor() and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
-		$Sword/SwingAnimationPlayer.play("SwingDownLeft")
+		$Sword/SwingAnimationPlayer.play("SwingDown")
+		$Sprites/AnimationPlayer.stop()
+		$Sprites/AnimationPlayer.play("Swing Down")
 	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and Input.is_action_pressed("Right") and not is_on_floor() and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
-		$Sword/SwingAnimationPlayer.play("SwingDownRight")
+		$Sword/SwingAnimationPlayer.play("SwingDown")
+		$Sprites/AnimationPlayer.stop()
+		$Sprites/AnimationPlayer.play("Swing Down")
+	#if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and Input.is_action_pressed("Left") and not is_on_floor() and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
+	#	$Sword/SwingAnimationPlayer.play("SwingDownLeft")
+	#if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and Input.is_action_pressed("Right") and not is_on_floor() and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing():
+	#	$Sword/SwingAnimationPlayer.play("SwingDownRight")
 	#Sword /\
 																				
 	#fight

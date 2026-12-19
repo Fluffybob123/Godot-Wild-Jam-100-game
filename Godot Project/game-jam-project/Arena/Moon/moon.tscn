@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://d0blt47wmia1k" path="res://Arena/Moon/moon.gd" id="1_pan6x"]
 [ext_resource type="Texture2D" uid="uid://bqm4ntu7ama58" path="res://Arena/Moon/Sprites/moon-dash.png" id="2_pan6x"]
 [ext_resource type="Texture2D" uid="uid://cl8fs7umcluud" path="res://Arena/Moon/Sprites/moon-idle.png" id="3_ct7vl"]
-[ext_resource type="Texture2D" uid="uid://bcif7jcb42xpk" path="res://Arena/Moon/Sprites/moon-run .png" id="4_ct7vl"]
+[ext_resource type="Texture2D" uid="uid://bcif7jcb42xpk" path="res://Arena/Moon/Sprites/moon-run.png" id="4_ct7vl"]
 
 [sub_resource type="Gradient" id="Gradient_ct7vl"]
 offsets = PackedFloat32Array(0.30601093, 1)
