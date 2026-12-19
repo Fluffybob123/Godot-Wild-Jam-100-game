@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://wp33u88pob0g"]
+
+[ext_resource type="Script" uid="uid://cvvg3a2gclama" path="res://Menus/pauseMenu.gd" id="1_07vhj"]
+[ext_resource type="PackedScene" uid="uid://iit1ui7ynqh7" path="res://Menus/Controls.tscn" id="1_x2cwf"]
+[ext_resource type="Theme" uid="uid://bplcuves7un7n" path="res://Menus/theme.tres" id="2_pic85"]
+[ext_resource type="PackedScene" uid="uid://byi6iqbyi21ih" path="res://Menus/Settings/settings.tscn" id="3_pic85"]
+
+[node name="Pause" type="Control" unique_id=1202167412]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_07vhj")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1841466909]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1749180125]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1733313866]
+layout_mode = 2
+theme = ExtResource("2_pic85")
+text = "Resume
+"
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=664597239]
+layout_mode = 2
+theme = ExtResource("2_pic85")
+text = "Settings
+"
+
+[node name="Button3" type="Button" parent="VBoxContainer" unique_id=798486471]
+layout_mode = 2
+theme = ExtResource("2_pic85")
+text = "Controls
+"
+
+[node name="Button4" type="Button" parent="VBoxContainer" unique_id=430982278]
+layout_mode = 2
+theme = ExtResource("2_pic85")
+text = "Quit
+"
+
+[node name="Controls" parent="." unique_id=1809833692 instance=ExtResource("1_x2cwf")]
+visible = false
+layout_mode = 1
+
+[node name="Settings" parent="." unique_id=144141048 instance=ExtResource("3_pic85")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button4" to="." method="_on_button_4_pressed"]

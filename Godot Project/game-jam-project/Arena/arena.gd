@@ -13,10 +13,12 @@ func _ready() -> void:
 		$Player.position = $"Spawn Day".position
 		Respawn.Current_Respawn_Point = $"Spawn Day"
 		$AnimationPlayer.play("SpawnSun")
+		$CanvasModulate.visible = false
 	elif DayNight.isDay == false:
 		$Player.position = $"Spawn Night".position
 		Respawn.Current_Respawn_Point = $"Spawn Night"
 		$AnimationPlayer.play("SpawnMoon")
+		$CanvasModulate.visible = true
 	else:
 		Respawn.Current_Respawn_Point = $"Spawn Day"
 		$Player.exit_arena(false, null)

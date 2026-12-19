@@ -124,7 +124,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"DashLeft",
-"speed": 12.0
+"speed": 16.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -147,7 +147,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"DashRight",
-"speed": 12.0
+"speed": 16.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -194,7 +194,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Idle",
-"speed": 12.0
+"speed": 16.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -211,7 +211,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"WalkingLeft",
-"speed": 12.0
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -228,7 +228,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"WalkingRight",
-"speed": 12.0
+"speed": 14.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y244t"]
@@ -517,8 +517,8 @@ script = ExtResource("1_7ag2w")
 position = Vector2(0, -24)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_7ag2w")
-animation = &"WalkingLeft"
-frame_progress = 0.5039386
+animation = &"Idle"
+frame_progress = 0.38151798
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1453578428]
 shape = SubResource("CircleShape2D_y244t")
@@ -583,7 +583,25 @@ one_shot = true
 wait_time = 1.5
 one_shot = true
 
+[node name="Projectile" type="Timer" parent="." unique_id=467470088]
+wait_time = 3.0
+one_shot = true
+
+[node name="iframes" type="Timer" parent="." unique_id=1660347405]
+wait_time = 0.2
+one_shot = true
+
+[node name="Right" type="Marker2D" parent="." unique_id=1366860146]
+position = Vector2(53.333332, -53.333332)
+scale = Vector2(0.35, 0.35)
+
+[node name="Left" type="Marker2D" parent="." unique_id=970953222]
+position = Vector2(-53.33333, -53.333332)
+scale = Vector2(0.2, 0.2)
+
 [connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="area_entered" from="Water_Detector" to="." method="_on_water_detector_area_entered"]
 [connection signal="timeout" from="cooldown" to="." method="_on_cooldown_timeout"]
 [connection signal="timeout" from="Jump" to="." method="_on_jump_timeout"]
+[connection signal="timeout" from="Projectile" to="." method="_on_projectile_timeout"]
+[connection signal="timeout" from="iframes" to="." method="_on_iframes_timeout"]

@@ -5,6 +5,17 @@
 [ext_resource type="Texture2D" uid="uid://cl8fs7umcluud" path="res://Arena/Moon/Sprites/moon-idle.png" id="3_ct7vl"]
 [ext_resource type="Texture2D" uid="uid://bcif7jcb42xpk" path="res://Arena/Moon/Sprites/moon-run .png" id="4_ct7vl"]
 
+[sub_resource type="Gradient" id="Gradient_ct7vl"]
+offsets = PackedFloat32Array(0.30601093, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ct7vl"]
+gradient = SubResource("Gradient_ct7vl")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0.5)
+metadata/_snap_enabled = true
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_auijv"]
 atlas = ExtResource("2_pan6x")
 region = Rect2(0, 0, 620, 439)
@@ -123,7 +134,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"DashLeft",
-"speed": 12.0
+"speed": 16.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -149,7 +160,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"DashRight",
-"speed": 12.0
+"speed": 16.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -190,7 +201,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Idle",
-"speed": 12.0
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -207,7 +218,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"WalkingLeft",
-"speed": 12.0
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -224,7 +235,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"WalkingRight",
-"speed": 12.0
+"speed": 14.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y244t"]
@@ -497,11 +508,24 @@ collision_layer = 98
 collision_mask = 98
 script = ExtResource("1_pan6x")
 
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2097729837]
+scale = Vector2(2, 2)
+energy = 0.75
+texture = SubResource("GradientTexture2D_ct7vl")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1086090029]
 position = Vector2(0, -24)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_7ag2w")
-animation = &"WalkingRight"
+animation = &"Idle"
+
+[node name="Right" type="Marker2D" parent="AnimatedSprite2D" unique_id=364217412]
+position = Vector2(106.66667, -5.333332)
+scale = Vector2(0.5, 0.5)
+
+[node name="Left" type="Marker2D" parent="AnimatedSprite2D" unique_id=1752408979]
+position = Vector2(-93.33334, -5.333332)
+scale = Vector2(0.5, 0.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1453578428]
 shape = SubResource("CircleShape2D_y244t")
@@ -540,8 +564,13 @@ one_shot = true
 wait_time = 6.0
 one_shot = true
 
+[node name="Projectile" type="Timer" parent="." unique_id=1916984446]
+wait_time = 3.0
+one_shot = true
+
 [connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="timeout" from="cooldown" to="." method="_on_cooldown_timeout"]
 [connection signal="timeout" from="Jump" to="." method="_on_jump_timeout"]
 [connection signal="timeout" from="Idle" to="." method="_on_idle_timeout"]
 [connection signal="timeout" from="IdleCooldown" to="." method="_on_idle_cooldown_timeout"]
+[connection signal="timeout" from="Projectile" to="." method="_on_projectile_timeout"]
