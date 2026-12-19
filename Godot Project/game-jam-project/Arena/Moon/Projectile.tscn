@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://cmyspoeerys2r"]
+
+[ext_resource type="Script" uid="uid://vhqs81wmt4x3" path="res://Arena/Moon/moonProjectile.gd" id="1_es63q"]
+[ext_resource type="Texture2D" uid="uid://ch7rfwpcfnol2" path="res://Arena/Moon/Sprites/moon-sickle-animation.png" id="1_lrmam"]
+
+[sub_resource type="Gradient" id="Gradient_713sy"]
+offsets = PackedFloat32Array(0.30601093, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_es63q"]
+gradient = SubResource("Gradient_713sy")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0.5)
+metadata/_snap_enabled = true
+
+[sub_resource type="Animation" id="Animation_es63q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:VELOCITY")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:speed_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_56iid"]
+resource_name = "moivingLeft"
+length = 8.0
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:VELOCITY")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-500, 0), Vector2(0, -150), Vector2(800, 0), Vector2(800, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:speed_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 1.2, -0.25, -1.2]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_6et54"]
+resource_name = "movingRight"
+length = 8.0
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:VELOCITY")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(500, 0), Vector2(0, -150), Vector2(-800, 0), Vector2(-800, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(8),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:speed_scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [-1.0, -1.2, 0.25, 1.2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6et54"]
+_data = {
+&"RESET": SubResource("Animation_es63q"),
+&"movingLeft": SubResource("Animation_56iid"),
+&"movingRight": SubResource("Animation_6et54")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lrmam"]
+radius = 80.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_es63q"]
+atlas = ExtResource("1_lrmam")
+region = Rect2(0, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56iid"]
+atlas = ExtResource("1_lrmam")
+region = Rect2(300, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6et54"]
+atlas = ExtResource("1_lrmam")
+region = Rect2(600, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krkf5"]
+atlas = ExtResource("1_lrmam")
+region = Rect2(900, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lig3e"]
+atlas = ExtResource("1_lrmam")
+region = Rect2(1200, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1wab"]
+atlas = ExtResource("1_lrmam")
+region = Rect2(0, 300, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ky66y"]
+atlas = ExtResource("1_lrmam")
+region = Rect2(300, 300, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lt4gl"]
+atlas = ExtResource("1_lrmam")
+region = Rect2(600, 300, 300, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3yqmc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_es63q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56iid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6et54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_krkf5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lig3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1wab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ky66y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lt4gl")
+}],
+"loop": 1,
+"name": &"Sickle",
+"speed": 30.0
+}]
+
+[node name="Projectile" type="CharacterBody2D" unique_id=620667225]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_es63q")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1492327847]
+position = Vector2(-1.9073486e-06, 9.536743e-07)
+scale = Vector2(5, 5)
+energy = 0.75
+texture = SubResource("GradientTexture2D_es63q")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2060713209]
+libraries/ = SubResource("AnimationLibrary_6et54")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1900150206]
+shape = SubResource("CircleShape2D_lrmam")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1024627545]
+sprite_frames = SubResource("SpriteFrames_3yqmc")
+animation = &"Sickle"
+frame_progress = 0.9982036
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1165074170]
+collision_layer = 18
+collision_mask = 18
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=654815717]
+shape = SubResource("CircleShape2D_lrmam")
+
+[node name="wait" type="Timer" parent="." unique_id=1923118963]
+wait_time = 0.1
+one_shot = true
+autostart = true
+ignore_time_scale = true
+
+[connection signal="timeout" from="wait" to="." method="_on_wait_timeout"]

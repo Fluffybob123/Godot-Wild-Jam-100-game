@@ -11,12 +11,14 @@ extends CharacterBody2D
 @export var gravity_enabled: bool = true
 var rng = RandomNumberGenerator.new()
 
+@export var projectile: PackedScene = load("res://Arena/Moon/Projectile.tscn")
 
 func _ready() -> void:
 	health = 15
 	$cooldown.start()
 	$Jump.start()
 	$IdleCooldown.start()
+	$Projectile.start()
 
 func _physics_process(delta: float) -> void:
 	
@@ -146,3 +148,19 @@ func _on_idle_cooldown_timeout() -> void:
 func _on_idle_timeout() -> void:
 	Idle = false
 	$IdleCooldown.start()
+
+
+func _on_projectile_timeout() -> void:
+	if is_on_floor() and not $AnimationPlayer.current_animation == "Dash_Left" and not $AnimationPlayer.current_animation == "Dash_Right":
+		if $AnimatedSprite2D.flip_h == true:
+			var b = projectile.instantiate()
+			b.left = false
+			get_tree().root.add_child(b)
+			b.transform = $AnimatedSprite2D/Right.global_transform
+		else:
+			var b = projectile.instantiate()
+			b.left = true
+			get_tree().root.add_child(b)
+			b.transform = $AnimatedSprite2D/Left.global_transform
+		
+	$Projectile.start()
