@@ -15,9 +15,9 @@ data_*/
 mono_crash.*.json
 
 # Ignore local FMOD Studio cache and temporary files
-.cache/
-.unsaved/
-.user/
+FMOD Project/SunChaseMoon/.cache/
+FMOD Project/SunChaseMoon/.unsaved/
+FMOD Project/SunChaseMoon/.user/
 
 # Ignore built banks if team members build them locally
 # (Comment this out if programmers rely on pre-built banks in the repo)
