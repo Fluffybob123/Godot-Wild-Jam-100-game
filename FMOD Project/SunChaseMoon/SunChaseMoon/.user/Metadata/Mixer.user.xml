@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.04.00">
-	<object class="MasterEffectPresetFolder" id="{80a88873-0bad-488d-9025-0d3a4ccc2a4b}" />
+	<object class="Mixer" id="{56afe2b0-92bc-4073-92f0-c5a94ded9612}" />
 </objects>
