@@ -81,10 +81,6 @@ region = Rect2(620, 878, 620, 439)
 atlas = ExtResource("3_lleo1")
 region = Rect2(1240, 878, 620, 439)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3x7xr"]
-atlas = ExtResource("3_lleo1")
-region = Rect2(1860, 878, 620, 439)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_au2ub"]
 atlas = ExtResource("4_lleo1")
 region = Rect2(0, 0, 620, 439)
@@ -188,9 +184,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_pqpik")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3x7xr")
 }],
 "loop": 1,
 "name": &"Idle",
@@ -518,7 +511,8 @@ position = Vector2(0, -24)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_7ag2w")
 animation = &"Idle"
-frame_progress = 0.38151798
+frame = 10
+frame_progress = 0.9972734
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1453578428]
 shape = SubResource("CircleShape2D_y244t")

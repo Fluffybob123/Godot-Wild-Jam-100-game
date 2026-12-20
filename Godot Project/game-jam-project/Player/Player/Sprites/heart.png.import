@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://br73dr3romlnf"
-path="res://.godot/imported/FMOD Logo Black - Transparent Background.png-ab25c510d725e3a5c9649f526997f848.ctex"
+uid="uid://c5h7ltysunuta"
+path="res://.godot/imported/heart.png-68de20148ec64857af2cdd79644ba3b7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Extras/FMOD Cite/FMOD_LOGO/FMOD Logo Black - Transparent Background.png"
-dest_files=["res://.godot/imported/FMOD Logo Black - Transparent Background.png-ab25c510d725e3a5c9649f526997f848.ctex"]
+source_file="res://Player/Player/Sprites/heart.png"
+dest_files=["res://.godot/imported/heart.png-68de20148ec64857af2cdd79644ba3b7.ctex"]
 
 [params]
 

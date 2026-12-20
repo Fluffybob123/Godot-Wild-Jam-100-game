@@ -31,6 +31,9 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="Menu/Resolution" unique_id=684457092]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-10, 0)
+theme_override_font_sizes/font_size = 24
 text = "Resolution: "
 
 [node name="ResolutionOptionButton" type="OptionButton" parent="Menu/Resolution" unique_id=912709257]
@@ -50,10 +53,15 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="Menu/Fullscreen" unique_id=907032067]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-10, 0)
+theme_override_font_sizes/font_size = 24
 text = "Fullscreen: "
 
 [node name="FullscreenOptionButton" type="OptionButton" parent="Menu/Fullscreen" unique_id=562503611]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(5, 0)
 theme = ExtResource("2_pqjlc")
 selected = 0
 fit_to_longest_item = false
@@ -62,6 +70,12 @@ popup/item_0/text = "Windowed"
 popup/item_0/id = 0
 popup/item_1/text = "Fullscreen"
 popup/item_1/id = 1
+
+[node name="Button" type="Button" parent="Menu" unique_id=1680489464]
+layout_mode = 2
+theme = ExtResource("2_pqjlc")
+text = "Close
+"
 
 [connection signal="item_selected" from="Menu/Resolution/ResolutionOptionButton" to="." method="_on_option_button_item_selected"]
 [connection signal="item_selected" from="Menu/Fullscreen/FullscreenOptionButton" to="." method="_on_fullscreen_option_button_item_selected"]

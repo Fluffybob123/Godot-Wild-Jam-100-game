@@ -3,12 +3,22 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Pause.enabled = true
 	Boss.fighting = false
 	$Player/Death/AnimationPlayer.play("enter area")
 	$Player/Camera2D.enabled = true
+	$End.visible = false
 	
-	if Respawn.Current_Respawn_Point == null:
-		Respawn.Current_Respawn_Point = $RespawnPoint/RespawnPoint
+
+	if Respawn.Current_Spawn_Point == Vector2(0.0, 0.0):
+		Respawn.Current_Respawn_Point = $RespawnPoints/RespawnPoint.position
+		Respawn.Current_Spawn_Point = $RespawnPoints/RespawnPoint.position
+	else :
+		Respawn.Current_Respawn_Point = Respawn.Current_Spawn_Point
+	
+	
+	$Player.position = Respawn.Current_Respawn_Point
+	
 	
 	if DayNight.isDay:
 		$CanvasModulate.visible = false
@@ -34,7 +44,7 @@ func Dark(Value: float) -> void:
 
 func _on_dark_1_area_entered(area: Area2D) -> void:
 	if area.get_parent() == $Player:
-		Dark(10.0)
+		Dark(9.0)
 
 func _on_dark_2_area_entered(area: Area2D) -> void:
 	if area.get_parent() == $Player:
@@ -55,3 +65,14 @@ func _on_dark_5_area_entered(area: Area2D) -> void:
 func _on_dark_area_exited(_area: Area2D) -> void:
 	if not $Player/Darkness_Detector.has_overlapping_areas():
 		Dark(3.0)
+
+
+func _on_area_2d_area_entered(_area: Area2D) -> void:
+	$End/AnimationPlayer.play("End")
+	$Player.can_move = false
+	$Player.can_jump = false
+	Pause.enabled = false
+
+
+func _on_button_4_pressed() -> void:
+	get_tree().quit()
