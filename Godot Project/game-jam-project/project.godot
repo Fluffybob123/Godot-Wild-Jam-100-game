@@ -26,6 +26,7 @@ PlayerHealth="*uid://dt0dffnfinjxx"
 Boss="*uid://ctomyr0ipdsmt"
 ControllerIcons="*res://addons/controller_icons/ControllerIcons.gd"
 Pause="*uid://wp33u88pob0g"
+Audio="*uid://6xhryuy68brn"
 
 [display]
 

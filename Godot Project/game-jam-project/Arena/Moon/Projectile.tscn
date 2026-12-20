@@ -206,6 +206,8 @@ collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_es63q")
 
+[node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="." unique_id=1350886051]
+
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1492327847]
 position = Vector2(-1.9073486e-06, 9.536743e-07)
 scale = Vector2(5, 5)

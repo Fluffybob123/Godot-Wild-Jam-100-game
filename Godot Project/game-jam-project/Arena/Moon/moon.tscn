@@ -470,6 +470,8 @@ collision_layer = 98
 collision_mask = 98
 script = ExtResource("1_pan6x")
 
+[node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="." unique_id=144588284]
+
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=2097729837]
 scale = Vector2(2, 2)
 energy = 0.75

@@ -4605,6 +4605,35 @@ one_shot = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Hit" unique_id=1518222303]
 libraries/ = SubResource("AnimationLibrary_8b8th")
 
+[node name="FmodListener2D" type="FmodListener2D" parent="." unique_id=1024000437]
+
+[node name="Music" type="Node2D" parent="." unique_id=1867216543]
+scale = Vector2(0.99999994, 1)
+
+[node name="MainStageDay" type="FmodEventEmitter2D" parent="Music" unique_id=743148379]
+one_shot = false
+allow_fadeout = false
+
+[node name="MainStageNight" type="FmodEventEmitter2D" parent="Music" unique_id=137182090]
+one_shot = false
+allow_fadeout = false
+
+[node name="ArenaSun" type="FmodEventEmitter2D" parent="Music" unique_id=1591304725]
+one_shot = false
+allow_fadeout = false
+
+[node name="ArenaMoon" type="FmodEventEmitter2D" parent="Music" unique_id=1323510509]
+one_shot = false
+allow_fadeout = false
+
+[node name="End" type="FmodEventEmitter2D" parent="Music" unique_id=304049731]
+one_shot = false
+
+[node name="SFX" type="Node2D" parent="." unique_id=2129941044]
+scale = Vector2(0.99999994, 1)
+
+[node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="SFX" unique_id=1233284176]
+
 [connection signal="pressed" from="UI/Fight/VSplitContainer/VBoxContainer2/Challenge" to="." method="_on_challenge_pressed"]
 [connection signal="visibility_changed" from="UI/Fight/VSplitContainer/VBoxContainer2/Challenge" to="." method="_on_button_visibility_changed"]
 [connection signal="pressed" from="UI/Fight/VSplitContainer/VBoxContainer2/Cancel" to="." method="_on_cancel_pressed"]

@@ -506,6 +506,8 @@ collision_layer = 98
 collision_mask = 98
 script = ExtResource("1_7ag2w")
 
+[node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="." unique_id=603222360]
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1086090029]
 position = Vector2(0, -24)
 scale = Vector2(0.5, 0.5)
