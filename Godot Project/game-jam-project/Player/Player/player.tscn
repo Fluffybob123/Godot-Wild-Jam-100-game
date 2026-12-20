@@ -503,6 +503,69 @@ _data = {
 &"Stars": SubResource("Animation_j6f8x")
 }
 
+[sub_resource type="Animation" id="Animation_dix10"]
+resource_name = "0"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HBoxContainer/heart5/Heart full5:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HBoxContainer/heart4/Heart full4:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HBoxContainer/heart2/Heart full2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HBoxContainer/heart3/Heart full3:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HBoxContainer/heart1/Heart full1:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
 [sub_resource type="Animation" id="Animation_1rm2f"]
 resource_name = "5"
 tracks/0/type = "value"
@@ -884,6 +947,7 @@ tracks/4/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dix10"]
 _data = {
+&"0": SubResource("Animation_dix10"),
 &"1": SubResource("Animation_1rm2f"),
 &"2": SubResource("Animation_hrxgy"),
 &"3": SubResource("Animation_iggs1"),
@@ -4564,6 +4628,7 @@ libraries/ = SubResource("AnimationLibrary_8b8th")
 [connection signal="body_entered" from="Bounce_Detector" to="." method="_on_bounce_detector_body_entered"]
 [connection signal="timeout" from="Bounce_Detector/Timer" to="." method="_on_timer_timeout"]
 [connection signal="area_entered" from="Drowning_Detector" to="." method="_on_drowning_detector_area_entered"]
+[connection signal="area_entered" from="Spike_Detector" to="." method="_on_spike_detector_area_entered"]
 [connection signal="body_entered" from="Spike_Detector" to="." method="_on_spike_detector_body_entered"]
 [connection signal="area_entered" from="Boss_Detector" to="." method="_on_spike_detector_area_entered"]
 [connection signal="timeout" from="Hit/HitStun" to="." method="_on_hit_stun_timeout"]

@@ -340,8 +340,8 @@ func _on_spike_detector_area_entered(_area: Area2D) -> void:
 	take_dmg()
 
 
-func _on_spike_detector_body_entered(_body: Node2D) -> void:
-	take_dmg()
+#func _on_spike_detector_body_entered(_body: Node2D) -> void:
+#	take_dmg()
 
 func take_dmg():
 	if can_take_dmg:

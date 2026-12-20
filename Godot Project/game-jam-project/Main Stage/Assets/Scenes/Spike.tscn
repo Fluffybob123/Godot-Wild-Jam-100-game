@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://binkmxiyysk3w"]
 
 [ext_resource type="Texture2D" uid="uid://dpyoys7bmu7bm" path="res://Main Stage/Assets/Sprites/ice_spikes.png" id="1_1foor"]
-[ext_resource type="Script" uid="uid://c7081po48y3mh" path="res://Main Stage/Assets/Scenes/spike.gd" id="1_ypvd0"]
+[ext_resource type="Script" uid="uid://c7081po48y3mh" path="res://Main Stage/Assets/Scripts/spike.gd" id="1_ypvd0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ypvd0"]
 size = Vector2(256, 224)

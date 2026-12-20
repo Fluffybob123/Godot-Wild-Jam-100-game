@@ -13,7 +13,7 @@ config_version=5
 config/name="SunChaseMoon"
 run/main_scene="uid://cewc1kpswprio"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-config/icon="uid://di88vbovh4cx8"
+config/icon="uid://dwtq87or4lnvc"
 
 [autoload]
 

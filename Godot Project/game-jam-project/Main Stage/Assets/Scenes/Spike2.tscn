@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cfvy00yiavffr"]
 
 [ext_resource type="Texture2D" uid="uid://dpyoys7bmu7bm" path="res://Main Stage/Assets/Sprites/ice_spikes.png" id="1_k1lqh"]
+[ext_resource type="Script" uid="uid://c7081po48y3mh" path="res://Main Stage/Assets/Scripts/spike.gd" id="1_ksyku"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ypvd0"]
 size = Vector2(256, 224)
@@ -8,6 +9,7 @@ size = Vector2(256, 224)
 [node name="Area2D" type="Area2D" unique_id=132654731]
 collision_layer = 18
 collision_mask = 18
+script = ExtResource("1_ksyku")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=155817691]
 offset_left = -128.0
