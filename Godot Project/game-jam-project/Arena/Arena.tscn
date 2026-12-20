@@ -1,17 +1,18 @@
 [gd_scene format=4 uid="uid://suv6nx61djd0"]
 
-[ext_resource type="PackedScene" uid="uid://fjf4xi0xe1ol" path="res://Main Stage/Assets/Scenes/water_ice.tscn" id="1_661re"]
 [ext_resource type="Script" uid="uid://bpjxy2d52rusi" path="res://Arena/arena.gd" id="1_tqys7"]
 [ext_resource type="PackedScene" uid="uid://binkmxiyysk3w" path="res://Main Stage/Assets/Scenes/Spike.tscn" id="2_ifb4t"]
 [ext_resource type="PackedScene" uid="uid://dfn54eg2nofxh" path="res://Player/Player/player.tscn" id="2_ndmwc"]
 [ext_resource type="PackedScene" uid="uid://cfnmcecslcmx2" path="res://Main Stage/Assets/Scenes/Temp/temp_ground.tscn" id="3_tqys7"]
-[ext_resource type="PackedScene" uid="uid://br1kmn5tmxnq5" path="res://Main Stage/Assets/Scenes/Temp/temp_Day_Plat.tscn" id="4_ndmwc"]
+[ext_resource type="PackedScene" uid="uid://br1kmn5tmxnq5" path="res://Main Stage/Assets/Scenes/Day_Plat.tscn" id="4_ndmwc"]
+[ext_resource type="Texture2D" uid="uid://cc346w0doe8ca" path="res://Main Stage/Assets/Sprites/grass_side.png" id="7_2xn3u"]
 [ext_resource type="PackedScene" uid="uid://fc27a7at3he3" path="res://Main Stage/Assets/Scenes/Temp/temp_puddle.tscn" id="7_wn8xa"]
+[ext_resource type="Texture2D" uid="uid://cecyjvb0osujq" path="res://Main Stage/Assets/Sprites/grass.png" id="8_erlvi"]
 [ext_resource type="Script" uid="uid://28ks34i0jun3" path="res://Arena/death.gd" id="9_wn8xa"]
-
-[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_gekt2"]
-resource_name = "Water"
-scenes/1/scene = ExtResource("1_661re")
+[ext_resource type="PackedScene" uid="uid://cu6vedxf80o38" path="res://Main Stage/Assets/Scenes/Water/water_ice0.tscn" id="10_qc1bv"]
+[ext_resource type="PackedScene" uid="uid://c481twp2tesee" path="res://Main Stage/Assets/Scenes/Water/water_ice1.tscn" id="11_ppslx"]
+[ext_resource type="PackedScene" uid="uid://d2eq7b5vbrmeo" path="res://Main Stage/Assets/Scenes/Water/water_ice2.tscn" id="12_m8vdv"]
+[ext_resource type="PackedScene" uid="uid://kr7xfg2xel3i" path="res://Main Stage/Assets/Scenes/Water/water_ice3.tscn" id="13_udgb7"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_wn8xa"]
 resource_name = "Spikes"
@@ -25,9 +26,51 @@ scenes/3/scene = ExtResource("4_ndmwc")
 
 [sub_resource type="TileSet" id="TileSet_pa6jk"]
 tile_size = Vector2i(32, 32)
-sources/0 = SubResource("TileSetScenesCollectionSource_gekt2")
 sources/1 = SubResource("TileSetScenesCollectionSource_wn8xa")
 sources/2 = SubResource("TileSetScenesCollectionSource_fv1ta")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1ypf5"]
+texture = ExtResource("7_2xn3u")
+texture_region_size = Vector2i(250, 250)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sv44y"]
+texture = ExtResource("8_erlvi")
+texture_region_size = Vector2i(250, 250)
+use_texture_padding = false
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(62.5, -125, 62.5, 125, -125, 125, -125, -125, 62.5, -125)
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(62.5, -125, 62.5, 125, -125, 125, -125, -125, 62.5, -125)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-125, 62.5, 125, 62.5, 125, -125, -125, -125)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-125, 62.5, 125, 62.5, 125, -125, -125, -125)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-125, 62.5, 62.5, 62.5, 62.5, -125, -125, -125)
+
+[sub_resource type="TileSet" id="TileSet_c1ncb"]
+tile_size = Vector2i(250, 250)
+physics_layer_0/collision_layer = 65
+physics_layer_0/collision_mask = 65
+sources/3 = SubResource("TileSetAtlasSource_sv44y")
+sources/0 = SubResource("TileSetAtlasSource_1ypf5")
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_5cuw2"]
+resource_name = "Water"
+scenes/1/scene = ExtResource("10_qc1bv")
+scenes/2/scene = ExtResource("11_ppslx")
+scenes/3/scene = ExtResource("12_m8vdv")
+scenes/4/scene = ExtResource("13_udgb7")
+
+[sub_resource type="TileSet" id="TileSet_j75jd"]
+tile_size = Vector2i(250, 1000)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetScenesCollectionSource_5cuw2")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gekt2"]
 size = Vector2(23, 667)
@@ -52,7 +95,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Death/ColorRect:color")
+tracks/1/path = NodePath("Death/CanvasLayer/ColorRect:color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -64,11 +107,35 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Death/VSplitContainer:visible")
+tracks/2/path = NodePath("Death/CanvasLayer/VSplitContainer:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Death/CanvasLayer/ColorRect:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Death/CanvasLayer:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -91,7 +158,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Death/ColorRect:color")
+tracks/1/path = NodePath("Death/CanvasLayer/ColorRect:color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -103,10 +170,34 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Death/VSplitContainer:visible")
+tracks/2/path = NodePath("Death/CanvasLayer/VSplitContainer:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Death/CanvasLayer/ColorRect:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Death/CanvasLayer:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -285,32 +376,99 @@ expand_margin_top = 2.0
 expand_margin_right = 4.0
 expand_margin_bottom = 2.0
 
+[sub_resource type="Animation" id="Animation_cuaa8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_80ack"]
+resource_name = "enter"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2xn3u"]
+_data = {
+&"RESET": SubResource("Animation_cuaa8"),
+&"enter": SubResource("Animation_80ack")
+}
+
 [node name="Arena" type="Node2D" unique_id=189079996]
 script = ExtResource("1_tqys7")
 
 [node name="Spawn Day" type="Marker2D" parent="." unique_id=1870938936]
-position = Vector2(0, -104)
+position = Vector2(0, -200)
 scale = Vector2(1, 1.031006)
 
 [node name="Spawn Night" type="Marker2D" parent="." unique_id=1947042163]
-position = Vector2(0, 152)
+position = Vector2(0, 128)
 scale = Vector2(1, 1.031006)
 
 [node name="Sun_spawnpoint" type="Marker2D" parent="." unique_id=2123593719]
-position = Vector2(456, -232)
+position = Vector2(456, -272)
 scale = Vector2(1, 1.031006)
 
 [node name="Moon_spawnpoint" type="Marker2D" parent="." unique_id=10378402]
-position = Vector2(-448, 128)
+position = Vector2(-448, 72)
 scale = Vector2(1, 1.031006)
 
 [node name="Player" parent="." unique_id=978872369 instance=ExtResource("2_ndmwc")]
 position = Vector2(-544, 152)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=206092470]
-position = Vector2(-640, -359)
-tile_map_data = PackedByteArray("AAAAABIAAgAAAAAAAQAAABMAAgAAAAAAAQAAABQAAgAAAAAAAQAAABUAAgAAAAAAAQAAABYAAgAAAAAAAQABABIAAgAAAAAAAQABABMAAgAAAAAAAQABABQAAgAAAAAAAQABABUAAgAAAAAAAQABABYAAgAAAAAAAQACABIAAgAAAAAAAQACABMAAgAAAAAAAQACABQAAgAAAAAAAQACABUAAgAAAAAAAQACABYAAgAAAAAAAQADABIAAgAAAAAAAgADABMAAgAAAAAAAQADABQAAgAAAAAAAQADABUAAgAAAAAAAQADABYAAgAAAAAAAQAEABIAAgAAAAAAAgAEABMAAgAAAAAAAQAEABQAAgAAAAAAAQAEABUAAgAAAAAAAQAEABYAAgAAAAAAAQAFABIAAgAAAAAAAgAFABMAAgAAAAAAAQAFABQAAgAAAAAAAQAFABUAAgAAAAAAAQAFABYAAgAAAAAAAQAGABIAAgAAAAAAAgAGABMAAgAAAAAAAQAGABQAAgAAAAAAAQAGABUAAgAAAAAAAQAGABYAAgAAAAAAAQAHABIAAgAAAAAAAgAHABMAAgAAAAAAAQAHABQAAgAAAAAAAQAHABUAAgAAAAAAAQAHABYAAgAAAAAAAQAIABIAAgAAAAAAAQAIABMAAgAAAAAAAQAIABQAAgAAAAAAAQAIABUAAgAAAAAAAQAIABYAAgAAAAAAAQAJABIAAgAAAAAAAQAJABMAAgAAAAAAAQAJABQAAgAAAAAAAQAJABUAAgAAAAAAAQAJABYAAgAAAAAAAQAKABIAAgAAAAAAAQAKABMAAgAAAAAAAQAKABQAAgAAAAAAAQAKABUAAgAAAAAAAQAKABYAAgAAAAAAAQALABIAAgAAAAAAAQALABMAAgAAAAAAAQALABQAAgAAAAAAAQALABUAAgAAAAAAAQALABYAAgAAAAAAAQAMABIAAgAAAAAAAQAMABMAAgAAAAAAAQAMABQAAgAAAAAAAQAMABUAAgAAAAAAAQAMABYAAgAAAAAAAQANABIAAAAAAAAAAQANABMAAgAAAAAAAQANABQAAgAAAAAAAQANABUAAgAAAAAAAQANABYAAgAAAAAAAQAOABIAAAAAAAAAAQAOABMAAgAAAAAAAQAOABQAAgAAAAAAAQAOABUAAgAAAAAAAQAOABYAAgAAAAAAAQAPABIAAAAAAAAAAQAPABMAAgAAAAAAAQAPABQAAgAAAAAAAQAPABUAAgAAAAAAAQAPABYAAgAAAAAAAQAQABIAAAAAAAAAAQAQABMAAAAAAAAAAQAQABQAAgAAAAAAAQAQABUAAgAAAAAAAQAQABYAAgAAAAAAAQARABIAAAAAAAAAAQARABMAAAAAAAAAAQARABQAAgAAAAAAAQARABUAAgAAAAAAAQARABYAAgAAAAAAAQASABIAAAAAAAAAAQASABMAAAAAAAAAAQASABUAAgAAAAAAAQASABYAAgAAAAAAAQATABIAAAAAAAAAAQATABMAAAAAAAAAAQATABUAAgAAAAAAAQATABYAAgAAAAAAAQAUABIAAAAAAAAAAQAUABMAAAAAAAAAAQAUABUAAgAAAAAAAQAUABYAAgAAAAAAAQAVABIAAAAAAAAAAQAVABMAAAAAAAAAAQAVABUAAgAAAAAAAQAVABYAAgAAAAAAAQAWABIAAAAAAAAAAQAWABMAAAAAAAAAAQAWABQAAgAAAAAAAQAWABUAAgAAAAAAAQAWABYAAgAAAAAAAQAXABIAAAAAAAAAAQAXABMAAAAAAAAAAQAXABQAAgAAAAAAAQAXABUAAgAAAAAAAQAXABYAAgAAAAAAAQAYABIAAAAAAAAAAQAYABMAAgAAAAAAAQAYABQAAgAAAAAAAQAYABUAAgAAAAAAAQAYABYAAgAAAAAAAQAZABIAAAAAAAAAAQAZABMAAgAAAAAAAQAZABQAAgAAAAAAAQAZABUAAgAAAAAAAQAZABYAAgAAAAAAAQAaABIAAAAAAAAAAQAaABMAAgAAAAAAAQAaABQAAgAAAAAAAQAaABUAAgAAAAAAAQAaABYAAgAAAAAAAQAbABIAAgAAAAAAAQAbABMAAgAAAAAAAQAbABQAAgAAAAAAAQAbABUAAgAAAAAAAQAbABYAAgAAAAAAAQAcABIAAgAAAAAAAQAcABMAAgAAAAAAAQAcABQAAgAAAAAAAQAcABUAAgAAAAAAAQAcABYAAgAAAAAAAQAdABIAAgAAAAAAAQAdABMAAgAAAAAAAQAdABQAAgAAAAAAAQAdABUAAgAAAAAAAQAdABYAAgAAAAAAAQAeABIAAgAAAAAAAQAeABMAAgAAAAAAAQAeABQAAgAAAAAAAQAeABUAAgAAAAAAAQAeABYAAgAAAAAAAQAfABIAAgAAAAAAAQAfABMAAgAAAAAAAQAfABQAAgAAAAAAAQAfABUAAgAAAAAAAQAfABYAAgAAAAAAAQAgABIAAgAAAAAAAgAgABMAAgAAAAAAAQAgABQAAgAAAAAAAQAgABUAAgAAAAAAAQAgABYAAgAAAAAAAQAhABIAAgAAAAAAAgAhABMAAgAAAAAAAQAhABQAAgAAAAAAAQAhABUAAgAAAAAAAQAhABYAAgAAAAAAAQAiABIAAgAAAAAAAgAiABMAAgAAAAAAAQAiABQAAgAAAAAAAQAiABUAAgAAAAAAAQAiABYAAgAAAAAAAQAjABIAAgAAAAAAAgAjABMAAgAAAAAAAQAjABQAAgAAAAAAAQAjABUAAgAAAAAAAQAjABYAAgAAAAAAAQAkABIAAgAAAAAAAgAkABMAAgAAAAAAAQAkABQAAgAAAAAAAQAkABUAAgAAAAAAAQAkABYAAgAAAAAAAQAlABIAAgAAAAAAAQAlABMAAgAAAAAAAQAlABQAAgAAAAAAAQAlABUAAgAAAAAAAQAlABYAAgAAAAAAAQAmABIAAgAAAAAAAQAmABMAAgAAAAAAAQAmABQAAgAAAAAAAQAmABUAAgAAAAAAAQAmABYAAgAAAAAAAQAnABIAAgAAAAAAAQAnABMAAgAAAAAAAQAnABQAAgAAAAAAAQAnABUAAgAAAAAAAQAnABYAAgAAAAAAAQAOAA8AAgAAAAAAAwAPAA8AAgAAAAAAAwAQAA8AAgAAAAAAAwAYAA8AAgAAAAAAAwAXAA8AAgAAAAAAAwAWAA8AAgAAAAAAAwASAAsAAgAAAAAAAwATAAsAAgAAAAAAAwAUAAsAAgAAAAAAAwAVAAsAAgAAAAAAAwARAA8AAgAAAAAAAwAZAA8AAgAAAAAAAwANAA8AAgAAAAAAAwAgAAgAAgAAAAAAAwAhAAgAAgAAAAAAAwAiAAgAAgAAAAAAAwAGAAgAAgAAAAAAAwAEAAgAAgAAAAAAAwAFAAgAAgAAAAAAAwAHAAgAAgAAAAAAAwAjAAgAAgAAAAAAAwD//xIAAgAAAAAAAQD//xMAAgAAAAAAAQD//xQAAgAAAAAAAQD//xUAAgAAAAAAAQD//xYAAgAAAAAAAQAoABIAAgAAAAAAAQAoABMAAgAAAAAAAQAoABQAAgAAAAAAAQAoABUAAgAAAAAAAQAoABYAAgAAAAAAAQADAAgAAgAAAAAAAwAkAAgAAgAAAAAAAwAaAA8AAgAAAAAAAwAWAAsAAgAAAAAAAwARAAsAAgAAAAAAAwASABQAAAAAAAAAAQATABQAAAAAAAAAAQAUABQAAAAAAAAAAQAVABQAAAAAAAAAAQA=")
+position = Vector2(-640, -416)
 tile_set = SubResource("TileSet_pa6jk")
+
+[node name="TileMapMain" type="TileMapLayer" parent="." unique_id=1972182813]
+z_index = 4
+position = Vector2(31, 0)
+scale = Vector2(0.256, 0.256)
+tile_map_data = PackedByteArray("AAD1/wMAAwABAAMAACD7/wMAAwACAAMAACD8/wMAAwADAAMAAGACAAMAAwADAAMAADADAAMAAwABAAMAACAEAAMAAwACAAMAACAJAAMAAwABAAMAACAKAAMAAwACAAMAACD2/wMAAwACAAMAACD6/wMAAwACAAMAACD9/wQAAwADAAMAAGD+/wUAAwACAAMAACABAAQAAwADAAMAADAAAAUAAwACAAMAACD6/wUAAwACAAIAAAD6/wQAAwACAAIAAAD5/wQAAwACAAIAAAD3/wQAAwACAAIAAAD2/wQAAwACAAIAAAD1/wQAAwACAAIAAAD1/wUAAwACAAIAAAD1/wYAAwACAAIAAAD2/wYAAwACAAIAAAD2/wUAAwACAAIAAAD3/wUAAwACAAIAAAD3/wYAAwACAAIAAAD4/wYAAwACAAIAAAD4/wUAAwACAAIAAAD4/wQAAwACAAIAAAD5/wUAAwACAAIAAAD5/wYAAwACAAIAAAD6/wYAAwACAAIAAAD7/wYAAwACAAIAAAD7/wUAAwACAAIAAAD7/wQAAwACAAIAAAD8/wUAAwACAAIAAAD8/wYAAwACAAIAAAD9/wYAAwACAAIAAAD9/wUAAAAAAAAAAAD+/wYAAwACAAIAAAAEAAUAAwACAAIAAAAEAAQAAwACAAIAAAADAAQAAwACAAIAAAACAAQAAAAAAAAAABACAAUAAwACAAIAAAABAAUAAAAAAAAAABABAAYAAwACAAIAAAAAAAYAAwACAAIAAAACAAYAAwACAAIAAAADAAYAAwACAAIAAAADAAUAAwACAAIAAAAEAAYAAwACAAIAAAAFAAYAAwACAAIAAAAFAAUAAwACAAIAAAAFAAQAAwACAAIAAAAGAAQAAwACAAIAAAAGAAUAAwACAAIAAAAGAAYAAwACAAIAAAAHAAYAAwACAAIAAAAHAAUAAwACAAIAAAAHAAQAAwACAAIAAAAIAAQAAwACAAIAAAAIAAUAAwACAAIAAAAIAAYAAwACAAIAAAAJAAYAAwACAAIAAAAJAAUAAwACAAIAAAAJAAQAAwACAAIAAAAKAAQAAwACAAIAAAAKAAUAAwACAAIAAAAKAAYAAwACAAIAAAD3/wMAAwABAAMAACD4/wMAAwACAAMAACD5/wMAAwABAAMAACAFAAMAAwABAAMAACAGAAMAAwACAAMAACAHAAMAAwABAAMAACAIAAMAAwACAAMAACD8/wQAAAAAAAAAAAD//wUAAwACAAMAACD//wYAAwACAAIAAAA=")
+tile_set = SubResource("TileSet_c1ncb")
+
+[node name="TileMapWater" type="TileMapLayer" parent="." unique_id=286482828]
+z_index = 1
+position = Vector2(31, -63.999992)
+scale = Vector2(0.256, 0.256)
+tile_map_data = PackedByteArray("AAD9/wEAAAAAAAAAAQD+/wEAAAAAAAAAAgD//wEAAAAAAAAAAwAAAAEAAAAAAAAABAABAAEAAAAAAAAAAQD8/wEAAAAAAAAABAACAAEAAAAAAAAAAgA=")
+tile_set = SubResource("TileSet_j75jd")
+
+[node name="FlowerPlats" type="Node2D" parent="." unique_id=2140897521]
+
+[node name="Temp Day Plat" parent="FlowerPlats" unique_id=1612559170 instance=ExtResource("4_ndmwc")]
+position = Vector2(0, -49)
+
+[node name="Temp Day Plat4" parent="FlowerPlats" unique_id=1436160215 instance=ExtResource("4_ndmwc")]
+position = Vector2(-456, -80)
+
+[node name="Temp Day Plat5" parent="FlowerPlats" unique_id=130561617 instance=ExtResource("4_ndmwc")]
+position = Vector2(456, -80)
+
+[node name="Temp Day Plat2" parent="FlowerPlats" unique_id=2020188964 instance=ExtResource("4_ndmwc")]
+position = Vector2(-128, 128)
+
+[node name="Temp Day Plat3" parent="FlowerPlats" unique_id=723269989 instance=ExtResource("4_ndmwc")]
+position = Vector2(128, 79)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=947966714]
 
@@ -348,7 +506,7 @@ libraries/ = SubResource("AnimationLibrary_wn8xa")
 process_mode = 3
 visible = false
 top_level = true
-z_index = 6
+z_index = 13
 layout_mode = 3
 anchor_left = -0.51900005
 anchor_top = -0.55600005
@@ -361,52 +519,61 @@ offset_bottom = -400.32004
 offset_transform_scale = Vector2(2, 2)
 script = ExtResource("9_wn8xa")
 
-[node name="ColorRect" type="ColorRect" parent="Death" unique_id=940636883]
-layout_mode = 0
-offset_left = -688.0
-offset_top = -400.0
-offset_right = 680.0
-offset_bottom = 400.0
-color = Color(0, 0, 0, 1)
-
-[node name="VSplitContainer" type="VSplitContainer" parent="Death" unique_id=1639697312]
+[node name="CanvasLayer" type="CanvasLayer" parent="Death" unique_id=1757828679]
+layer = 4
 visible = false
-layout_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="Death/CanvasLayer" unique_id=940636883]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VSplitContainer" type="VSplitContainer" parent="Death/CanvasLayer" unique_id=1639697312]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -101.5
+offset_top = -61.0
+offset_right = 101.5
+offset_bottom = 61.0
+grow_horizontal = 2
+grow_vertical = 2
 split_offsets = PackedInt32Array(12)
 split_offset = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Death/VSplitContainer" unique_id=51763236]
+[node name="VBoxContainer" type="VBoxContainer" parent="Death/CanvasLayer/VSplitContainer" unique_id=51763236]
 layout_mode = 2
 size_flags_vertical = 0
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, -137)
 
-[node name="Label" type="Label" parent="Death/VSplitContainer/VBoxContainer" unique_id=1451316184]
+[node name="Label" type="Label" parent="Death/CanvasLayer/VSplitContainer/VBoxContainer" unique_id=1451316184]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "You Died"
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="Death/VSplitContainer/VBoxContainer" unique_id=412543003]
+[node name="Label2" type="Label" parent="Death/CanvasLayer/VSplitContainer/VBoxContainer" unique_id=412543003]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Continue?"
 horizontal_alignment = 1
 minimum_font_size = 8
 
-[node name="VBoxContainer2" type="HBoxContainer" parent="Death/VSplitContainer" unique_id=1667257959]
+[node name="VBoxContainer2" type="HBoxContainer" parent="Death/CanvasLayer/VSplitContainer" unique_id=1667257959]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_scale = Vector2(0.5, 0.5)
 theme_override_constants/separation = 28
 
-[node name="Continue" type="Button" parent="Death/VSplitContainer/VBoxContainer2" unique_id=734824424]
+[node name="Continue" type="Button" parent="Death/CanvasLayer/VSplitContainer/VBoxContainer2" unique_id=734824424]
 layout_mode = 2
 theme_override_constants/click_margin = 20
 theme_override_font_sizes/font_size = 24
@@ -416,7 +583,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_bcfcc")
 theme_override_styles/focus = SubResource("StyleBoxFlat_wn8xa")
 text = "Continue"
 
-[node name="Quit" type="Button" parent="Death/VSplitContainer/VBoxContainer2" unique_id=1510519135]
+[node name="Quit" type="Button" parent="Death/CanvasLayer/VSplitContainer/VBoxContainer2" unique_id=1510519135]
 layout_mode = 2
 theme_override_constants/click_margin = 20
 theme_override_font_sizes/font_size = 24
@@ -426,6 +593,24 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_crsbg")
 theme_override_styles/focus = SubResource("StyleBoxFlat_fv1ta")
 text = "Quit?"
 
-[connection signal="visibility_changed" from="Death/VSplitContainer" to="Death" method="_on_v_split_container_visibility_changed"]
-[connection signal="pressed" from="Death/VSplitContainer/VBoxContainer2/Continue" to="Death" method="_on_continue_pressed"]
-[connection signal="pressed" from="Death/VSplitContainer/VBoxContainer2/Quit" to="Death" method="_on_quit_pressed"]
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1628511755]
+color = Color(0.67578125, 0.67578125, 0.67578125, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1678879606]
+layer = 4
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=334492030]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer" unique_id=1294517748]
+libraries/ = SubResource("AnimationLibrary_2xn3u")
+autoplay = &"enter"
+
+[connection signal="visibility_changed" from="Death/CanvasLayer/VSplitContainer" to="Death" method="_on_v_split_container_visibility_changed"]
+[connection signal="pressed" from="Death/CanvasLayer/VSplitContainer/VBoxContainer2/Continue" to="Death" method="_on_continue_pressed"]
+[connection signal="pressed" from="Death/CanvasLayer/VSplitContainer/VBoxContainer2/Quit" to="Death" method="_on_quit_pressed"]
