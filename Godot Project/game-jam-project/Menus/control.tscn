@@ -1,0 +1,649 @@
+[gd_scene format=3 uid="uid://bmfqi4a3di2ej"]
+
+[ext_resource type="Script" uid="uid://ddatw25nvdmx0" path="res://addons/controller_icons/objects/ControllerIconTexture.gd" id="1_mkugs"]
+
+[sub_resource type="GDScript" id="GDScript_1dxsu"]
+script/source = "extends Control
+
+@onready var nodes := [
+	%A, %B, %X, %Y,
+	%LB, %RB, %LT, %RT,
+	%L_Stick_Click, %R_Stick_Click,
+	%Select, %Start, %DPAD,
+	%DPAD_Up, %DPAD_Down,
+	%DPAD_Left, %DPAD_Right,
+	%Home, %Share,
+	%LStick, %RStick,
+]
+
+var base_names := []
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	for child in nodes:
+		base_names.push_back(child.get_child(0).texture.path)
+
+
+func _on_Auto_pressed():
+	for i in range(nodes.size()):
+		nodes[i].get_child(0).texture.path = base_names[i]
+
+
+func _on_Luna_pressed():
+	for i in range(nodes.size()):
+		var control_text = ControllerIcons.Mapper._convert_joypad_to_luna(base_names[i])
+		nodes[i].get_child(0).texture.path = control_text
+
+
+func _on_PS3_pressed():
+	for i in range(nodes.size()):
+		var control_text = ControllerIcons.Mapper._convert_joypad_to_ps3(base_names[i])
+		nodes[i].get_child(0).texture.path = control_text
+
+
+func _on_PS4_pressed():
+	for i in range(nodes.size()):
+		var control_text = ControllerIcons.Mapper._convert_joypad_to_ps4(base_names[i])
+		nodes[i].get_child(0).texture.path = control_text
+
+
+func _on_PS5_pressed():
+	for i in range(nodes.size()):
+		var control_text = ControllerIcons.Mapper._convert_joypad_to_ps5(base_names[i])
+		nodes[i].get_child(0).texture.path = control_text
+
+
+func _on_Stadia_pressed():
+	for i in range(nodes.size()):
+		var control_text = ControllerIcons.Mapper._convert_joypad_to_stadia(base_names[i])
+		nodes[i].get_child(0).texture.path = control_text
+
+
+func _on_Steam_pressed():
+	for i in range(nodes.size()):
+		var control_text = ControllerIcons.Mapper._convert_joypad_to_steam(base_names[i])
+		nodes[i].get_child(0).texture.path = control_text
+
+
+func _on_Switch_pressed():
+	for i in range(nodes.size()):
+		var control_text = ControllerIcons.Mapper._convert_joypad_to_switch(base_names[i])
+		nodes[i].get_child(0).texture.path = control_text
+
+
+func _on_Joycon_pressed():
+	for i in range(nodes.size()):
+		var control_text = ControllerIcons.Mapper._convert_joypad_to_joycon(base_names[i])
+		nodes[i].get_child(0).texture.path = control_text
+
+
+func _on_Xbox360_pressed():
+	for i in range(nodes.size()):
+		var control_text = ControllerIcons.Mapper._convert_joypad_to_xbox360(base_names[i])
+		nodes[i].get_child(0).texture.path = control_text
+
+
+func _on_XboxOne_pressed():
+	for i in range(nodes.size()):
+		var control_text = ControllerIcons.Mapper._convert_joypad_to_xboxone(base_names[i])
+		nodes[i].get_child(0).texture.path = control_text
+
+
+func _on_XboxSeries_pressed():
+	for i in range(nodes.size()):
+		var control_text = ControllerIcons.Mapper._convert_joypad_to_xboxseries(base_names[i])
+		nodes[i].get_child(0).texture.path = control_text
+
+
+func _on_SteamDeck_pressed():
+	for i in range(nodes.size()):
+		var control_text = ControllerIcons.Mapper._convert_joypad_to_steamdeck(base_names[i])
+		nodes[i].get_child(0).texture.path = control_text
+
+
+func _on_ouya_pressed():
+	for i in range(nodes.size()):
+		var control_text = ControllerIcons.Mapper._convert_joypad_to_ouya(base_names[i])
+		nodes[i].get_child(0).texture.path = control_text
+"
+
+[sub_resource type="Texture2D" id="Texture2D_oaqcv"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/a"
+
+[sub_resource type="Texture2D" id="Texture2D_julos"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/b"
+
+[sub_resource type="Texture2D" id="Texture2D_p7fj8"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/x"
+
+[sub_resource type="Texture2D" id="Texture2D_e65pp"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/y"
+
+[sub_resource type="Texture2D" id="Texture2D_drwxf"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/lb"
+
+[sub_resource type="Texture2D" id="Texture2D_lpg8q"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/rb"
+
+[sub_resource type="Texture2D" id="Texture2D_tqj64"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/lt"
+
+[sub_resource type="Texture2D" id="Texture2D_g8v8u"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/rt"
+
+[sub_resource type="Texture2D" id="Texture2D_uqh53"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/l_stick_click"
+
+[sub_resource type="Texture2D" id="Texture2D_jt7n0"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/r_stick_click"
+
+[sub_resource type="Texture2D" id="Texture2D_jmm2v"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/select"
+
+[sub_resource type="Texture2D" id="Texture2D_2w7la"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/start"
+
+[sub_resource type="Texture2D" id="Texture2D_rhnqu"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/dpad"
+
+[sub_resource type="Texture2D" id="Texture2D_vr4j2"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/dpad_up"
+
+[sub_resource type="Texture2D" id="Texture2D_hp6k2"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/dpad_down"
+
+[sub_resource type="Texture2D" id="Texture2D_4trym"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/dpad_left"
+
+[sub_resource type="Texture2D" id="Texture2D_61h51"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/dpad_right"
+
+[sub_resource type="Texture2D" id="Texture2D_adhf2"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/home"
+
+[sub_resource type="Texture2D" id="Texture2D_dl7nm"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/share"
+
+[sub_resource type="Texture2D" id="Texture2D_3ry3e"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/l_stick"
+
+[sub_resource type="Texture2D" id="Texture2D_t68xw"]
+resource_local_to_scene = false
+resource_name = ""
+script = ExtResource("1_mkugs")
+path = "joypad/r_stick"
+
+[node name="Control" type="MarginContainer" unique_id=1119835914]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+script = SubResource("GDScript_1dxsu")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=481488672]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Icons" type="HBoxContainer" parent="HBoxContainer" unique_id=1144254345]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Icons" unique_id=2075957923]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="A" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer" unique_id=1757396445]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer/A" unique_id=140079232]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_oaqcv")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer/A" unique_id=28924689]
+layout_mode = 2
+text = " A"
+
+[node name="B" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer" unique_id=1079414960]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer/B" unique_id=536825861]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_julos")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer/B" unique_id=1825716244]
+layout_mode = 2
+text = " B"
+
+[node name="X" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer" unique_id=213046157]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer/X" unique_id=1734767009]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_p7fj8")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer/X" unique_id=145573490]
+layout_mode = 2
+text = " X"
+
+[node name="Y" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer" unique_id=1246502208]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer/Y" unique_id=398003454]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_e65pp")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer/Y" unique_id=552535732]
+layout_mode = 2
+text = " Y"
+
+[node name="LB" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer" unique_id=260659015]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer/LB" unique_id=1623372251]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_drwxf")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer/LB" unique_id=861475477]
+layout_mode = 2
+text = " Left Button"
+
+[node name="RB" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer" unique_id=180212582]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer/RB" unique_id=484685799]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_lpg8q")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer/RB" unique_id=713671545]
+layout_mode = 2
+text = " Right Button"
+
+[node name="LT" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer" unique_id=651451491]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer/LT" unique_id=1108739024]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_tqj64")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer/LT" unique_id=1848332442]
+layout_mode = 2
+text = " Left Trigger"
+
+[node name="RT" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer" unique_id=1343972026]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer/RT" unique_id=1070945865]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_g8v8u")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer/RT" unique_id=1494781159]
+layout_mode = 2
+text = " Right Trigger"
+
+[node name="L_Stick_Click" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer" unique_id=1240423933]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer/L_Stick_Click" unique_id=408815687]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_uqh53")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer/L_Stick_Click" unique_id=1185879181]
+layout_mode = 2
+text = " Left Stick Click"
+
+[node name="R_Stick_Click" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer" unique_id=1971834573]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer/R_Stick_Click" unique_id=1862925117]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_jt7n0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer/R_Stick_Click" unique_id=683700421]
+layout_mode = 2
+text = " Right Stick Click"
+
+[node name="Select" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer" unique_id=382783657]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer/Select" unique_id=133427560]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_jmm2v")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer/Select" unique_id=2030457695]
+layout_mode = 2
+text = " Select"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer/Icons" unique_id=453031563]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Start" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer2" unique_id=335710656]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer2/Start" unique_id=1042338737]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_2w7la")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer2/Start" unique_id=404826869]
+layout_mode = 2
+text = " Start"
+
+[node name="DPAD" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer2" unique_id=852746224]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer2/DPAD" unique_id=842221012]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_rhnqu")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer2/DPAD" unique_id=1999492510]
+layout_mode = 2
+text = " DPAD"
+
+[node name="DPAD_Up" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer2" unique_id=1861794419]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer2/DPAD_Up" unique_id=162024944]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_vr4j2")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer2/DPAD_Up" unique_id=83610440]
+layout_mode = 2
+text = " DPAD Up"
+
+[node name="DPAD_Down" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer2" unique_id=1461285056]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer2/DPAD_Down" unique_id=1508502410]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_hp6k2")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer2/DPAD_Down" unique_id=175203482]
+layout_mode = 2
+text = " DPAD Down"
+
+[node name="DPAD_Left" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer2" unique_id=2117138345]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer2/DPAD_Left" unique_id=1483895772]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_4trym")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer2/DPAD_Left" unique_id=1736864390]
+layout_mode = 2
+text = " DPAD Left"
+
+[node name="DPAD_Right" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer2" unique_id=481466119]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer2/DPAD_Right" unique_id=83477923]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_61h51")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer2/DPAD_Right" unique_id=1625807695]
+layout_mode = 2
+text = " DPAD Right"
+
+[node name="Home" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer2" unique_id=604606797]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer2/Home" unique_id=11991581]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_adhf2")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer2/Home" unique_id=1906498423]
+layout_mode = 2
+text = " Home"
+
+[node name="Share" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer2" unique_id=1586293707]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer2/Share" unique_id=1480139325]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_dl7nm")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer2/Share" unique_id=1990445342]
+layout_mode = 2
+text = " Share"
+
+[node name="LStick" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer2" unique_id=84109393]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer2/LStick" unique_id=1438356976]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_3ry3e")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer2/LStick" unique_id=11928499]
+layout_mode = 2
+text = " Left Stick"
+
+[node name="RStick" type="HBoxContainer" parent="HBoxContainer/Icons/VBoxContainer2" unique_id=1418012677]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ControllerTextureRect" type="TextureRect" parent="HBoxContainer/Icons/VBoxContainer2/RStick" unique_id=444060440]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = SubResource("Texture2D_t68xw")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Icons/VBoxContainer2/RStick" unique_id=755159097]
+layout_mode = 2
+text = " Right Stick"
+
+[node name="Buttons" type="VBoxContainer" parent="HBoxContainer" unique_id=329979631]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Auto" type="Button" parent="HBoxContainer/Buttons" unique_id=954192181]
+layout_mode = 2
+size_flags_vertical = 3
+text = "[ Set to automatic ]"
+
+[node name="Luna" type="Button" parent="HBoxContainer/Buttons" unique_id=668715785]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Amazon Luna"
+
+[node name="PS3" type="Button" parent="HBoxContainer/Buttons" unique_id=1945414957]
+layout_mode = 2
+size_flags_vertical = 3
+text = "PlayStation 3"
+
+[node name="PS4" type="Button" parent="HBoxContainer/Buttons" unique_id=1577074384]
+layout_mode = 2
+size_flags_vertical = 3
+text = "PlayStation 4"
+
+[node name="PS5" type="Button" parent="HBoxContainer/Buttons" unique_id=1254985316]
+layout_mode = 2
+size_flags_vertical = 3
+text = "PlayStation 5"
+
+[node name="Stadia" type="Button" parent="HBoxContainer/Buttons" unique_id=1404255484]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Google Stadia"
+
+[node name="Steam" type="Button" parent="HBoxContainer/Buttons" unique_id=206920855]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Steam Controller"
+
+[node name="SteamDeck" type="Button" parent="HBoxContainer/Buttons" unique_id=1191086918]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Steam Deck"
+
+[node name="Switch" type="Button" parent="HBoxContainer/Buttons" unique_id=155475478]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Nintendo Switch Controller"
+
+[node name="Joycon" type="Button" parent="HBoxContainer/Buttons" unique_id=306069112]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Nintendo Switch JoyCon"
+
+[node name="OUYA" type="Button" parent="HBoxContainer/Buttons" unique_id=1457833083]
+layout_mode = 2
+size_flags_vertical = 3
+text = "OUYA"
+
+[node name="Xbox360" type="Button" parent="HBoxContainer/Buttons" unique_id=1261616890]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Xbox 360"
+
+[node name="XboxOne" type="Button" parent="HBoxContainer/Buttons" unique_id=575908710]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Xbox One"
+
+[node name="XboxSeries" type="Button" parent="HBoxContainer/Buttons" unique_id=678936849]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Xbox Series"
+
+[connection signal="pressed" from="HBoxContainer/Buttons/Auto" to="." method="_on_Auto_pressed"]
+[connection signal="pressed" from="HBoxContainer/Buttons/Luna" to="." method="_on_Luna_pressed"]
+[connection signal="pressed" from="HBoxContainer/Buttons/PS3" to="." method="_on_PS3_pressed"]
+[connection signal="pressed" from="HBoxContainer/Buttons/PS4" to="." method="_on_PS4_pressed"]
+[connection signal="pressed" from="HBoxContainer/Buttons/PS5" to="." method="_on_PS5_pressed"]
+[connection signal="pressed" from="HBoxContainer/Buttons/Stadia" to="." method="_on_Stadia_pressed"]
+[connection signal="pressed" from="HBoxContainer/Buttons/Steam" to="." method="_on_Steam_pressed"]
+[connection signal="pressed" from="HBoxContainer/Buttons/SteamDeck" to="." method="_on_SteamDeck_pressed"]
+[connection signal="pressed" from="HBoxContainer/Buttons/Switch" to="." method="_on_Switch_pressed"]
+[connection signal="pressed" from="HBoxContainer/Buttons/Joycon" to="." method="_on_Joycon_pressed"]
+[connection signal="pressed" from="HBoxContainer/Buttons/OUYA" to="." method="_on_ouya_pressed"]
+[connection signal="pressed" from="HBoxContainer/Buttons/Xbox360" to="." method="_on_Xbox360_pressed"]
+[connection signal="pressed" from="HBoxContainer/Buttons/XboxOne" to="." method="_on_XboxOne_pressed"]
+[connection signal="pressed" from="HBoxContainer/Buttons/XboxSeries" to="." method="_on_XboxSeries_pressed"]

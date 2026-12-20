@@ -1,12 +1,31 @@
 [gd_scene format=3 uid="uid://binkmxiyysk3w"]
 
+[ext_resource type="Texture2D" uid="uid://dpyoys7bmu7bm" path="res://Main Stage/Assets/Sprites/ice_spikes.png" id="1_1foor"]
+[ext_resource type="Script" uid="uid://c7081po48y3mh" path="res://Main Stage/Assets/Scripts/spike.gd" id="1_ypvd0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypvd0"]
+size = Vector2(256, 224)
+
 [node name="Area2D" type="Area2D" unique_id=132654731]
 collision_layer = 18
 collision_mask = 18
+script = ExtResource("1_ypvd0")
 
-[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=884346599]
-polygon = PackedVector2Array(0, -32, 16, 16, -16, 16)
+[node name="ColorRect" type="ColorRect" parent="." unique_id=155817691]
+offset_left = -128.0
+offset_top = 56.0
+offset_right = 128.0
+offset_bottom = 128.0
+color = Color(0.654902, 0.7294118, 0.8, 1)
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=718599702]
-polygon = PackedVector2Array(0, -32, 16, 16, -16, 16)
-uv = PackedVector2Array(0, -32, 16, 16, -16, 16)
+[node name="IceSpikes" type="Sprite2D" parent="." unique_id=459056429]
+position = Vector2(-2.3841858e-06, -64.75)
+scale = Vector2(1.024, 2.036)
+texture = ExtResource("1_1foor")
+hframes = 2
+vframes = 4
+frame = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1668967401]
+position = Vector2(0, -48)
+shape = SubResource("RectangleShape2D_ypvd0")
