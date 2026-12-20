@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="Game Jam Project"
+config/name="SunChaseMoon"
 run/main_scene="uid://cewc1kpswprio"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://di88vbovh4cx8"
 
 [autoload]
 
@@ -474,6 +474,7 @@ Pause={
 2d_physics/layer_8="Respawn"
 2d_physics/layer_9="Wind"
 2d_physics/layer_10="Dark"
+2d_physics/layer_11="Bounce"
 
 [physics]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://br73dr3romlnf"
-path="res://.godot/imported/FMOD Logo Black - Transparent Background.png-ab25c510d725e3a5c9649f526997f848.ctex"
+uid="uid://cw75qysty0kbn"
+path="res://.godot/imported/FMOD Logo White - Transparent Background.png-f64b58f02b078f909f078aa8be76566f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Extras/FMOD Cite/FMOD_LOGO/FMOD Logo Black - Transparent Background.png"
-dest_files=["res://.godot/imported/FMOD Logo Black - Transparent Background.png-ab25c510d725e3a5c9649f526997f848.ctex"]
+source_file="res://Extras/FMOD Cite/FMOD_LOGO/FMOD Logo White - Transparent Background.png"
+dest_files=["res://.godot/imported/FMOD Logo White - Transparent Background.png-f64b58f02b078f909f078aa8be76566f.ctex"]
 
 [params]
 

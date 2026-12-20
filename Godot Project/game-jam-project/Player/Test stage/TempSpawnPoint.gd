@@ -5,5 +5,6 @@ extends Marker2D
 
 
 
-func _on_area_2d_body_entered(_body: Node2D) -> void:
-	Respawn.Current_Respawn_Point = self
+func _on_area_2d_area_entered(_area: Area2D) -> void:
+	Respawn.Current_Respawn_Point = get_parent().position
+	Respawn.Current_Spawn_Point = get_parent().position

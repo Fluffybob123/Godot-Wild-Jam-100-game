@@ -28,10 +28,6 @@ region = Rect2(620, 0, 620, 439)
 atlas = ExtResource("2_pan6x")
 region = Rect2(1240, 0, 620, 439)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_g2p1v"]
-atlas = ExtResource("2_pan6x")
-region = Rect2(1860, 0, 620, 439)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_supel"]
 atlas = ExtResource("2_pan6x")
 region = Rect2(0, 439, 620, 439)
@@ -76,22 +72,6 @@ region = Rect2(1240, 439, 620, 439)
 atlas = ExtResource("3_ct7vl")
 region = Rect2(1860, 439, 620, 439)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ytsrk"]
-atlas = ExtResource("3_ct7vl")
-region = Rect2(0, 878, 620, 439)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bjgm7"]
-atlas = ExtResource("3_ct7vl")
-region = Rect2(620, 878, 620, 439)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bljmd"]
-atlas = ExtResource("3_ct7vl")
-region = Rect2(1240, 878, 620, 439)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q6l1m"]
-atlas = ExtResource("3_ct7vl")
-region = Rect2(1860, 878, 620, 439)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_h4i15"]
 atlas = ExtResource("4_ct7vl")
 region = Rect2(0, 0, 620, 439)
@@ -121,9 +101,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_ldp2d")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_g2p1v")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_supel")
 }, {
 "duration": 1.0,
@@ -145,9 +122,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ldp2d")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g2p1v")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_supel")
@@ -186,18 +160,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qdxxx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ytsrk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bjgm7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bljmd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q6l1m")
 }],
 "loop": 1,
 "name": &"Idle",
@@ -517,7 +479,7 @@ texture = SubResource("GradientTexture2D_ct7vl")
 position = Vector2(0, -24)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_7ag2w")
-animation = &"Idle"
+animation = &"DashLeft"
 
 [node name="Right" type="Marker2D" parent="AnimatedSprite2D" unique_id=364217412]
 position = Vector2(106.66667, -5.333332)

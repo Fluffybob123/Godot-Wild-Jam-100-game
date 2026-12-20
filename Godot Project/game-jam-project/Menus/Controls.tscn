@@ -187,3 +187,11 @@ offset_right = 622.0001
 offset_bottom = 661.0
 scale = Vector2(0.4, 0.4)
 texture = SubResource("Texture2D_a4uxa")
+
+[node name="Label" type="Label" parent="." unique_id=1318169887]
+layout_mode = 0
+offset_left = 345.0
+offset_top = 631.0
+offset_right = 867.0
+offset_bottom = 654.0
+text = "Fight the Moon to switch to day and Fight the Sun to switch to night"

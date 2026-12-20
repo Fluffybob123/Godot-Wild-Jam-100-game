@@ -7,8 +7,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qu6al"]
 size = Vector2(256, 936)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_utr5i"]
-size = Vector2(256, 936)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_acyt4"]
+size = Vector2(256, 3445)
 
 [sub_resource type="Animation" id="Animation_v048c"]
 length = 0.001
@@ -211,8 +211,8 @@ texture = ExtResource("3_8feab")
 hframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Temp Ice" unique_id=868534415]
-position = Vector2(0, 28)
-shape = SubResource("RectangleShape2D_utr5i")
+position = Vector2(0, 1282.5)
+shape = SubResource("RectangleShape2D_acyt4")
 disabled = true
 
 [node name="ColorRect2" type="ColorRect" parent="Temp Ice" unique_id=1066198134]

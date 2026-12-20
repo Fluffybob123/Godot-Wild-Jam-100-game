@@ -29,3 +29,8 @@ func _on_DownRight_entered(_area: Area2D) -> void:
 	FreezeFrame.freeze_frame(0.2, 0.05)
 	$"..".velocity.y = -300
 	$"..".velocity.x = -500
+
+
+func _on_Down_body_entered(_body: Node2D) -> void:
+	FreezeFrame.freeze_frame(0.2, 0.05)
+	$"..".velocity.y = -500
