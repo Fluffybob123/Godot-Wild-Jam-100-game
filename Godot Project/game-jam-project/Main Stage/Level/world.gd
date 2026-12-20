@@ -3,6 +3,7 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Pause._start()
 	Pause.enabled = true
 	Boss.fighting = false
 	$Player/Death/AnimationPlayer.play("enter area")
@@ -22,8 +23,10 @@ func _ready() -> void:
 	
 	if DayNight.isDay:
 		$CanvasModulate.visible = false
+		$Player/Music/MainStageDay.start()
 	elif DayNight.isDay == false:
 		$CanvasModulate.visible = true
+		$Player/Music/MainStageNight.start()
 
 @export var darkness = Color(0.70, 0.70, 0.70)
 @export var darknessPosition: float = 3.0
@@ -76,3 +79,9 @@ func _on_area_2d_area_entered(_area: Area2D) -> void:
 
 func _on_button_4_pressed() -> void:
 	get_tree().quit()
+
+
+func Play_end() -> void:
+	$Player/Music/MainStageDay.stop()
+	$Player/Music/MainStageNight.stop()
+	$Player/Music/End.start()

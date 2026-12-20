@@ -350,6 +350,7 @@ func take_dmg():
 			player_death()
 		$Iframes.start()
 		can_take_dmg = false
+		$SFX/GetHit.start()
 		$Hit/AnimationPlayer.play("hit")
 		$UI/Health/AnimationPlayer.play(str(PlayerHealth.current_health))
 		FreezeFrame.freeze_frame(0.1, 0.05)

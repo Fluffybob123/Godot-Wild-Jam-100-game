@@ -3624,9 +3624,22 @@ tracks/3/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../UI/Health/HBoxContainer:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_g4e0w"]
 resource_name = "enter area"
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -3646,10 +3659,10 @@ tracks/1/path = NodePath("../../Death/ColorRect:color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.8333333),
+"times": PackedFloat32Array(0, 0.3, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -3674,6 +3687,18 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../UI/Health/HBoxContainer:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.3, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_stnjt"]
@@ -4091,6 +4116,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/Health" unique_id=1387965814]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 offset_right = 40.0
 offset_bottom = 40.0
@@ -4618,21 +4644,22 @@ allow_fadeout = false
 one_shot = false
 allow_fadeout = false
 
-[node name="ArenaSun" type="FmodEventEmitter2D" parent="Music" unique_id=1591304725]
-one_shot = false
-allow_fadeout = false
-
-[node name="ArenaMoon" type="FmodEventEmitter2D" parent="Music" unique_id=1323510509]
+[node name="BossFight" type="FmodEventEmitter2D" parent="Music" unique_id=1323510509]
 one_shot = false
 allow_fadeout = false
 
 [node name="End" type="FmodEventEmitter2D" parent="Music" unique_id=304049731]
 one_shot = false
+process_mode = 3
 
 [node name="SFX" type="Node2D" parent="." unique_id=2129941044]
 scale = Vector2(0.99999994, 1)
 
-[node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="SFX" unique_id=1233284176]
+[node name="Swing" type="FmodEventEmitter2D" parent="SFX" unique_id=1233284176]
+
+[node name="Hit" type="FmodEventEmitter2D" parent="SFX" unique_id=1850869495]
+
+[node name="GetHit" type="FmodEventEmitter2D" parent="SFX" unique_id=1039281917]
 
 [connection signal="pressed" from="UI/Fight/VSplitContainer/VBoxContainer2/Challenge" to="." method="_on_challenge_pressed"]
 [connection signal="visibility_changed" from="UI/Fight/VSplitContainer/VBoxContainer2/Challenge" to="." method="_on_button_visibility_changed"]

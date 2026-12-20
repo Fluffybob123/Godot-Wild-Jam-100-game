@@ -82,6 +82,7 @@ script = ExtResource("1_07vhj")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1717805768]
 process_mode = 3
 layer = 4
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1841466909]
 anchors_preset = 15

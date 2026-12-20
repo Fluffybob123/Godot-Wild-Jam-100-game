@@ -393,7 +393,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_80ack"]
 resource_name = "enter"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -433,7 +433,6 @@ position = Vector2(-448, 72)
 scale = Vector2(1, 1.031006)
 
 [node name="Player" parent="." unique_id=978872369 instance=ExtResource("2_ndmwc")]
-position = Vector2(-544, 152)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=206092470]
 position = Vector2(-640, -416)
