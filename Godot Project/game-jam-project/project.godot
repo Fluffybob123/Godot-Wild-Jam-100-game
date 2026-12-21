@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="SunChaseMoon"
-run/main_scene="uid://cewc1kpswprio"
+run/main_scene="uid://c5xklo1fd56q6"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="uid://dwtq87or4lnvc"
+
+[audio]
+
+buses/default_bus_layout="uid://cvqx2vdgi4nvg"
 
 [autoload]
 

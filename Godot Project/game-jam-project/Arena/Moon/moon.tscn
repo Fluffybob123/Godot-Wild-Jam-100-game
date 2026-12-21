@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bqm4ntu7ama58" path="res://Arena/Moon/Sprites/moon-dash.png" id="2_pan6x"]
 [ext_resource type="Texture2D" uid="uid://cl8fs7umcluud" path="res://Arena/Moon/Sprites/moon-idle.png" id="3_ct7vl"]
 [ext_resource type="Texture2D" uid="uid://bcif7jcb42xpk" path="res://Arena/Moon/Sprites/moon-run.png" id="4_ct7vl"]
+[ext_resource type="AudioStream" uid="uid://dqt3h2px1hx0l" path="res://Audio/Sfx/woosh2.wav" id="5_auijv"]
+[ext_resource type="AudioStream" uid="uid://wbbymaj4utci" path="res://Audio/Sfx/jump2.wav" id="6_a1pqo"]
 
 [sub_resource type="Gradient" id="Gradient_ct7vl"]
 offsets = PackedFloat32Array(0.30601093, 1)
@@ -315,6 +317,20 @@ tracks/4/keys = {
 "update": 1,
 "values": [false, false, true]
 }
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Dash")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_bl82j"]
 resource_name = "Dash_Right"
@@ -383,6 +399,20 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Dash")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
 }
 
 [sub_resource type="Animation" id="Animation_lleo1"]
@@ -529,6 +559,16 @@ one_shot = true
 [node name="Projectile" type="Timer" parent="." unique_id=1916984446]
 wait_time = 3.0
 one_shot = true
+
+[node name="Dash" type="AudioStreamPlayer" parent="." unique_id=1539846315]
+stream = ExtResource("5_auijv")
+volume_db = 4.0
+pitch_scale = 1.8
+
+[node name="Jump2" type="AudioStreamPlayer" parent="." unique_id=1066093570]
+stream = ExtResource("6_a1pqo")
+volume_db = 3.0
+bus = &"SFX"
 
 [connection signal="area_entered" from="hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="timeout" from="cooldown" to="." method="_on_cooldown_timeout"]

@@ -1,17 +1,18 @@
 extends Control
 
 @export var enabled: bool = true
+var first = true
 
-
-func _ready() -> void:
-	visible = true
-	$CanvasLayer.visible = true
-	$CanvasLayer/Controls.visible = true
-	$CanvasLayer/Controls/HBoxContainer/Keyboard/CloseControls.grab_focus()
-	$CanvasLayer/Settings.visible = false
-	$CanvasLayer/VBoxContainer.visible = false
-	await get_tree().create_timer(2, true, false, true).timeout
-	get_tree().paused = true
+func _start() -> void:
+	if first:
+		visible = true
+		$CanvasLayer.visible = true
+		$CanvasLayer/Controls.visible = true
+		$CanvasLayer/Controls/HBoxContainer/Keyboard/CloseControls.grab_focus()
+		$CanvasLayer/Settings.visible = false
+		$CanvasLayer/VBoxContainer.visible = false
+		await get_tree().create_timer(0.8, true, false, true).timeout
+		get_tree().paused = true
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("Pause") and enabled == true and get_tree().paused == false:
@@ -58,8 +59,6 @@ func _on_canvas_layer_visibility_changed() -> void:
 	
 	if visible == true:
 		$CanvasLayer/VBoxContainer/Button.grab_focus()
-
-var first = true
 
 func _on_close_controls_pressed() -> void:
 	if first:

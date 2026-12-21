@@ -182,6 +182,7 @@ func _physics_process(delta: float) -> void:
 																			
 	# jump \/
 	if Input.is_action_just_pressed("Jump") and can_jump == true and can_move:
+		$SFX/Jump.play()
 		if left:
 			if not $Sprites/AnimationPlayer.current_animation == "Swing Left" and not $Sprites/AnimationPlayer.current_animation == "Swing Right" and not $Sprites/AnimationPlayer.current_animation == "Swing Down" and not $Sprites/AnimationPlayer.current_animation == "Swing Up" and not$Sprites/AnimationPlayer.current_animation == "EndGame":
 				$Sprites/AnimationPlayer.play("Jump Left")
@@ -259,22 +260,27 @@ func _physics_process(delta: float) -> void:
 		$Sword/SwingAnimationPlayer.play("SwingLeft")
 		$Sprites/AnimationPlayer.stop()
 		$Sprites/AnimationPlayer.play("Swing Left")
+		$SFX/SwingSide.play()
 	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Right") and not Input.is_action_pressed("Down") and not Input.is_action_pressed("Up") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing() and not$Sprites/AnimationPlayer.current_animation == "EndGame":
 		$Sword/SwingAnimationPlayer.play("SwingRight")
 		$Sprites/AnimationPlayer.stop()
 		$Sprites/AnimationPlayer.play("Swing Right")
+		$SFX/SwingSide.play()
 	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and not Input.is_action_pressed("Left") and not Input.is_action_pressed("Right") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing() and not$Sprites/AnimationPlayer.current_animation == "EndGame":
 		$Sword/SwingAnimationPlayer.play("SwingUp")
 		$Sprites/AnimationPlayer.stop()
 		$Sprites/AnimationPlayer.play("Swing Up")
+		$SFX/SwingUp.play()
 	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and Input.is_action_pressed("Left") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing() and not$Sprites/AnimationPlayer.current_animation == "EndGame":
 		$Sword/SwingAnimationPlayer.play("SwingUp")
 		$Sprites/AnimationPlayer.stop()
 		$Sprites/AnimationPlayer.play("Swing Up")
+		$SFX/SwingUp.play()
 	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and Input.is_action_pressed("Right") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing() and not$Sprites/AnimationPlayer.current_animation == "EndGame":
 		$Sword/SwingAnimationPlayer.play("SwingUp")
 		$Sprites/AnimationPlayer.stop()
 		$Sprites/AnimationPlayer.play("Swing Up")
+		$SFX/SwingUp.play()
 	#if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and Input.is_action_pressed("Left") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing() and not$Sprites/AnimationPlayer.current_animation == "EndGame":
 	#	$Sword/SwingAnimationPlayer.play("SwingUpLeft")
 	#if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Up") and Input.is_action_pressed("Right") and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing() and not$Sprites/AnimationPlayer.current_animation == "EndGame":
@@ -283,14 +289,17 @@ func _physics_process(delta: float) -> void:
 		$Sword/SwingAnimationPlayer.play("SwingDown")
 		$Sprites/AnimationPlayer.stop()
 		$Sprites/AnimationPlayer.play("Swing Down")
+		$SFX/Swing.play()
 	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and Input.is_action_pressed("Left") and not is_on_floor() and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing() and not$Sprites/AnimationPlayer.current_animation == "EndGame":
 		$Sword/SwingAnimationPlayer.play("SwingDown")
 		$Sprites/AnimationPlayer.stop()
 		$Sprites/AnimationPlayer.play("Swing Down")
+		$SFX/Swing.play()
 	if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and Input.is_action_pressed("Right") and not is_on_floor() and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing() and not$Sprites/AnimationPlayer.current_animation == "EndGame" and not$Sprites/AnimationPlayer.current_animation == "EndGame":
 		$Sword/SwingAnimationPlayer.play("SwingDown")
 		$Sprites/AnimationPlayer.stop()
 		$Sprites/AnimationPlayer.play("Swing Down")
+		$SFX/Swing.play()
 	#if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and Input.is_action_pressed("Left") and not is_on_floor() and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing() and not$Sprites/AnimationPlayer.current_animation == "EndGame":
 	#	$Sword/SwingAnimationPlayer.play("SwingDownLeft")
 	#if Input.is_action_just_pressed("Swing") and Input.is_action_pressed("Down") and Input.is_action_pressed("Right") and not is_on_floor() and $Sword/Cooldown.is_stopped() and not $Sword/SwingAnimationPlayer.is_playing() and not$Sprites/AnimationPlayer.current_animation == "EndGame":
@@ -350,6 +359,7 @@ func take_dmg():
 			player_death()
 		$Iframes.start()
 		can_take_dmg = false
+		$SFX/GetHit.play()
 		$Hit/AnimationPlayer.play("hit")
 		$UI/Health/AnimationPlayer.play(str(PlayerHealth.current_health))
 		FreezeFrame.freeze_frame(0.1, 0.05)

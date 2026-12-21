@@ -19,6 +19,13 @@
 [ext_resource type="Texture2D" uid="uid://blv2i4o5maurv" path="res://Main Stage/Assets/Sprites/DayBG.png" id="12_8b8th"]
 [ext_resource type="Texture2D" uid="uid://nk1itihacax8" path="res://Main Stage/Assets/Sprites/clouds.png" id="13_xo17f"]
 [ext_resource type="Texture2D" uid="uid://dftpjc7htemfp" path="res://Player/Player/Sprites/player-smile.png" id="17_8yelb"]
+[ext_resource type="AudioStream" uid="uid://b7yjm3xo3h566" path="res://Audio/Music/sun day  track.ogg" id="20_006a5"]
+[ext_resource type="AudioStream" uid="uid://c4lu1v2nohjgc" path="res://Audio/Music/night time gamejam.ogg" id="21_0wvoa"]
+[ext_resource type="AudioStream" uid="uid://bh27clt47eh8r" path="res://Audio/Sfx/sword7.wav" id="22_0wvoa"]
+[ext_resource type="AudioStream" uid="uid://cefxmx6walobq" path="res://Audio/Music/boss theme.ogg" id="22_kirnp"]
+[ext_resource type="AudioStream" uid="uid://h1wqtkakego" path="res://Audio/Music/ending theme gamejam.ogg" id="23_fwci3"]
+[ext_resource type="AudioStream" uid="uid://5agjbb45d5ej" path="res://Audio/Sfx/punch2.wav" id="24_qvqsm"]
+[ext_resource type="AudioStream" uid="uid://wbbymaj4utci" path="res://Audio/Sfx/jump2.wav" id="25_5ml28"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6jj1j"]
 blend_mode = 1
@@ -3573,6 +3580,66 @@ tracks/3/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../UI/Health/HBoxContainer/heart1/Heart full1:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.37),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../UI/Health/HBoxContainer/heart2/Heart full2:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.37),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../../UI/Health/HBoxContainer/heart3/Heart full3:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.37),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../../UI/Health/HBoxContainer/heart5/Heart full5:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.37),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../../UI/Health/HBoxContainer/heart4/Heart full4:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 1.37),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="Animation" id="Animation_2t1d7"]
 length = 0.001
@@ -3624,9 +3691,118 @@ tracks/3/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../UI/Health/HBoxContainer:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../Music/MainStageDay:volume_db")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-16.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../../Music/MainStageNight:volume_db")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-6.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../../Music/BossFight:volume_db")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../../UI/Health/HBoxContainer/heart1/Heart full1:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../../UI/Health/HBoxContainer/heart2/Heart full2:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../../UI/Health/HBoxContainer/heart3/Heart full3:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../../UI/Health/HBoxContainer/heart5/Heart full5:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../../UI/Health/HBoxContainer/heart4/Heart full4:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_g4e0w"]
 resource_name = "enter area"
+step = 1.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -3646,10 +3822,10 @@ tracks/1/path = NodePath("../../Death/ColorRect:color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.8333333),
+"times": PackedFloat32Array(0, 0.3, 0.8),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1), Color(1, 1, 1, 0)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -3674,6 +3850,54 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../../UI/Health/HBoxContainer:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.3, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../../Music/MainStageDay:volume_db")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-50.0, -16.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../../Music/MainStageNight:volume_db")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-50.0, -6.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../../Music/BossFight:volume_db")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-50.0, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_stnjt"]
@@ -4091,6 +4315,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/Health" unique_id=1387965814]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 offset_right = 40.0
 offset_bottom = 40.0
@@ -4604,6 +4829,69 @@ one_shot = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Hit" unique_id=1518222303]
 libraries/ = SubResource("AnimationLibrary_8b8th")
+
+[node name="Music" type="Node2D" parent="." unique_id=1867216543]
+scale = Vector2(0.99999994, 1)
+
+[node name="MainStageDay" type="AudioStreamPlayer" parent="Music" unique_id=1302535517]
+process_mode = 3
+stream = ExtResource("20_006a5")
+volume_db = -16.0
+bus = &"Music"
+parameters/looping = true
+
+[node name="MainStageNight" type="AudioStreamPlayer" parent="Music" unique_id=918874662]
+process_mode = 3
+stream = ExtResource("21_0wvoa")
+volume_db = -6.0
+bus = &"Music"
+parameters/looping = true
+
+[node name="BossFight" type="AudioStreamPlayer" parent="Music" unique_id=1350963201]
+process_mode = 3
+stream = ExtResource("22_kirnp")
+bus = &"Music"
+parameters/looping = true
+
+[node name="End" type="AudioStreamPlayer" parent="Music" unique_id=118350482]
+process_mode = 3
+stream = ExtResource("23_fwci3")
+bus = &"Music"
+parameters/looping = true
+
+[node name="SFX" type="Node2D" parent="." unique_id=2129941044]
+scale = Vector2(0.99999994, 1)
+
+[node name="Swing" type="AudioStreamPlayer" parent="SFX" unique_id=1308028148]
+stream = ExtResource("22_0wvoa")
+volume_db = -3.0
+pitch_scale = 0.5
+bus = &"SFX"
+
+[node name="SwingSide" type="AudioStreamPlayer" parent="SFX" unique_id=1379104229]
+stream = ExtResource("22_0wvoa")
+volume_db = -3.0
+pitch_scale = 0.7
+bus = &"SFX"
+
+[node name="SwingUp" type="AudioStreamPlayer" parent="SFX" unique_id=1336972524]
+stream = ExtResource("22_0wvoa")
+volume_db = -3.0
+pitch_scale = 0.8
+bus = &"SFX"
+
+[node name="Hit" type="AudioStreamPlayer" parent="SFX" unique_id=1740677981]
+bus = &"SFX"
+
+[node name="GetHit" type="AudioStreamPlayer" parent="SFX" unique_id=731052298]
+stream = ExtResource("24_qvqsm")
+volume_db = -8.0
+pitch_scale = 1.3
+bus = &"SFX"
+
+[node name="Jump" type="AudioStreamPlayer" parent="SFX" unique_id=1862011187]
+stream = ExtResource("25_5ml28")
+bus = &"SFX"
 
 [connection signal="pressed" from="UI/Fight/VSplitContainer/VBoxContainer2/Challenge" to="." method="_on_challenge_pressed"]
 [connection signal="visibility_changed" from="UI/Fight/VSplitContainer/VBoxContainer2/Challenge" to="." method="_on_button_visibility_changed"]
