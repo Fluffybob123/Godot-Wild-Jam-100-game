@@ -120,6 +120,7 @@ func _on_cooldown_timeout() -> void:
 
 func Jump() -> void:
 	if not $AnimationPlayer.is_playing() and can_move and not Idle and is_on_floor():
+		$Jump2.play()
 		if position.x <= -544 or position.x >= 544.0:
 			velocity.y += -600
 		else:

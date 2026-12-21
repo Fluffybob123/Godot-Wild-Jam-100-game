@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dl66hifhl5271" path="res://Menus/Settings/settings.gd" id="1_mtlae"]
 [ext_resource type="Theme" uid="uid://bplcuves7un7n" path="res://Menus/theme.tres" id="2_pqjlc"]
+[ext_resource type="Script" uid="uid://dkevggfji81v6" path="res://Menus/Settings/MasterVol.gd" id="3_8gauj"]
+[ext_resource type="Script" uid="uid://ckqmyryllo75u" path="res://Menus/Settings/MusicVol.gd" id="4_xmiuu"]
+[ext_resource type="Script" uid="uid://fgwkch1jqbs5" path="res://Menus/Settings/SFXVol.gd" id="5_pb7pg"]
 
 [node name="Settings" type="Control" unique_id=144141048]
 layout_mode = 3
@@ -71,6 +74,51 @@ popup/item_0/id = 0
 popup/item_1/text = "Fullscreen"
 popup/item_1/id = 1
 
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu" unique_id=1686122046]
+layout_mode = 2
+script = ExtResource("3_8gauj")
+
+[node name="Label" type="Label" parent="Menu/VBoxContainer" unique_id=632262807]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 0)
+theme_override_font_sizes/font_size = 24
+text = "Master 100%"
+
+[node name="HSlider" type="HSlider" parent="Menu/VBoxContainer" unique_id=779602729]
+layout_mode = 2
+rounded = true
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Menu" unique_id=2121556504]
+layout_mode = 2
+script = ExtResource("4_xmiuu")
+
+[node name="Label" type="Label" parent="Menu/VBoxContainer2" unique_id=1756599479]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 0)
+theme_override_font_sizes/font_size = 24
+text = "Music 100%"
+
+[node name="HSlider" type="HSlider" parent="Menu/VBoxContainer2" unique_id=1374082200]
+layout_mode = 2
+rounded = true
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Menu" unique_id=387966297]
+layout_mode = 2
+script = ExtResource("5_pb7pg")
+
+[node name="Label" type="Label" parent="Menu/VBoxContainer3" unique_id=199884416]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 0)
+theme_override_font_sizes/font_size = 24
+text = "Sound FX 100%"
+
+[node name="HSlider" type="HSlider" parent="Menu/VBoxContainer3" unique_id=1875277161]
+layout_mode = 2
+rounded = true
+
 [node name="Button" type="Button" parent="Menu" unique_id=1680489464]
 layout_mode = 2
 theme = ExtResource("2_pqjlc")
@@ -79,3 +127,6 @@ text = "Close
 
 [connection signal="item_selected" from="Menu/Resolution/ResolutionOptionButton" to="." method="_on_option_button_item_selected"]
 [connection signal="item_selected" from="Menu/Fullscreen/FullscreenOptionButton" to="." method="_on_fullscreen_option_button_item_selected"]
+[connection signal="drag_ended" from="Menu/VBoxContainer/HSlider" to="Menu/VBoxContainer" method="_on_h_slider_drag_ended"]
+[connection signal="drag_ended" from="Menu/VBoxContainer2/HSlider" to="Menu/VBoxContainer2" method="_on_h_slider_drag_ended"]
+[connection signal="drag_ended" from="Menu/VBoxContainer3/HSlider" to="Menu/VBoxContainer3" method="_on_h_slider_drag_ended"]

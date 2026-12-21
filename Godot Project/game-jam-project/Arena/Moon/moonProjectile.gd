@@ -5,7 +5,7 @@ extends CharacterBody2D
 @export var left: bool
 
 func _ready() -> void:
-
+	$Shot.play()
 	$AnimatedSprite2D.play("Sickle")
 
 func _physics_process(_delta: float) -> void:

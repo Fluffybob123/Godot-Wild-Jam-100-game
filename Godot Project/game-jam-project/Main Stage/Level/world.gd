@@ -23,10 +23,12 @@ func _ready() -> void:
 	
 	if DayNight.isDay:
 		$CanvasModulate.visible = false
-		$Player/Music/MainStageDay.start()
+		$Player/Music/MainStageDay.volume_db = -80
+		$Player/Music/MainStageDay.play()
 	elif DayNight.isDay == false:
 		$CanvasModulate.visible = true
-		$Player/Music/MainStageNight.start()
+		$Player/Music/MainStageNight.volume_db = -80
+		$Player/Music/MainStageNight.play()
 
 @export var darkness = Color(0.70, 0.70, 0.70)
 @export var darknessPosition: float = 3.0
@@ -84,4 +86,4 @@ func _on_button_4_pressed() -> void:
 func Play_end() -> void:
 	$Player/Music/MainStageDay.stop()
 	$Player/Music/MainStageNight.stop()
-	$Player/Music/End.start()
+	$Player/Music/End.play()

@@ -7,7 +7,8 @@ var moon: PackedScene = load("res://Arena/Moon/moon.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$Player/Music/BossFight.start()
+	$Player/Music/BossFight.volume_db = -80
+	$Player/Music/BossFight.play()
 	Pause.enabled = true
 	$Player/Camera2D.enabled = false
 	$Player/Death/AnimationPlayer.play("enter area")

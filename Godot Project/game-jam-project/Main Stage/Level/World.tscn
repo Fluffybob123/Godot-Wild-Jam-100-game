@@ -564,7 +564,6 @@ position = Vector2(37808, 280)
 position = Vector2(39648, -104)
 
 [node name="Enviroment Changes" type="Node2D" parent="." unique_id=66002679]
-visible = false
 
 [node name="Wind" type="Area2D" parent="Enviroment Changes" unique_id=1016167254]
 position = Vector2(15675, -565)

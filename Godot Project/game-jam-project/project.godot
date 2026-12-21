@@ -15,6 +15,10 @@ run/main_scene="uid://c5xklo1fd56q6"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="uid://dwtq87or4lnvc"
 
+[audio]
+
+buses/default_bus_layout="uid://cvqx2vdgi4nvg"
+
 [autoload]
 
 SaveSystem="*res://addons/save_system/save_system.gd"
@@ -26,7 +30,6 @@ PlayerHealth="*uid://dt0dffnfinjxx"
 Boss="*uid://ctomyr0ipdsmt"
 ControllerIcons="*res://addons/controller_icons/ControllerIcons.gd"
 Pause="*uid://wp33u88pob0g"
-Audio="*uid://6xhryuy68brn"
 
 [display]
 

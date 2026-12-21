@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://vhqs81wmt4x3" path="res://Arena/Moon/moonProjectile.gd" id="1_es63q"]
 [ext_resource type="Texture2D" uid="uid://ch7rfwpcfnol2" path="res://Arena/Moon/Sprites/moon-sickle-animation.png" id="1_lrmam"]
+[ext_resource type="AudioStream" uid="uid://dqt3h2px1hx0l" path="res://Audio/Sfx/woosh2.wav" id="2_56iid"]
 
 [sub_resource type="Gradient" id="Gradient_713sy"]
 offsets = PackedFloat32Array(0.30601093, 1)
@@ -206,7 +207,9 @@ collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_es63q")
 
-[node name="FmodEventEmitter2D" type="FmodEventEmitter2D" parent="." unique_id=1350886051]
+[node name="Shot" type="AudioStreamPlayer" parent="." unique_id=1409101800]
+stream = ExtResource("2_56iid")
+pitch_scale = 2.0
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1492327847]
 position = Vector2(-1.9073486e-06, 9.536743e-07)

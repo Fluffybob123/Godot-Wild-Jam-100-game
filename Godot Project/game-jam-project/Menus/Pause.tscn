@@ -4,6 +4,9 @@
 [ext_resource type="Theme" uid="uid://bplcuves7un7n" path="res://Menus/theme.tres" id="2_pic85"]
 [ext_resource type="Script" uid="uid://ddatw25nvdmx0" path="res://addons/controller_icons/objects/ControllerIconTexture.gd" id="3_pic85"]
 [ext_resource type="Script" uid="uid://dl66hifhl5271" path="res://Menus/Settings/settings.gd" id="4_ucqlx"]
+[ext_resource type="Script" uid="uid://dkevggfji81v6" path="res://Menus/Settings/MasterVol.gd" id="5_qkf8j"]
+[ext_resource type="Script" uid="uid://ckqmyryllo75u" path="res://Menus/Settings/MusicVol.gd" id="6_4y865"]
+[ext_resource type="Script" uid="uid://fgwkch1jqbs5" path="res://Menus/Settings/SFXVol.gd" id="7_72aws"]
 
 [sub_resource type="Texture2D" id="Texture2D_524gt"]
 resource_local_to_scene = false
@@ -67,6 +70,38 @@ resource_name = ""
 script = ExtResource("3_pic85")
 path = "Fight"
 metadata/_custom_type_script = "uid://ddatw25nvdmx0"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e17ls"]
+content_margin_left = 4.0
+content_margin_top = 10.0
+content_margin_right = 4.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c2cx2"]
+content_margin_left = 4.0
+content_margin_top = 10.0
+content_margin_right = 4.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 6
 
 [node name="Pause" type="Control" unique_id=1202167412]
 process_mode = 3
@@ -137,6 +172,7 @@ text = "Quit
 "
 
 [node name="Controls" type="Control" parent="CanvasLayer" unique_id=1809833692]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -285,7 +321,6 @@ scale = Vector2(0.4, 0.4)
 texture = SubResource("Texture2D_a4uxa")
 
 [node name="Settings" type="Control" parent="CanvasLayer" unique_id=144141048]
-visible = false
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -355,6 +390,57 @@ popup/item_0/id = 0
 popup/item_1/text = "Fullscreen"
 popup/item_1/id = 1
 
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Settings/Menu" unique_id=1107357609]
+layout_mode = 2
+script = ExtResource("5_qkf8j")
+
+[node name="Label" type="Label" parent="CanvasLayer/Settings/Menu/VBoxContainer" unique_id=1976771535]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 0)
+theme_override_font_sizes/font_size = 24
+text = "Master 100%"
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/Settings/Menu/VBoxContainer" unique_id=855915876]
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_e17ls")
+value = 100.0
+rounded = true
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Settings/Menu" unique_id=1265271687]
+layout_mode = 2
+script = ExtResource("6_4y865")
+
+[node name="Label" type="Label" parent="CanvasLayer/Settings/Menu/VBoxContainer2" unique_id=1620190403]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 0)
+theme_override_font_sizes/font_size = 24
+text = "Music 100%"
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/Settings/Menu/VBoxContainer2" unique_id=1463655144]
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_c2cx2")
+value = 100.0
+rounded = true
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="CanvasLayer/Settings/Menu" unique_id=1154771514]
+layout_mode = 2
+script = ExtResource("7_72aws")
+
+[node name="Label" type="Label" parent="CanvasLayer/Settings/Menu/VBoxContainer3" unique_id=1483704096]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 0)
+theme_override_font_sizes/font_size = 24
+text = "Sound FX 100%"
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer/Settings/Menu/VBoxContainer3" unique_id=2060347166]
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxFlat_c2cx2")
+value = 100.0
+rounded = true
+
 [node name="CloseSettings" type="Button" parent="CanvasLayer/Settings/Menu" unique_id=1680489464]
 layout_mode = 2
 theme = ExtResource("2_pic85")
@@ -370,4 +456,7 @@ text = "Close
 [connection signal="pressed" from="CanvasLayer/Controls/HBoxContainer/Keyboard/CloseControls" to="." method="_on_close_controls_pressed"]
 [connection signal="item_selected" from="CanvasLayer/Settings/Menu/Resolution/ResolutionOptionButton" to="CanvasLayer/Settings" method="_on_option_button_item_selected"]
 [connection signal="item_selected" from="CanvasLayer/Settings/Menu/Fullscreen/FullscreenOptionButton" to="CanvasLayer/Settings" method="_on_fullscreen_option_button_item_selected"]
+[connection signal="drag_ended" from="CanvasLayer/Settings/Menu/VBoxContainer/HSlider" to="CanvasLayer/Settings/Menu/VBoxContainer" method="_on_h_slider_drag_ended"]
+[connection signal="drag_ended" from="CanvasLayer/Settings/Menu/VBoxContainer2/HSlider" to="CanvasLayer/Settings/Menu/VBoxContainer2" method="_on_h_slider_drag_ended"]
+[connection signal="drag_ended" from="CanvasLayer/Settings/Menu/VBoxContainer3/HSlider" to="CanvasLayer/Settings/Menu/VBoxContainer3" method="_on_h_slider_drag_ended"]
 [connection signal="pressed" from="CanvasLayer/Settings/Menu/CloseSettings" to="." method="_on_close_settings_pressed"]

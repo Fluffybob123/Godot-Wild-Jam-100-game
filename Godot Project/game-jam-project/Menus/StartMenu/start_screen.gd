@@ -4,6 +4,8 @@ extends Control
 @export var MainStage: PackedScene = load("res://Main Stage/Level/World.tscn")
 
 func _ready() -> void:
+	$AudioStreamPlayer.volume_db = -80
+	$AudioStreamPlayer.play()
 	$Button.grab_focus()
 
 

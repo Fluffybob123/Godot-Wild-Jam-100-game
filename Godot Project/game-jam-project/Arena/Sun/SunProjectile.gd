@@ -31,6 +31,7 @@ func _on_wait_timeout() -> void:
 		else :
 			relesed = true
 			VELOCITY = 1500
+			$Shot.play()
 			await get_tree().create_timer(5, true, false, true).timeout
 			queue_free()
 	else :

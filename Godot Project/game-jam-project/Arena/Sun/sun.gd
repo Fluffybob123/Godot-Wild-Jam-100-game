@@ -134,6 +134,7 @@ func Dash(direction_left: bool) -> void:
 
 func Jump() -> void:
 	if not $AnimationPlayer.is_playing() and can_move and (is_on_floor() or $Water_Detector.has_overlapping_areas()):
+		$Jump2.play()
 		if position.y > 0 and Boss.playerPos.y < 0 :
 			print("HighJump")
 			velocity.y += -600

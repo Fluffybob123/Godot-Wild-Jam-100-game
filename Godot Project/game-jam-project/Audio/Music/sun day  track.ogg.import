@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b7yjm3xo3h566"
+path="res://.godot/imported/sun day  track.ogg-57f661498a4ab722f21390753a21cbb6.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Music/sun day  track.ogg"
+dest_files=["res://.godot/imported/sun day  track.ogg-57f661498a4ab722f21390753a21cbb6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
